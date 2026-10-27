@@ -1,0 +1,1209 @@
+{
+ "version": 1,
+ "note": "각 틀은 숫자를 바꿔 문항을 만든다. 정답은 answer 식으로 계산하고, inverse 식(거꾸로 계산)으로 한 번 더 검산한다. 학년 배정은 잠정이며 성취기준 대조 후 확정한다.",
+ "templates": [
+  {
+   "id": "speed",
+   "grade": "초등후",
+   "subject": "물리",
+   "unit": "속력",
+   "count": 30,
+   "params": {
+    "d": [
+     60,
+     90,
+     120,
+     150,
+     180,
+     240,
+     300,
+     360,
+     480,
+     600
+    ],
+    "t": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     10,
+     12,
+     15
+    ]
+   },
+   "constraint": "d % t == 0",
+   "question": "장난감 자동차가 일정한 빠르기로 {d} m를 {t}초 동안 달렸다. 이 자동차의 속력은?",
+   "answer": "d / t",
+   "answer_unit": "m/s",
+   "answer_range": [
+    1,
+    200
+   ],
+   "distractors": [
+    "d * t",
+    "d + t",
+    "d - t"
+   ],
+   "inverse": "ans * t == d",
+   "explanation": "속력 = 이동 거리 ÷ 걸린 시간 = {d} m ÷ {t} s = {ans} m/s이다."
+  },
+  {
+   "id": "density",
+   "grade": "중1",
+   "subject": "화학",
+   "unit": "밀도",
+   "count": 30,
+   "params": {
+    "m": [
+     20,
+     40,
+     54,
+     60,
+     80,
+     100,
+     135,
+     200,
+     270
+    ],
+    "V": [
+     2,
+     4,
+     5,
+     10,
+     20,
+     25,
+     50
+    ]
+   },
+   "constraint": "m % V == 0",
+   "question": "어떤 금속 조각의 질량은 {m} g이고 부피는 {V} cm³이다. 이 금속의 밀도는?",
+   "answer": "m / V",
+   "answer_unit": "g/cm³",
+   "answer_range": [
+    0.5,
+    30
+   ],
+   "distractors": [
+    "m * V",
+    "m + V",
+    "V / m"
+   ],
+   "inverse": "ans * V == m",
+   "explanation": "밀도 = 질량 ÷ 부피 = {m} g ÷ {V} cm³ = {ans} g/cm³이다."
+  },
+  {
+   "id": "ohm_current",
+   "grade": "중2",
+   "subject": "물리",
+   "unit": "옴의 법칙",
+   "count": 30,
+   "params": {
+    "V": [
+     3,
+     6,
+     9,
+     12,
+     18,
+     24,
+     30
+    ],
+    "R": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     10,
+     12,
+     15
+    ]
+   },
+   "constraint": "V % R == 0",
+   "question": "저항이 {R} Ω인 전열선에 {V} V의 전압을 걸었다. 흐르는 전류의 세기는?",
+   "answer": "V / R",
+   "answer_unit": "A",
+   "answer_range": [
+    0.1,
+    20
+   ],
+   "distractors": [
+    "V * R",
+    "V + R",
+    "R / V"
+   ],
+   "inverse": "ans * R == V",
+   "explanation": "옴의 법칙 I = V ÷ R = {V} V ÷ {R} Ω = {ans} A이다."
+  },
+  {
+   "id": "ohm_resistance",
+   "grade": "중2",
+   "subject": "물리",
+   "unit": "옴의 법칙",
+   "count": 30,
+   "params": {
+    "V": [
+     6,
+     9,
+     12,
+     18,
+     24,
+     30,
+     60
+    ],
+    "I": [
+     0.5,
+     1,
+     1.5,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "constraint": "(V / I) * 100 % 1 == 0",
+   "question": "어떤 저항에 {V} V의 전압을 걸었더니 {I} A의 전류가 흘렀다. 이 저항의 크기는?",
+   "answer": "V / I",
+   "answer_unit": "Ω",
+   "answer_range": [
+    1,
+    120
+   ],
+   "distractors": [
+    "V * I",
+    "V + I",
+    "I / V"
+   ],
+   "inverse": "ans * I == V",
+   "explanation": "저항 R = V ÷ I = {V} V ÷ {I} A = {ans} Ω이다."
+  },
+  {
+   "id": "molarity",
+   "grade": "고2",
+   "subject": "화학",
+   "unit": "몰 농도",
+   "count": 30,
+   "params": {
+    "n": [
+     0.1,
+     0.2,
+     0.25,
+     0.5,
+     1,
+     2
+    ],
+    "V": [
+     100,
+     200,
+     250,
+     500,
+     1000
+    ]
+   },
+   "constraint": "True",
+   "question": "용질 {n} mol을 물에 녹여 전체 부피를 {V} mL로 만들었다. 이 용액의 몰 농도는?",
+   "answer": "n / (V / 1000)",
+   "answer_unit": "mol/L",
+   "answer_range": [
+    0.05,
+    30
+   ],
+   "distractors": [
+    "n / V",
+    "n * V / 1000",
+    "n * V"
+   ],
+   "inverse": "ans * (V / 1000) == n",
+   "explanation": "몰 농도 = 용질의 몰수 ÷ 용액의 부피(L) = {n} mol ÷ ({V} ÷ 1000) L = {ans} mol/L이다."
+  },
+  {
+   "id": "mole_from_mass",
+   "grade": "고2",
+   "subject": "화학",
+   "unit": "몰",
+   "count": 30,
+   "params": {
+    "M": [
+     16,
+     18,
+     20,
+     40,
+     44,
+     58,
+     98
+    ],
+    "k": [
+     0.5,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "derived": {
+    "w": "M * k"
+   },
+   "constraint": "True",
+   "question": "1 mol의 질량이 {M} g인 물질 {w} g은 몇 mol인가?",
+   "answer": "w / M",
+   "answer_unit": "mol",
+   "answer_range": [
+    0.1,
+    10
+   ],
+   "distractors": [
+    "w - M",
+    "w / M * 2",
+    "w / M / 2"
+   ],
+   "inverse": "ans * M == w",
+   "explanation": "몰수 = 질량 ÷ 1 mol의 질량 = {w} g ÷ {M} g/mol = {ans} mol이다."
+  },
+  {
+   "id": "energy_kwh",
+   "grade": "중3",
+   "subject": "물리",
+   "unit": "전력량",
+   "count": 30,
+   "params": {
+    "P": [
+     100,
+     200,
+     400,
+     500,
+     800,
+     1000,
+     1500,
+     2000
+    ],
+    "t": [
+     2,
+     3,
+     4,
+     5,
+     10
+    ]
+   },
+   "constraint": "True",
+   "question": "소비 전력이 {P} W인 전기 기구를 {t}시간 사용했다. 사용한 전력량은 몇 kWh인가?",
+   "answer": "P * t / 1000",
+   "answer_unit": "kWh",
+   "answer_range": [
+    0.1,
+    100
+   ],
+   "distractors": [
+    "P * t",
+    "P * t / 100",
+    "P / t / 1000"
+   ],
+   "inverse": "ans * 1000 / P == t",
+   "explanation": "전력량 = 전력 × 시간 = {P} W × {t} h = {ans} kWh이다. W를 kW로 바꾸려면 1000으로 나눈다."
+  },
+  {
+   "id": "acceleration",
+   "grade": "고1",
+   "subject": "물리",
+   "unit": "가속도",
+   "count": 30,
+   "params": {
+    "v0": [
+     0,
+     2,
+     4,
+     5,
+     10
+    ],
+    "v": [
+     10,
+     14,
+     20,
+     25,
+     30,
+     40
+    ],
+    "t": [
+     2,
+     4,
+     5,
+     10
+    ]
+   },
+   "constraint": "v > v0 and (v - v0) % t == 0",
+   "question": "직선 도로에서 자동차의 속력이 {t}초 동안 {v0} m/s에서 {v} m/s로 일정하게 빨라졌다. 이 자동차의 가속도는?",
+   "answer": "(v - v0) / t",
+   "answer_unit": "m/s²",
+   "answer_range": [
+    0.5,
+    20
+   ],
+   "distractors": [
+    "(v + v0) / t",
+    "v / t",
+    "(v - v0) * t"
+   ],
+   "inverse": "v0 + ans * t == v",
+   "explanation": "가속도 = 속도 변화량 ÷ 걸린 시간 = ({v} − {v0}) m/s ÷ {t} s = {ans} m/s²이다."
+  },
+  {
+   "id": "work",
+   "grade": "중3",
+   "subject": "물리",
+   "unit": "일",
+   "count": 30,
+   "params": {
+    "F": [
+     5,
+     10,
+     15,
+     20,
+     50,
+     100
+    ],
+    "s": [
+     2,
+     3,
+     4,
+     5,
+     10
+    ]
+   },
+   "constraint": "True",
+   "question": "물체에 {F} N의 힘을 가해 힘의 방향으로 {s} m 이동시켰다. 힘이 한 일은?",
+   "answer": "F * s",
+   "answer_unit": "J",
+   "answer_range": [
+    1,
+    2000
+   ],
+   "distractors": [
+    "F + s",
+    "F / s",
+    "F * s * 2"
+   ],
+   "inverse": "ans / F == s",
+   "explanation": "일 = 힘 × 힘의 방향으로 이동한 거리 = {F} N × {s} m = {ans} J이다."
+  },
+  {
+   "id": "potential_energy",
+   "grade": "중3",
+   "subject": "물리",
+   "unit": "위치 에너지",
+   "count": 30,
+   "params": {
+    "m": [
+     1,
+     2,
+     3,
+     5,
+     10
+    ],
+    "h": [
+     2,
+     3,
+     5,
+     10,
+     20
+    ]
+   },
+   "constraint": "True",
+   "question": "질량 {m} kg인 물체가 바닥에서 {h} m 높이에 있다. 중력 가속도를 10 m/s²로 놓을 때 위치 에너지는? (바닥 기준)",
+   "answer": "m * 10 * h",
+   "answer_unit": "J",
+   "answer_range": [
+    10,
+    3000
+   ],
+   "distractors": [
+    "m * h",
+    "m * 10 * h / 2",
+    "m * 10 + h"
+   ],
+   "inverse": "ans / (m * 10) == h",
+   "explanation": "위치 에너지 = 질량 × 중력 가속도 × 높이 = {m} kg × 10 m/s² × {h} m = {ans} J이다."
+  },
+  {
+   "id": "percent_concentration",
+   "grade": "중1",
+   "subject": "화학",
+   "unit": "용액의 농도",
+   "count": 30,
+   "params": {
+    "a": [
+     10,
+     20,
+     25,
+     30,
+     40,
+     50
+    ],
+    "w": [
+     40,
+     80,
+     75,
+     90,
+     100,
+     150,
+     200
+    ]
+   },
+   "constraint": "(a * 100 / (a + w)) * 100 % 1 == 0",
+   "question": "설탕 {a} g을 물 {w} g에 모두 녹였다. 이 설탕물의 질량 백분율 농도는?",
+   "answer": "a * 100 / (a + w)",
+   "answer_unit": "%",
+   "answer_range": [
+    1,
+    60
+   ],
+   "distractors": [
+    "a * 100 / w",
+    "w * 100 / (a + w)",
+    "a + w"
+   ],
+   "inverse": "ans * (a + w) == a * 100",
+   "explanation": "농도(%) = 용질의 질량 ÷ 용액의 질량 × 100 = {a} ÷ ({a} + {w}) × 100 = {ans} %이다. 용액의 질량은 용질과 용매를 합한 값이다."
+  },
+  {
+   "id": "unit_conversion",
+   "grade": "초등후",
+   "subject": "탐구·측정",
+   "unit": "단위 환산",
+   "count": 30,
+   "params": {
+    "case": [
+     {
+      "a": "km",
+      "b": "m",
+      "f": 1000
+     },
+     {
+      "a": "L",
+      "b": "mL",
+      "f": 1000
+     },
+     {
+      "a": "kg",
+      "b": "g",
+      "f": 1000
+     },
+     {
+      "a": "m",
+      "b": "cm",
+      "f": 100
+     },
+     {
+      "a": "cm",
+      "b": "mm",
+      "f": 10
+     }
+    ],
+    "x": [
+     0.5,
+     1.5,
+     2,
+     3,
+     4,
+     5,
+     7
+    ]
+   },
+   "constraint": "True",
+   "question": "{x} {case_a} = □ {case_b}일 때, □에 알맞은 수는?",
+   "answer": "x * case_f",
+   "answer_unit": "{case_b}",
+   "answer_range": [
+    1,
+    10000
+   ],
+   "distractors": [
+    "x / case_f",
+    "x * case_f * 10",
+    "x * case_f / 10"
+   ],
+   "inverse": "ans / case_f == x",
+   "explanation": "1 {case_a} = {case_f} {case_b}이므로 {x} {case_a} = {ans} {case_b}예요."
+  },
+  {
+   "id": "mean_value",
+   "grade": "중1",
+   "subject": "탐구·측정",
+   "unit": "측정값의 평균",
+   "count": 30,
+   "params": {
+    "a": [
+     10.2,
+     10.4,
+     10.6,
+     11,
+     11.2,
+     12
+    ],
+    "b": [
+     10.0,
+     10.4,
+     10.8,
+     11.2,
+     11.6
+    ],
+    "c": [
+     10.2,
+     10.6,
+     11,
+     11.4,
+     12
+    ],
+    "d": [
+     10.4,
+     10.8,
+     11.2,
+     11.6,
+     12.4
+    ]
+   },
+   "constraint": "(a + b + c + d) / 4 * 100 % 1 == 0",
+   "question": "같은 막대의 길이를 네 번 재었더니 {a} cm, {b} cm, {c} cm, {d} cm였다. 측정값의 평균은?",
+   "answer": "(a + b + c + d) / 4",
+   "answer_unit": "cm",
+   "answer_range": [
+    9,
+    14
+   ],
+   "distractors": [
+    "(a + b + c + d) / 3",
+    "(max(a, b, c, d) + min(a, b, c, d)) / 2",
+    "a + b + c + d"
+   ],
+   "inverse": "ans * 4 == a + b + c + d",
+   "explanation": "평균 = 측정값의 합 ÷ 측정 횟수 = ({a} + {b} + {c} + {d}) cm ÷ 4 = {ans} cm이다."
+  },
+  {
+   "id": "error_rate",
+   "grade": "고1",
+   "subject": "탐구·측정",
+   "unit": "오차율",
+   "count": 30,
+   "params": {
+    "tv": [
+     10,
+     20,
+     25,
+     40,
+     50,
+     80,
+     100
+    ],
+    "m": [
+     8,
+     9,
+     11,
+     12,
+     18,
+     19,
+     21,
+     22,
+     24,
+     45,
+     48,
+     52,
+     55,
+     75,
+     90,
+     105,
+     110
+    ]
+   },
+   "constraint": "abs(m - tv) * 100 / tv * 100 % 1 == 0 and m != tv and abs(m - tv) * 100 / tv <= 30",
+   "question": "참값이 {tv}인 양을 측정했더니 측정값은 {m}이었다. 오차율(%)은? (오차율 = |측정값 − 참값| ÷ 참값 × 100)",
+   "answer": "abs(m - tv) * 100 / tv",
+   "answer_unit": "%",
+   "answer_range": [
+    0.5,
+    30
+   ],
+   "distractors": [
+    "abs(m - tv)",
+    "abs(m - tv) * 100 / m",
+    "abs(m - tv) / tv"
+   ],
+   "inverse": "ans / 100 * tv == abs(m - tv)",
+   "explanation": "오차 = |{m} − {tv}|이고, 오차율 = 오차 ÷ 참값 × 100 = {ans} %이다."
+  },
+  {
+   "id": "half_life",
+   "grade": "고3",
+   "subject": "물리",
+   "unit": "반감기",
+   "count": 30,
+   "params": {
+    "N0": [
+     80,
+     160,
+     320,
+     640,
+     800,
+     1000
+    ],
+    "T": [
+     5,
+     10,
+     20,
+     30
+    ],
+    "k": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "derived": {
+    "t": "T * k"
+   },
+   "constraint": "True",
+   "question": "반감기가 {T}일인 방사성 물질 {N0} g이 있다. {t}일이 지난 뒤 남은 양은?",
+   "answer": "N0 / 2 ** (t / T)",
+   "answer_unit": "g",
+   "answer_range": [
+    1,
+    500
+   ],
+   "distractors": [
+    "N0 / 2",
+    "N0 / (2 * k)",
+    "N0 / 2 ** (k + 1)"
+   ],
+   "inverse": "ans * 2 ** k == N0",
+   "explanation": "{t}일은 반감기 {k}번에 해당하므로, 남은 양 = {N0} g × (1/2)^{k} = {ans} g이다."
+  },
+  {
+   "id": "relative_humidity",
+   "grade": "중2",
+   "subject": "지구과학",
+   "unit": "상대 습도",
+   "count": 30,
+   "params": {
+    "e": [
+     5,
+     6,
+     9,
+     10,
+     12,
+     15
+    ],
+    "sat": [
+     10,
+     12,
+     15,
+     20,
+     25,
+     30,
+     40
+    ]
+   },
+   "constraint": "e < sat and (e * 100 / sat) * 100 % 1 == 0",
+   "question": "어떤 공기 1 m³에 들어 있는 실제 수증기량이 {e} g이고, 이 온도의 포화 수증기량은 {sat} g/m³이다. 상대 습도는?",
+   "answer": "e * 100 / sat",
+   "answer_unit": "%",
+   "answer_range": [
+    5,
+    95
+   ],
+   "distractors": [
+    "sat * 100 / e",
+    "100 - e * 100 / sat",
+    "e + sat"
+   ],
+   "inverse": "ans * sat == e * 100",
+   "explanation": "상대 습도(%) = 실제 수증기량 ÷ 포화 수증기량 × 100 = {e} ÷ {sat} × 100 = {ans} %이다."
+  },
+  {
+   "id": "salinity",
+   "grade": "중3",
+   "subject": "지구과학",
+   "unit": "염분",
+   "count": 30,
+   "params": {
+    "salt": [
+     7,
+     14,
+     17.5,
+     35,
+     52.5,
+     70,
+     105
+    ],
+    "total": [
+     200,
+     500,
+     1000,
+     2000,
+     3000
+    ]
+   },
+   "constraint": "(salt * 1000 / total) * 100 % 1 == 0 and salt * 1000 / total >= 20 and salt * 1000 / total <= 45",
+   "question": "해수 {total} g을 증발시켰더니 염류가 {salt} g 남았다. 이 해수의 염분은? (염분: 해수 1000 g에 녹아 있는 염류의 g수, 단위 ‰)",
+   "answer": "salt * 1000 / total",
+   "answer_unit": "‰",
+   "answer_range": [
+    20,
+    45
+   ],
+   "distractors": [
+    "salt * 100 / total",
+    "salt / total",
+    "salt * 1000 / (total - salt)"
+   ],
+   "inverse": "ans * total == salt * 1000",
+   "explanation": "염분 = 염류의 질량 ÷ 해수의 질량 × 1000 = {salt} g ÷ {total} g × 1000 = {ans} ‰이다."
+  },
+  {
+   "id": "time_from_speed",
+   "grade": "초등후",
+   "subject": "물리",
+   "unit": "속력",
+   "count": 30,
+   "params": {
+    "d": [
+     20,
+     40,
+     60,
+     100,
+     120,
+     180,
+     240,
+     300
+    ],
+    "v": [
+     2,
+     4,
+     5,
+     10,
+     20,
+     30
+    ]
+   },
+   "constraint": "d % v == 0",
+   "question": "일정한 속력 {v} m/s로 달리는 로봇이 {d} m를 가는 데 걸리는 시간은?",
+   "answer": "d / v",
+   "answer_unit": "초",
+   "answer_range": [
+    1,
+    120
+   ],
+   "distractors": [
+    "d * v",
+    "d + v",
+    "v / d"
+   ],
+   "inverse": "ans * v == d",
+   "explanation": "시간 = 거리 ÷ 속력 = {d} m ÷ {v} m/s = {ans}초이다."
+  },
+  {
+   "id": "distance_from_speed",
+   "grade": "초등후",
+   "subject": "물리",
+   "unit": "속력",
+   "count": 30,
+   "params": {
+    "v": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     8,
+     10
+    ],
+    "t": [
+     2,
+     3,
+     5,
+     10,
+     12
+    ]
+   },
+   "constraint": "True",
+   "question": "일정한 속력 {v} m/s로 {t}초 동안 달린 장난감 기차가 간 거리는?",
+   "answer": "v * t",
+   "answer_unit": "m",
+   "answer_range": [
+    4,
+    120
+   ],
+   "distractors": [
+    "v + t",
+    "v / t",
+    "t / v"
+   ],
+   "inverse": "ans / v == t",
+   "explanation": "거리 = 속력 × 시간 = {v} m/s × {t} s = {ans} m이다."
+  },
+  {
+   "id": "mean_three",
+   "grade": "초등전",
+   "subject": "탐구·측정",
+   "unit": "평균",
+   "count": 30,
+   "params": {
+    "a": [
+     10,
+     12,
+     14,
+     15,
+     16,
+     18,
+     20
+    ],
+    "b": [
+     11,
+     12,
+     13,
+     15,
+     17,
+     19
+    ],
+    "c": [
+     12,
+     13,
+     15,
+     16,
+     18,
+     21
+    ]
+   },
+   "constraint": "(a + b + c) % 3 == 0",
+   "question": "콩 싹의 키를 3일 동안 재었더니 {a} mm, {b} mm, {c} mm였다. 세 값의 평균은?",
+   "answer": "(a + b + c) / 3",
+   "answer_unit": "mm",
+   "answer_range": [
+    10,
+    22
+   ],
+   "distractors": [
+    "a + b + c",
+    "(a + b + c) / 2",
+    "max(a, b, c)"
+   ],
+   "inverse": "ans * 3 == a + b + c",
+   "explanation": "평균 = ({a} + {b} + {c}) ÷ 3 = {ans} mm이다."
+  },
+  {
+   "id": "water_mass",
+   "grade": "초등전",
+   "subject": "탐구·측정",
+   "unit": "질량 측정",
+   "count": 30,
+   "params": {
+    "a": [
+     150,
+     180,
+     200,
+     250,
+     300,
+     350,
+     400
+    ],
+    "b": [
+     50,
+     60,
+     80,
+     100,
+     120
+    ]
+   },
+   "constraint": "a > b",
+   "question": "물이 든 컵의 질량이 {a} g이고, 빈 컵의 질량은 {b} g이다. 물의 질량은?",
+   "answer": "a - b",
+   "answer_unit": "g",
+   "answer_range": [
+    50,
+    400
+   ],
+   "distractors": [
+    "a + b",
+    "a * b / 100",
+    "b - a + 200"
+   ],
+   "inverse": "ans + b == a",
+   "explanation": "물의 질량 = 전체 질량 − 빈 컵의 질량 = {a} g − {b} g = {ans} g이다."
+  },
+  {
+   "id": "stone_volume",
+   "grade": "초등후",
+   "subject": "탐구·측정",
+   "unit": "부피 측정",
+   "count": 30,
+   "params": {
+    "v1": [
+     40,
+     50,
+     60,
+     80,
+     100
+    ],
+    "v2": [
+     55,
+     64,
+     70,
+     90,
+     115,
+     120
+    ]
+   },
+   "constraint": "v2 > v1 and v2 - v1 <= 30",
+   "question": "눈금실린더에 물을 {v1} mL 넣고 돌을 넣었더니 눈금이 {v2} mL가 되었다. 돌의 부피는?",
+   "answer": "v2 - v1",
+   "answer_unit": "cm³",
+   "answer_range": [
+    2,
+    30
+   ],
+   "distractors": [
+    "v2 + v1",
+    "v2",
+    "v1"
+   ],
+   "inverse": "ans + v1 == v2",
+   "explanation": "돌의 부피 = 나중 눈금 − 처음 눈금 = {v2} − {v1} = {ans} cm³이다. 1 mL = 1 cm³이다."
+  },
+  {
+   "id": "temp_change",
+   "grade": "초등전",
+   "subject": "탐구·측정",
+   "unit": "온도 변화",
+   "count": 30,
+   "params": {
+    "t1": [
+     5,
+     8,
+     10,
+     12,
+     15,
+     18,
+     20
+    ],
+    "t2": [
+     22,
+     25,
+     28,
+     30,
+     34,
+     36,
+     40
+    ]
+   },
+   "constraint": "t2 > t1",
+   "question": "처음 물의 온도는 {t1} ℃였고, 햇볕에 두었더니 {t2} ℃가 되었다. 오른 온도는?",
+   "answer": "t2 - t1",
+   "answer_unit": "℃",
+   "answer_range": [
+    2,
+    35
+   ],
+   "distractors": [
+    "t2 + t1",
+    "t1 - t2 + 40",
+    "t2 / t1"
+   ],
+   "inverse": "ans + t1 == t2",
+   "explanation": "오른 온도 = {t2} ℃ − {t1} ℃ = {ans} ℃이다."
+  },
+  {
+   "id": "plant_growth",
+   "grade": "초등전",
+   "subject": "생물",
+   "unit": "식물의 자람",
+   "count": 30,
+   "params": {
+    "h1": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "h2": [
+     8,
+     10,
+     12,
+     14,
+     16,
+     20
+    ],
+    "days": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   "constraint": "(h2 - h1) % days == 0",
+   "question": "강낭콩 싹의 키가 처음 {h1} cm였고 {days}일 뒤 {h2} cm가 되었다. 하루에 평균 몇 cm씩 자랐을까?",
+   "answer": "(h2 - h1) / days",
+   "answer_unit": "cm",
+   "answer_range": [
+    0.5,
+    10
+   ],
+   "distractors": [
+    "h2 / days",
+    "(h2 + h1) / days",
+    "h2 - h1"
+   ],
+   "inverse": "ans * days + h1 == h2",
+   "explanation": "자란 길이 = {h2} − {h1}이고, 이를 {days}일로 나누면 하루 평균 {ans} cm이다."
+  },
+  {
+   "id": "spring_stretch",
+   "grade": "초등전",
+   "subject": "물리",
+   "unit": "용수철",
+   "count": 30,
+   "params": {
+    "k": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "n": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   "constraint": "True",
+   "question": "용수철에 추 1개를 달면 {k} cm씩 늘어난다. 같은 추를 {n}개 달면 몇 cm 늘어날까? (용수철이 한계 내에서 늘어난다고 본다)",
+   "answer": "k * n",
+   "answer_unit": "cm",
+   "answer_range": [
+    2,
+    30
+   ],
+   "distractors": [
+    "k + n",
+    "n / k",
+    "k * n * 2"
+   ],
+   "inverse": "ans / n == k",
+   "explanation": "추 개수에 비례해 늘어나므로 {k} cm × {n} = {ans} cm이다."
+  },
+  {
+   "id": "sugar_solution_mass",
+   "grade": "초등후",
+   "subject": "화학",
+   "unit": "용해",
+   "count": 30,
+   "params": {
+    "a": [
+     10,
+     20,
+     30,
+     40,
+     50
+    ],
+    "w": [
+     100,
+     150,
+     200,
+     250,
+     300
+    ]
+   },
+   "constraint": "True",
+   "question": "물 {w} g에 설탕 {a} g을 모두 녹이면 설탕물의 질량은?",
+   "answer": "a + w",
+   "answer_unit": "g",
+   "answer_range": [
+    100,
+    400
+   ],
+   "distractors": [
+    "w - a",
+    "a * w / 100",
+    "w"
+   ],
+   "inverse": "ans - w == a",
+   "explanation": "용액의 질량 = 용질 + 용매 = {a} g + {w} g = {ans} g이다. 녹아도 질량은 변하지 않는다."
+  },
+  {
+   "id": "germination_rate",
+   "grade": "초등후",
+   "subject": "생물",
+   "unit": "발아율",
+   "count": 30,
+   "params": {
+    "n": [
+     20,
+     25,
+     40,
+     50
+    ],
+    "s": [
+     10,
+     15,
+     16,
+     18,
+     20,
+     24,
+     30,
+     36,
+     40
+    ]
+   },
+   "constraint": "s <= n and (s * 100 / n) * 100 % 1 == 0 and s * 100 / n >= 30",
+   "question": "씨앗 {n}개를 심었더니 {s}개가 싹이 텄다. 싹이 튼 비율(%)은?",
+   "answer": "s * 100 / n",
+   "answer_unit": "%",
+   "answer_range": [
+    30,
+    100
+   ],
+   "distractors": [
+    "n * 100 / s",
+    "s / n",
+    "100 - s * 100 / n"
+   ],
+   "inverse": "ans * n == s * 100",
+   "explanation": "싹이 튼 비율 = {s} ÷ {n} × 100 = {ans} %이다."
+  },
+  {
+   "id": "thunder_distance",
+   "grade": "초등후",
+   "subject": "지구과학",
+   "unit": "소리의 속력",
+   "count": 30,
+   "params": {
+    "t": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     8,
+     10
+    ]
+   },
+   "constraint": "True",
+   "question": "번쩍이는 번개를 본 뒤 {t}초 후에 천둥소리가 들렸다. 소리의 속력을 340 m/s로 놓을 때 번개까지의 거리는?",
+   "answer": "340 * t",
+   "answer_unit": "m",
+   "answer_range": [
+    300,
+    4000
+   ],
+   "distractors": [
+    "340 / t",
+    "340 + t",
+    "34 * t"
+   ],
+   "inverse": "ans / 340 == t",
+   "explanation": "거리 = 속력 × 시간 = 340 m/s × {t} s = {ans} m이다. 번개 빛은 거의 순식간에 도달한다."
+  }
+ ]
+}

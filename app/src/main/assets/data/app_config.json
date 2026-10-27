@@ -1,0 +1,349 @@
+{
+  "version": 1,
+  "grades": [
+    {
+      "code": "K",
+      "name": "유치부",
+      "ages": "5~7세",
+      "file": "questions/K.json",
+      "stage_size": 5,
+      "choices": 3,
+      "read_aloud": true
+    },
+    {
+      "code": "P12",
+      "name": "초등 1~2학년",
+      "file": "questions/P12.json",
+      "stage_size": 5,
+      "choices": 3,
+      "read_aloud": true
+    },
+    {
+      "code": "E34",
+      "name": "초등 3~4학년",
+      "file": "questions/E34.json",
+      "stage_size": 8,
+      "choices": 4,
+      "read_aloud": false
+    },
+    {
+      "code": "E56",
+      "name": "초등 5~6학년",
+      "file": "questions/E56.json",
+      "stage_size": 8,
+      "choices": 4,
+      "read_aloud": false
+    }
+  ],
+  "grade_rules": {
+    "pick": "처음 실행할 때 프로필에서 학년을 고르고, 언제든 바꿀 수 있다. 나이·생년월일은 묻지 않는다.",
+    "adult": "성인은 따로 학년이 없다. 원하는 학년을 골라 푼다(1단계).",
+    "later": "중1~고3·성인부는 2단계에서 추가한다."
+  },
+  "daily": {
+    "new_stages_goal": 1,
+    "practice_after_goal": true,
+    "flow": [
+      "복습(있으면 먼저, 최대 5문항)",
+      "새 스테이지 1개",
+      "원하면 연습 문제(단원별 사실·계산 문항)"
+    ]
+  },
+  "feedback": {
+    "immediate": true,
+    "wrong_retry_at_stage_end": true,
+    "note": "한 문제마다 바로 정답·오답과 짧은 해설을 보여 준다. 틀린 문제는 스테이지 끝에서 한 번 더 나오고, 오답 상자에도 들어간다."
+  },
+  "hearts": {
+    "enabled": false,
+    "note": "하트(목숨)는 쓰지 않는다. 틀려도 학습이 멈추지 않는다."
+  },
+  "review": {
+    "stages_days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ],
+    "graduate_after": 30,
+    "recheck_after_graduate_days": 60,
+    "wrong_resets_to": 1,
+    "daily_cap": 5,
+    "mandatory_after_daily": true,
+    "skip_allowed": "쉬어 가기 버튼(벌칙 없음)"
+  },
+  "reminder": {
+    "only_if_review_due": true,
+    "per_day": 1,
+    "default_time": "19:00",
+    "quiet_hours": {
+      "start": "21:00",
+      "end": "08:00",
+      "apply_grades": [
+        "K",
+        "P12",
+        "E34",
+        "E56"
+      ]
+    },
+    "text_source": "dialogue.json 의 reminder 항목(마스코트는 오늘 공부한 단원의 마스코트)",
+    "android": "Android 13 이상은 알림 권한(POST_NOTIFICATIONS)을 먼저 물어본다. WorkManager로 하루 한 번 예약."
+  },
+  "rewards": {
+    "currency": "쿠키",
+    "earn": {
+      "first_correct": 1,
+      "stage_clear": 5,
+      "review_correct": 2,
+      "attendance": 3,
+      "study_days_7": 10,
+      "study_days_30": 50,
+      "chapter_clear": 20
+    },
+    "daily_cap": null,
+    "streak_rule": "'연속'이 아니라 '공부한 날' 누적으로 센다. 쉬어도 줄지 않는다. 7일·30일째 공부한 날에 보너스.",
+    "xp": {
+      "enabled": false,
+      "note": "경험치는 쓰지 않는다. 순위는 아래 weekly_ranking(가상 탐험대)만 쓴다."
+    },
+    "in_app_purchase": false,
+    "shop_tiers": {
+      "일반": [
+        10,
+        30
+      ],
+      "레어": [
+        80,
+        150
+      ],
+      "슈퍼레어": [
+        200,
+        400
+      ],
+      "유니크": [
+        500,
+        800
+      ],
+      "전설": "이벤트 한정, 되팔기 없음"
+    },
+    "gacha": false
+  },
+  "lab": {
+    "grid": [
+      8,
+      6
+    ],
+    "layers": [
+      "floor",
+      "wall",
+      "furniture",
+      "mascot",
+      "effect",
+      "ui"
+    ],
+    "rules": [
+      "아이템은 칸 좌표와 칸 크기를 저장한다",
+      "같은 칸에 두 가구를 둘 수 없다",
+      "마스코트 자리가 막히면 가장 가까운 빈칸으로 옮긴다",
+      "마스코트 장식은 슬롯마다 하나(새로 끼우면 예전 것은 자동으로 벗김)",
+      "읽을 때 이상한 항목은 지우지 않고 보관함으로 옮긴다"
+    ],
+    "status": "아이템 그림이 나온 뒤 2단계에서 만든다"
+  },
+  "tts": {
+    "engine": "안드로이드 기본 TextToSpeech(한국어, 오프라인)",
+    "voice_from": "characters.json speech.voice",
+    "read_aloud": "유치부·초등 1~2학년은 문제와 보기를 읽어 주는 버튼을 기본으로 보여 준다"
+  },
+  "backup": {
+    "stage1": "프로필 화면의 '내 기록 내보내기/불러오기'(JSON 파일)",
+    "later": "계정과 클라우드 저장은 2단계 이후"
+  },
+  "safety": {
+    "adult_needed_badge": "adult_needed=true인 실험 카드에는 '어른과 함께' 표시를 하고, 처음 볼 때 보호자 안내를 띄운다",
+    "hands_on_false": "위험한 실험은 관찰용(사진·설명)으로만 보여 준다"
+  },
+  "weekly_ranking": {
+    "enabled": true,
+    "virtual_only": true,
+    "label": "이번 주 탐험대",
+    "disclaimer": "함께 공부하는 친구들은 앱이 만든 가상의 마스코트 친구예요.",
+    "score": "이번 주에 번 쿠키 수(쓴 쿠키는 빼지 않음). cookie_ledger에서 계산한다.",
+    "week": {
+      "start": "monday",
+      "timezone": "Asia/Seoul",
+      "reset": "매주 월요일 0시에 새로 시작. 지난주 기록은 남기지 않는다."
+    },
+    "spread": [
+      0.75,
+      1.25
+    ],
+    "members": [
+      {
+        "key": "photy_1",
+        "id": "photy",
+        "name_ko": "포티",
+        "base": 10
+      },
+      {
+        "key": "elec_1",
+        "id": "elec",
+        "name_ko": "일렉",
+        "base": 15
+      },
+      {
+        "key": "celly_1",
+        "id": "celly",
+        "name_ko": "셀리",
+        "base": 20
+      },
+      {
+        "key": "vault_1",
+        "id": "vault",
+        "name_ko": "볼트",
+        "base": 25
+      },
+      {
+        "key": "boyle_1",
+        "id": "boyle",
+        "name_ko": "보일",
+        "base": 30
+      },
+      {
+        "key": "luna_1",
+        "id": "luna",
+        "name_ko": "루나",
+        "base": 35
+      },
+      {
+        "key": "clou_1",
+        "id": "clou",
+        "name_ko": "클라우",
+        "base": 40
+      },
+      {
+        "key": "pi_1",
+        "id": "pi",
+        "name_ko": "파이",
+        "base": 45
+      },
+      {
+        "key": "force_1",
+        "id": "force",
+        "name_ko": "포시",
+        "base": 50
+      },
+      {
+        "key": "echo_1",
+        "id": "echo",
+        "name_ko": "에코",
+        "base": 55
+      },
+      {
+        "key": "photy_2",
+        "id": "photy",
+        "name_ko": "포티",
+        "base": 60
+      },
+      {
+        "key": "elec_2",
+        "id": "elec",
+        "name_ko": "일렉",
+        "base": 65
+      },
+      {
+        "key": "celly_2",
+        "id": "celly",
+        "name_ko": "셀리",
+        "base": 70
+      },
+      {
+        "key": "vault_2",
+        "id": "vault",
+        "name_ko": "볼트",
+        "base": 75
+      },
+      {
+        "key": "boyle_2",
+        "id": "boyle",
+        "name_ko": "보일",
+        "base": 80
+      },
+      {
+        "key": "luna_2",
+        "id": "luna",
+        "name_ko": "루나",
+        "base": 85
+      },
+      {
+        "key": "clou_2",
+        "id": "clou",
+        "name_ko": "클라우",
+        "base": 90
+      },
+      {
+        "key": "pi_2",
+        "id": "pi",
+        "name_ko": "파이",
+        "base": 95
+      },
+      {
+        "key": "force_2",
+        "id": "force",
+        "name_ko": "포시",
+        "base": 100
+      },
+      {
+        "key": "echo_2",
+        "id": "echo",
+        "name_ko": "에코",
+        "base": 105
+      }
+    ],
+    "zero_message": "첫 쿠키를 모으면 탐험대 순위가 보여요.",
+    "tie_rule": "같은 점수면 아이가 앞에 선다.",
+    "privacy": "서버, 계정, 연락처, 이름이 없다. 모든 계산은 휴대폰 안에서 한다.",
+    "name_pool": [
+      "꿈을 꾸는",
+      "반짝이는",
+      "씩씩한",
+      "용감한",
+      "졸린",
+      "노래하는",
+      "달리는",
+      "웃는",
+      "생각하는",
+      "바다를 좋아하는",
+      "산을 오르는",
+      "별을 세는",
+      "구름 위의",
+      "무지개 같은",
+      "꼬마",
+      "작은",
+      "용기 있는",
+      "호기심 많은",
+      "춤추는",
+      "비밀 많은",
+      "장난꾸러기",
+      "조용한",
+      "엉뚱한",
+      "부지런한",
+      "다정한",
+      "신나는",
+      "탐험하는",
+      "열심인",
+      "잠자는",
+      "시끌벅적한"
+    ],
+    "name_rule": "이름 = 앞말 + 마스코트 이름(예: 꿈을 꾸는 볼트). 앞말은 설치할 때 기기마다 한 번 섞어서 정함. 같은 기기에서는 항상 같은 이름. 앞말은 겹치지 않음.",
+    "name_seed": "설치할 때 무작위 값을 하나 만들어 profile.friend_seed에 저장(개인정보 아님)"
+  },
+  "real_ranking": {
+    "enabled": false,
+    "stage": 2,
+    "who": "성인과 고등학생 이상만 사용",
+    "note": "실제 사람 순위는 서버·계정·보호자 확인이 필요해서 2단계. 1단계는 가상 탐험대만.",
+    "age_check": "나이 대신 \"고등학생 이상인지\" 한 번 확인하는 화면. 생년월일은 받지 않음."
+  }
+}

@@ -1,0 +1,493 @@
+{
+ "version": 1,
+ "grades": [
+  {
+   "grade": "유치부",
+   "code": "K",
+   "stage_size": 5,
+   "file": "questions/K.json",
+   "chapters": [
+    {
+     "id": "K_c01",
+     "title": "빛과 식물",
+     "area": "누리과정(자연탐구)",
+     "mascot": "photy",
+     "stages": 8,
+     "practice": 14
+    },
+    {
+     "id": "K_c02",
+     "title": "자석과 전기",
+     "area": "누리과정(자연탐구)",
+     "mascot": "elec",
+     "stages": 6,
+     "practice": 11
+    },
+    {
+     "id": "K_c03",
+     "title": "동물과 우리 몸",
+     "area": "누리과정(자연탐구)",
+     "mascot": "celly",
+     "stages": 9,
+     "practice": 116
+    },
+    {
+     "id": "K_c04",
+     "title": "돌과 흙",
+     "area": "누리과정(자연탐구)",
+     "mascot": "vault",
+     "stages": 6,
+     "practice": 0
+    },
+    {
+     "id": "K_c05",
+     "title": "섞고 녹이기",
+     "area": "누리과정(자연탐구)",
+     "mascot": "boyle",
+     "stages": 6,
+     "practice": 19
+    },
+    {
+     "id": "K_c06",
+     "title": "하늘과 우주",
+     "area": "누리과정(자연탐구)",
+     "mascot": "luna",
+     "stages": 6,
+     "practice": 0
+    },
+    {
+     "id": "K_c07",
+     "title": "물과 날씨",
+     "area": "누리과정(자연탐구)",
+     "mascot": "clou",
+     "stages": 8,
+     "practice": 24
+    },
+    {
+     "id": "K_c08",
+     "title": "재고 세고 나누기",
+     "area": "누리과정(자연탐구)",
+     "mascot": "pi",
+     "stages": 11,
+     "practice": 100
+    },
+    {
+     "id": "K_c09",
+     "title": "밀고 당기기",
+     "area": "누리과정(자연탐구)",
+     "mascot": "force",
+     "stages": 6,
+     "practice": 0
+    },
+    {
+     "id": "K_c10",
+     "title": "소리 놀이",
+     "area": "누리과정(자연탐구)",
+     "mascot": "echo",
+     "stages": 6,
+     "practice": 34
+    }
+   ]
+  },
+  {
+   "grade": "초등저",
+   "code": "P12",
+   "stage_size": 5,
+   "file": "questions/P12.json",
+   "chapters": [
+    {
+     "id": "P12_c01",
+     "title": "안전한 학교생활 탐색",
+     "area": "2슬01-01",
+     "mascot": "pi",
+     "stages": 7,
+     "practice": 0
+    },
+    {
+     "id": "P12_c02",
+     "title": "나를 탐색하기(몸과 감각)",
+     "area": "2슬01-02",
+     "mascot": "celly",
+     "stages": 8,
+     "practice": 10
+    },
+    {
+     "id": "P12_c03",
+     "title": "사람과 자연·동식물의 생태",
+     "area": "2슬01-04",
+     "mascot": "celly",
+     "stages": 15,
+     "practice": 180
+    },
+    {
+     "id": "P12_c04",
+     "title": "궁금한 세계 탐색",
+     "area": "2슬02-04",
+     "mascot": "luna",
+     "stages": 7,
+     "practice": 0
+    },
+    {
+     "id": "P12_c05",
+     "title": "하루의 변화",
+     "area": "2슬03-01",
+     "mascot": "photy",
+     "stages": 7,
+     "practice": 0
+    },
+    {
+     "id": "P12_c06",
+     "title": "계절과 생활",
+     "area": "2슬03-02",
+     "mascot": "clou",
+     "stages": 9,
+     "practice": 0
+    },
+    {
+     "id": "P12_c07",
+     "title": "과거·현재·미래 살펴보기",
+     "area": "2슬03-03",
+     "mascot": "vault",
+     "stages": 7,
+     "practice": 0
+    },
+    {
+     "id": "P12_c08",
+     "title": "지속가능한 생활",
+     "area": "2슬03-04",
+     "mascot": "clou",
+     "stages": 6,
+     "practice": 0
+    },
+    {
+     "id": "P12_c09",
+     "title": "생활도구의 모양과 기능",
+     "area": "2슬04-01",
+     "mascot": "force",
+     "stages": 15,
+     "practice": 38
+    },
+    {
+     "id": "P12_c10",
+     "title": "관심 주제 조사하기",
+     "area": "2슬04-03",
+     "mascot": "pi",
+     "stages": 6,
+     "practice": 18
+    },
+    {
+     "id": "P12_c11",
+     "title": "배움 연결하기",
+     "area": "2슬04-04",
+     "mascot": "pi",
+     "stages": 6,
+     "practice": 0
+    }
+   ]
+  },
+  {
+   "grade": "초등전",
+   "code": "E34",
+   "stage_size": 8,
+   "file": "questions/E34.json",
+   "chapters": [
+    {
+     "id": "E34_c01",
+     "title": "힘과 우리 생활",
+     "area": "4과01",
+     "mascot": "force",
+     "stages": 5,
+     "practice": 32
+    },
+    {
+     "id": "E34_c02",
+     "title": "동물의 생활",
+     "area": "4과02",
+     "mascot": "celly",
+     "stages": 5,
+     "practice": 325
+    },
+    {
+     "id": "E34_c03",
+     "title": "식물의 생활",
+     "area": "4과03",
+     "mascot": "photy",
+     "stages": 4,
+     "practice": 24
+    },
+    {
+     "id": "E34_c04",
+     "title": "탐구 실험실",
+     "area": "탐구",
+     "mascot": "pi",
+     "stages": 8,
+     "practice": 131
+    },
+    {
+     "id": "E34_c05",
+     "title": "생물의 한살이",
+     "area": "4과04",
+     "mascot": "celly",
+     "stages": 4,
+     "practice": 59
+    },
+    {
+     "id": "E34_c06",
+     "title": "물체와 물질",
+     "area": "4과05",
+     "mascot": "boyle",
+     "stages": 4,
+     "practice": 44
+    },
+    {
+     "id": "E34_c07",
+     "title": "지구와 바다",
+     "area": "4과06",
+     "mascot": "vault",
+     "stages": 4,
+     "practice": 5
+    },
+    {
+     "id": "E34_c08",
+     "title": "생활 속 과학",
+     "area": "생활",
+     "mascot": "echo",
+     "stages": 4,
+     "practice": 58
+    },
+    {
+     "id": "E34_c09",
+     "title": "소리의 성질",
+     "area": "4과07",
+     "mascot": "echo",
+     "stages": 4,
+     "practice": 4
+    },
+    {
+     "id": "E34_c10",
+     "title": "감염병과 건강한 생활",
+     "area": "4과08",
+     "mascot": "celly",
+     "stages": 4,
+     "practice": 0
+    },
+    {
+     "id": "E34_c11",
+     "title": "자석의 이용",
+     "area": "4과09",
+     "mascot": "elec",
+     "stages": 4,
+     "practice": 27
+    },
+    {
+     "id": "E34_c12",
+     "title": "물의 상태 변화",
+     "area": "4과10",
+     "mascot": "clou",
+     "stages": 4,
+     "practice": 8
+    },
+    {
+     "id": "E34_c13",
+     "title": "땅의 변화",
+     "area": "4과11",
+     "mascot": "vault",
+     "stages": 4,
+     "practice": 3
+    },
+    {
+     "id": "E34_c14",
+     "title": "다양한 생물과 우리 생활",
+     "area": "4과12",
+     "mascot": "celly",
+     "stages": 4,
+     "practice": 0
+    },
+    {
+     "id": "E34_c15",
+     "title": "밤하늘 관찰",
+     "area": "4과13",
+     "mascot": "luna",
+     "stages": 4,
+     "practice": 15
+    },
+    {
+     "id": "E34_c16",
+     "title": "생물과 환경",
+     "area": "4과14",
+     "mascot": "celly",
+     "stages": 4,
+     "practice": 25
+    },
+    {
+     "id": "E34_c17",
+     "title": "여러 가지 기체",
+     "area": "4과15",
+     "mascot": "boyle",
+     "stages": 5,
+     "practice": 0
+    },
+    {
+     "id": "E34_c18",
+     "title": "기후변화와 우리 생활",
+     "area": "4과16",
+     "mascot": "clou",
+     "stages": 4,
+     "practice": 0
+    }
+   ]
+  },
+  {
+   "grade": "초등후",
+   "code": "E56",
+   "stage_size": 8,
+   "file": "questions/E56.json",
+   "chapters": [
+    {
+     "id": "E56_c01",
+     "title": "지층과 화석",
+     "area": "6과01",
+     "mascot": "vault",
+     "stages": 5,
+     "practice": 5
+    },
+    {
+     "id": "E56_c02",
+     "title": "빛의 성질",
+     "area": "6과02",
+     "mascot": "photy",
+     "stages": 5,
+     "practice": 25
+    },
+    {
+     "id": "E56_c03",
+     "title": "용해와 용액",
+     "area": "6과03",
+     "mascot": "boyle",
+     "stages": 5,
+     "practice": 37
+    },
+    {
+     "id": "E56_c04",
+     "title": "탐구 실험실",
+     "area": "탐구",
+     "mascot": "pi",
+     "stages": 8,
+     "practice": 44
+    },
+    {
+     "id": "E56_c05",
+     "title": "우리 몸의 구조와 기능",
+     "area": "6과04",
+     "mascot": "celly",
+     "stages": 4,
+     "practice": 28
+    },
+    {
+     "id": "E56_c06",
+     "title": "혼합물의 분리",
+     "area": "6과05",
+     "mascot": "boyle",
+     "stages": 5,
+     "practice": 0
+    },
+    {
+     "id": "E56_c07",
+     "title": "날씨와 우리 생활",
+     "area": "6과06",
+     "mascot": "clou",
+     "stages": 5,
+     "practice": 0
+    },
+    {
+     "id": "E56_c08",
+     "title": "생활 속 과학",
+     "area": "생활",
+     "mascot": "echo",
+     "stages": 5,
+     "practice": 2
+    },
+    {
+     "id": "E56_c09",
+     "title": "열과 우리 생활",
+     "area": "6과07",
+     "mascot": "photy",
+     "stages": 5,
+     "practice": 0
+    },
+    {
+     "id": "E56_c10",
+     "title": "자원과 에너지",
+     "area": "6과08",
+     "mascot": "force",
+     "stages": 4,
+     "practice": 18
+    },
+    {
+     "id": "E56_c11",
+     "title": "산과 염기",
+     "area": "6과09",
+     "mascot": "boyle",
+     "stages": 5,
+     "practice": 0
+    },
+    {
+     "id": "E56_c12",
+     "title": "물체의 운동",
+     "area": "6과10",
+     "mascot": "force",
+     "stages": 5,
+     "practice": 98
+    },
+    {
+     "id": "E56_c13",
+     "title": "식물의 구조와 기능",
+     "area": "6과11",
+     "mascot": "photy",
+     "stages": 5,
+     "practice": 41
+    },
+    {
+     "id": "E56_c14",
+     "title": "지구의 운동",
+     "area": "6과12",
+     "mascot": "luna",
+     "stages": 5,
+     "practice": 1
+    },
+    {
+     "id": "E56_c15",
+     "title": "계절의 변화",
+     "area": "6과13",
+     "mascot": "luna",
+     "stages": 5,
+     "practice": 1
+    },
+    {
+     "id": "E56_c16",
+     "title": "물질의 연소",
+     "area": "6과14",
+     "mascot": "boyle",
+     "stages": 5,
+     "practice": 0
+    },
+    {
+     "id": "E56_c17",
+     "title": "전기의 이용",
+     "area": "6과15",
+     "mascot": "elec",
+     "stages": 5,
+     "practice": 27
+    },
+    {
+     "id": "E56_c18",
+     "title": "과학과 나의 진로",
+     "area": "6과16",
+     "mascot": "pi",
+     "stages": 5,
+     "practice": 0
+    }
+   ]
+  }
+ ]
+}

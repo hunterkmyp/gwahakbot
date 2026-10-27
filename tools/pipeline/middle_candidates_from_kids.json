@@ -1,0 +1,2268 @@
+[
+ {
+  "id": "kid_e_phy_0011",
+  "grade": "중등후보",
+  "subject": "물리",
+  "unit": "힘",
+  "format": "card",
+  "hands_on": true,
+  "method": {
+   "materials": [
+    "용수철저울",
+    "추 여러 개"
+   ],
+   "steps": [
+    "저울을 걸어요",
+    "추를 하나씩 매달아요",
+    "눈금을 읽어요"
+   ],
+   "safety": "추가 발등에 떨어지지 않게 해요."
+  },
+  "question": "용수철저울에 물체를 매달면 눈금이 내려가는 까닭은?",
+  "choices": [
+   "물체가 소리를 내서",
+   "물체가 따뜻해서",
+   "자석이 있어서",
+   "물체에 중력이 작용하기 때문이에요"
+  ],
+  "answer": 3,
+  "explanation": "중력이 물체를 아래로 당겨요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_e_che_0026",
+  "grade": "중등후보",
+  "subject": "화학",
+  "unit": "공기",
+  "format": "concept",
+  "hands_on": false,
+  "method": {
+   "materials": [],
+   "steps": [],
+   "safety": ""
+  },
+  "question": "공기 중에 가장 많은 기체는 무엇일까요?",
+  "choices": [
+   "이산화 탄소",
+   "질소",
+   "수소",
+   "산소"
+  ],
+  "answer": 1,
+  "explanation": "공기의 약 78%는 질소예요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_e_phy_0036",
+  "grade": "중등후보",
+  "subject": "물리",
+  "unit": "힘",
+  "format": "concept",
+  "hands_on": false,
+  "method": {
+   "materials": [],
+   "steps": [],
+   "safety": ""
+  },
+  "question": "공이 굴러가다 멈추는 데 영향을 주는 힘은?",
+  "choices": [
+   "자기력",
+   "부력",
+   "전기력",
+   "마찰력"
+  ],
+  "answer": 3,
+  "explanation": "바닥과 공 사이의 마찰력이 공을 멈추게 해요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_e_phy_0037",
+  "grade": "중등후보",
+  "subject": "물리",
+  "unit": "무게",
+  "format": "concept",
+  "hands_on": false,
+  "method": {
+   "materials": [],
+   "steps": [],
+   "safety": ""
+  },
+  "question": "지구가 물체를 아래로 끌어당기는 힘은?",
+  "choices": [
+   "마찰력",
+   "중력",
+   "탄성력",
+   "부력"
+  ],
+  "answer": 1,
+  "explanation": "지구의 중력이 물체를 끌어당겨요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_e_ear_0030",
+  "grade": "중등후보",
+  "subject": "지구과학",
+  "unit": "하늘",
+  "format": "concept",
+  "hands_on": false,
+  "method": {
+   "materials": [],
+   "steps": [],
+   "safety": ""
+  },
+  "question": "맑은 날 낮 하늘이 파랗게 보이는 까닭으로 알맞은 것은?",
+  "choices": [
+   "별이 파란빛을 내기 때문이에요",
+   "땅이 파랗기 때문이에요",
+   "햇빛이 공기 중에서 흩어지기 때문이에요",
+   "바다 색이 비치기 때문이에요"
+  ],
+  "answer": 2,
+  "explanation": "파란빛이 공기에 잘 흩어져서 하늘이 파랗게 보여요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_e_phy_0057",
+  "grade": "중등후보",
+  "subject": "물리",
+  "unit": "전기",
+  "format": "card",
+  "hands_on": true,
+  "method": {
+   "materials": [
+    "풍선",
+    "털옷"
+   ],
+   "steps": [
+    "풍선을 털옷에 문질러요",
+    "머리카락 가까이에 가져가요"
+   ],
+   "safety": "풍선 조각을 입에 넣지 않아요."
+  },
+  "question": "풍선을 털옷에 문질러 머리카락 가까이에 가져가면 어떻게 될까요?",
+  "choices": [
+   "머리카락이 녹아요",
+   "머리카락이 풍선에 끌려가요",
+   "머리카락이 빨개져요",
+   "풍선이 터져요"
+  ],
+  "answer": 1,
+  "explanation": "문지르면 정전기가 생겨 서로 끌어당겨요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_e_phy_0058",
+  "grade": "중등후보",
+  "subject": "물리",
+  "unit": "전기",
+  "format": "concept",
+  "hands_on": false,
+  "method": {
+   "materials": [],
+   "steps": [],
+   "safety": ""
+  },
+  "question": "겨울철 옷을 벗을 때 따끔한 느낌이 드는 까닭은?",
+  "choices": [
+   "옷이 소리를 내서",
+   "옷이 불타서",
+   "옷이 녹아서",
+   "정전기가 생기기 때문이에요"
+  ],
+  "answer": 3,
+  "explanation": "마찰로 생긴 정전기가 방전돼요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_e_phy_0060",
+  "grade": "중등후보",
+  "subject": "물리",
+  "unit": "힘",
+  "format": "concept",
+  "hands_on": false,
+  "method": {
+   "materials": [],
+   "steps": [],
+   "safety": ""
+  },
+  "question": "고무줄을 당겼다 놓으면 원래대로 돌아가려는 성질은?",
+  "choices": [
+   "탄성",
+   "마찰",
+   "자기력",
+   "중력"
+  ],
+  "answer": 0,
+  "explanation": "탄성은 늘었다 줄어드는 성질이에요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_phy_0018",
+  "grade": "중등후보",
+  "subject": "물리",
+  "unit": "부력",
+  "format": "card",
+  "hands_on": true,
+  "method": {
+   "materials": [
+    "용수철저울",
+    "추",
+    "물이 든 컵"
+   ],
+   "steps": [
+    "추를 공기 중에서 재요",
+    "물속에 담그고 다시 재요"
+   ],
+   "safety": "추가 컵 바닥에 닿지 않게 해요."
+  },
+  "question": "추를 물속에 담그면 용수철저울의 눈금이 줄어드는 까닭은?",
+  "choices": [
+   "물이 추를 녹여서",
+   "물이 위로 밀어 올리기 때문이에요",
+   "추가 가벼워져서",
+   "공기가 사라져서"
+  ],
+  "answer": 1,
+  "explanation": "물체가 물에 잠기면 부력이 작용해요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_phy_0020",
+  "grade": "중등후보",
+  "subject": "물리",
+  "unit": "파동",
+  "format": "concept",
+  "hands_on": false,
+  "method": {
+   "materials": [],
+   "steps": [],
+   "safety": ""
+  },
+  "question": "물결을 만들면 물 위의 나뭇잎은 어떻게 움직일까요?",
+  "choices": [
+   "물속으로 가라앉아요",
+   "물 밖으로 나가요",
+   "물결과 함께 멀리 가요",
+   "제자리에서 위아래로 움직여요"
+  ],
+  "answer": 3,
+  "explanation": "파동은 에너지를 전달하지만 물질은 크게 이동하지 않아요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_che_0017",
+  "grade": "중등후보",
+  "subject": "화학",
+  "unit": "분리",
+  "format": "card",
+  "hands_on": true,
+  "method": {
+   "materials": [
+    "거름종이",
+    "사인펜",
+    "컵",
+    "물"
+   ],
+   "steps": [
+    "거름종이에 사인펜 점을 찍어요",
+    "종이 끝을 물에 담가요",
+    "번지는 색을 관찰해요"
+   ],
+   "safety": "물이 튀지 않게 해요."
+  },
+  "question": "색깔 사인펜 잉크를 거름종이에 찍고 물에 담그면 일어나는 일은?",
+  "choices": [
+   "잉크가 모두 녹아요",
+   "색이 사라져요",
+   "색이 번지며 여러 색으로 나뉘어요",
+   "물이 얼어요"
+  ],
+  "answer": 2,
+  "explanation": "물질마다 이동 속도가 달라 색이 나뉘어요(크로마토그래피).",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_che_0018",
+  "grade": "중등후보",
+  "subject": "화학",
+  "unit": "분리",
+  "format": "concept",
+  "hands_on": false,
+  "method": {
+   "materials": [],
+   "steps": [],
+   "safety": ""
+  },
+  "question": "물과 에탄올 혼합물을 분리하는 방법으로 알맞은 것은?",
+  "choices": [
+   "끓는점 차이를 이용한 증류",
+   "손으로 고르기",
+   "자석으로 끌기",
+   "체로 거르기"
+  ],
+  "answer": 0,
+  "explanation": "끓는점이 다르면 증류로 분리해요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_che_0022",
+  "grade": "중등후보",
+  "subject": "화학",
+  "unit": "기체",
+  "format": "concept",
+  "hands_on": false,
+  "method": {
+   "materials": [],
+   "steps": [],
+   "safety": ""
+  },
+  "question": "드라이아이스가 직접 기체로 변하는 현상은?",
+  "choices": [
+   "응결",
+   "응고",
+   "융해",
+   "승화"
+  ],
+  "answer": 3,
+  "explanation": "고체가 기체로 바로 변하는 것이 승화예요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_bio_0028",
+  "grade": "중등후보",
+  "subject": "생물",
+  "unit": "감각",
+  "format": "concept",
+  "hands_on": false,
+  "method": {
+   "materials": [],
+   "steps": [],
+   "safety": ""
+  },
+  "question": "눈에서 물체의 상이 맺히는 부분은?",
+  "choices": [
+   "고막",
+   "혀",
+   "망막",
+   "콧구멍"
+  ],
+  "answer": 2,
+  "explanation": "빛이 망막에 맺혀 상이 만들어져요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_ear_0012",
+  "grade": "중등후보",
+  "subject": "지구과학",
+  "unit": "날씨",
+  "format": "concept",
+  "hands_on": false,
+  "method": {
+   "materials": [],
+   "steps": [],
+   "safety": ""
+  },
+  "question": "우리나라 겨울철 날씨에 큰 영향을 주는 기단은?",
+  "choices": [
+   "오호츠크해 기단",
+   "적도 기단",
+   "북태평양 기단",
+   "시베리아 기단"
+  ],
+  "answer": 3,
+  "explanation": "겨울에는 차갑고 건조한 시베리아 기단이 영향을 줘요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_ear_0024",
+  "grade": "중등후보",
+  "subject": "지구과학",
+  "unit": "지진",
+  "format": "concept",
+  "hands_on": false,
+  "method": {
+   "materials": [],
+   "steps": [],
+   "safety": ""
+  },
+  "question": "판이 부딪히는 곳에서 자주 일어나는 현상은?",
+  "choices": [
+   "서리",
+   "비",
+   "지진과 화산",
+   "안개"
+  ],
+  "answer": 2,
+  "explanation": "판 경계에서 지진과 화산 활동이 많아요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_ear_0025",
+  "grade": "중등후보",
+  "subject": "지구과학",
+  "unit": "지구",
+  "format": "card",
+  "hands_on": true,
+  "method": {
+   "materials": [
+    "삶은 달걀(어른)"
+   ],
+   "steps": [
+    "달걀을 반으로 잘라요(어른)",
+    "껍질, 흰자, 노른자를 지구 내부와 비교해요"
+   ],
+   "safety": "칼은 어른이 써요. 먹지 않아요."
+  },
+  "question": "지구 내부를 층으로 나누면 가장 바깥쪽은?",
+  "choices": [
+   "맨틀",
+   "내핵",
+   "지각",
+   "외핵"
+  ],
+  "answer": 2,
+  "explanation": "가장 바깥은 얇은 암석층인 지각이에요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_inq_0017",
+  "grade": "중등후보",
+  "subject": "탐구·측정",
+  "unit": "측정",
+  "format": "concept",
+  "hands_on": false,
+  "method": {
+   "materials": [],
+   "steps": [],
+   "safety": ""
+  },
+  "question": "질량 20 g, 부피 10 cm³인 물체의 밀도는?",
+  "choices": [
+   "2 g/cm³",
+   "200 g/cm³",
+   "0.5 g/cm³",
+   "30 g/cm³"
+  ],
+  "answer": 0,
+  "explanation": "밀도 = 질량 ÷ 부피 = 20 ÷ 10 = 2예요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_phy_0034",
+  "grade": "중등후보",
+  "subject": "물리",
+  "unit": "힘",
+  "format": "card",
+  "hands_on": true,
+  "method": {
+   "materials": [
+    "줄",
+    "표시 천"
+   ],
+   "steps": [
+    "줄 가운데 천을 묶어요",
+    "양쪽에서 같은 힘으로 당겨요",
+    "천의 움직임을 관찰해요"
+   ],
+   "safety": "줄이 끊어지지 않게 하고 넘어지지 않게 해요."
+  },
+  "question": "두 사람이 같은 크기의 힘으로 줄을 반대 방향으로 당기면 줄은?",
+  "choices": [
+   "사라져요",
+   "한쪽으로 가요",
+   "끊어져요",
+   "움직이지 않아요"
+  ],
+  "answer": 3,
+  "explanation": "힘의 크기가 같고 방향이 반대면 합력이 0이에요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_phy_0035",
+  "grade": "중등후보",
+  "subject": "물리",
+  "unit": "힘",
+  "format": "concept",
+  "hands_on": false,
+  "method": {
+   "materials": [],
+   "steps": [],
+   "safety": ""
+  },
+  "question": "물체가 정지해 있을 때 작용하는 힘의 관계는?",
+  "choices": [
+   "힘이 하나도 없어요",
+   "힘이 서로 균형을 이루고 있어요",
+   "항상 중력이 없어요",
+   "한 가지 힘만 있어요"
+  ],
+  "answer": 1,
+  "explanation": "정지한 물체는 작용하는 힘이 균형을 이뤄요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_phy_0036",
+  "grade": "중등후보",
+  "subject": "물리",
+  "unit": "힘",
+  "format": "card",
+  "hands_on": true,
+  "method": {
+   "materials": [
+    "스케이트보드나 바퀴 의자"
+   ],
+   "steps": [
+    "바닥이 매끄러운 곳에서 벽을 밀어요",
+    "몸의 움직임을 관찰해요"
+   ],
+   "safety": "주변에 부딪힐 것이 없는지 확인하고 헬멧을 써요."
+  },
+  "question": "스케이트보드에 올라 벽을 밀면 몸이 뒤로 밀리는 현상을 설명하는 법칙은?",
+  "choices": [
+   "작용 반작용 법칙",
+   "만유인력 법칙",
+   "가속도 법칙",
+   "관성의 법칙"
+  ],
+  "answer": 0,
+  "explanation": "벽을 미는 힘에 반대 방향의 힘이 생겨요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_phy_0037",
+  "grade": "중등후보",
+  "subject": "물리",
+  "unit": "힘",
+  "format": "concept",
+  "hands_on": false,
+  "method": {
+   "materials": [],
+   "steps": [],
+   "safety": ""
+  },
+  "question": "버스가 갑자기 출발하면 몸이 뒤로 쏠리는 까닭은?",
+  "choices": [
+   "부력 때문이에요",
+   "관성 때문이에요",
+   "중력이 사라져서",
+   "자기력 때문이에요"
+  ],
+  "answer": 1,
+  "explanation": "정지해 있던 몸은 계속 정지하려는 성질이 있어요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_phy_0038",
+  "grade": "중등후보",
+  "subject": "물리",
+  "unit": "에너지",
+  "format": "concept",
+  "hands_on": false,
+  "method": {
+   "materials": [],
+   "steps": [],
+   "safety": ""
+  },
+  "question": "롤러코스터가 가장 높은 곳에서 가진 에너지는?",
+  "choices": [
+   "위치 에너지",
+   "열 에너지",
+   "소리 에너지",
+   "운동 에너지"
+  ],
+  "answer": 0,
+  "explanation": "높은 곳일수록 위치 에너지가 커요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_phy_0040",
+  "grade": "중등후보",
+  "subject": "물리",
+  "unit": "에너지",
+  "format": "card",
+  "hands_on": true,
+  "method": {
+   "materials": [
+    "손발전기",
+    "전구"
+   ],
+   "steps": [
+    "발전기를 손으로 돌려요",
+    "전구가 켜지는지 봐요"
+   ],
+   "safety": "손가락이 끼이지 않게 해요."
+  },
+  "question": "손으로 롤러를 굴려 발전기를 돌리면 전구가 켜지는 까닭은?",
+  "choices": [
+   "전구가 자석이어서",
+   "전구가 손을 좋아해서",
+   "전구가 열을 받아서",
+   "운동 에너지가 전기 에너지로 바뀌기 때문이에요"
+  ],
+  "answer": 3,
+  "explanation": "발전기는 운동 에너지를 전기 에너지로 바꿔요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_che_0029",
+  "grade": "중등후보",
+  "subject": "화학",
+  "unit": "용해",
+  "format": "concept",
+  "hands_on": false,
+  "method": {
+   "materials": [],
+   "steps": [],
+   "safety": ""
+  },
+  "question": "사이다의 탄산이 잘 날아가지 않게 하려면?",
+  "choices": [
+   "흔들어요",
+   "뚜껑을 열어 둬요",
+   "뜨겁게 둬요",
+   "차게 보관해요"
+  ],
+  "answer": 3,
+  "explanation": "기체는 온도가 낮을수록 잘 녹아요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_che_0033",
+  "grade": "중등후보",
+  "subject": "화학",
+  "unit": "원소",
+  "format": "concept",
+  "hands_on": false,
+  "method": {
+   "materials": [],
+   "steps": [],
+   "safety": ""
+  },
+  "question": "물을 전기 분해하면 얻어지는 기체는?",
+  "choices": [
+   "이산화 탄소",
+   "수소와 산소",
+   "질소와 헬륨",
+   "염소"
+  ],
+  "answer": 1,
+  "explanation": "물은 수소와 산소로 이루어져 있어요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_che_0034",
+  "grade": "중등후보",
+  "subject": "화학",
+  "unit": "원소",
+  "format": "concept",
+  "hands_on": false,
+  "method": {
+   "materials": [],
+   "steps": [],
+   "safety": ""
+  },
+  "question": "공기 중에서 산소는 약 몇 %를 차지할까요?",
+  "choices": [
+   "약 78%",
+   "약 50%",
+   "약 21%",
+   "약 1%"
+  ],
+  "answer": 2,
+  "explanation": "공기의 약 21%가 산소예요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_bio_0040",
+  "grade": "중등후보",
+  "subject": "생물",
+  "unit": "몸",
+  "format": "concept",
+  "hands_on": false,
+  "method": {
+   "materials": [],
+   "steps": [],
+   "safety": ""
+  },
+  "question": "뼈 속의 골수가 하는 일은?",
+  "choices": [
+   "소리를 들어요",
+   "혈액을 만들어요",
+   "소화를 해요",
+   "빛을 감지해요"
+  ],
+  "answer": 1,
+  "explanation": "골수는 혈액 세포를 만들어요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_ear_0040",
+  "grade": "중등후보",
+  "subject": "지구과학",
+  "unit": "지층",
+  "format": "card",
+  "hands_on": true,
+  "method": {
+   "materials": [
+    "색 찰흙",
+    "판"
+   ],
+   "steps": [
+    "찰흙을 여러 색으로 쌓아요",
+    "양쪽에서 천천히 밀어요",
+    "모양 변화를 관찰해요"
+   ],
+   "safety": "찰흙을 먹지 않아요."
+  },
+  "question": "찰흙 층을 여러 색으로 쌓고 옆에서 밀면 지층이 휘어지는 현상은?",
+  "choices": [
+   "풍화",
+   "습곡",
+   "단층",
+   "퇴적"
+  ],
+  "answer": 1,
+  "explanation": "힘을 받아 지층이 휘어지는 것이 습곡이에요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_ear_0041",
+  "grade": "중등후보",
+  "subject": "지구과학",
+  "unit": "지층",
+  "format": "concept",
+  "hands_on": false,
+  "method": {
+   "materials": [],
+   "steps": [],
+   "safety": ""
+  },
+  "question": "지층이 끊어져 어긋나는 현상은?",
+  "choices": [
+   "습곡",
+   "풍화",
+   "단층",
+   "퇴적"
+  ],
+  "answer": 2,
+  "explanation": "지층이 끊어져 어긋나면 단층이에요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_ear_0042",
+  "grade": "중등후보",
+  "subject": "지구과학",
+  "unit": "지층",
+  "format": "concept",
+  "hands_on": false,
+  "method": {
+   "materials": [],
+   "steps": [],
+   "safety": ""
+  },
+  "question": "화석 중 옛 환경을 알려 주는 화석을 무엇이라고 할까요?",
+  "choices": [
+   "시상 화석",
+   "표준 화석",
+   "바람 화석",
+   "분해 화석"
+  ],
+  "answer": 0,
+  "explanation": "산호 화석은 따뜻하고 얕은 바다를 알려 줘요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_ear_0045",
+  "grade": "중등후보",
+  "subject": "지구과학",
+  "unit": "지진",
+  "format": "concept",
+  "hands_on": false,
+  "method": {
+   "materials": [],
+   "steps": [],
+   "safety": ""
+  },
+  "question": "진원 바로 위의 지표면 지점을 무엇이라고 할까요?",
+  "choices": [
+   "진원",
+   "단층",
+   "판",
+   "진앙"
+  ],
+  "answer": 3,
+  "explanation": "진앙은 진원의 바로 위 지표 지점이에요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_ear_0046",
+  "grade": "중등후보",
+  "subject": "지구과학",
+  "unit": "바다",
+  "format": "concept",
+  "hands_on": false,
+  "method": {
+   "materials": [],
+   "steps": [],
+   "safety": ""
+  },
+  "question": "해류 중 따뜻한 물이 흐르는 흐름은?",
+  "choices": [
+   "조류",
+   "파도",
+   "난류",
+   "한류"
+  ],
+  "answer": 2,
+  "explanation": "난류는 따뜻한 해류예요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_inq_0025",
+  "grade": "중등후보",
+  "subject": "탐구·측정",
+  "unit": "변인",
+  "format": "concept",
+  "hands_on": false,
+  "method": {
+   "materials": [],
+   "steps": [],
+   "safety": ""
+  },
+  "question": "실험에서 같게 하는 조건을 무엇이라고 할까요?",
+  "choices": [
+   "조작 변인",
+   "관찰 변인",
+   "통제 변인",
+   "종속 변인"
+  ],
+  "answer": 2,
+  "explanation": "통제 변인은 같게 유지하는 조건이에요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_inq_0026",
+  "grade": "중등후보",
+  "subject": "탐구·측정",
+  "unit": "변인",
+  "format": "concept",
+  "hands_on": false,
+  "method": {
+   "materials": [],
+   "steps": [],
+   "safety": ""
+  },
+  "question": "실험에서 바꾸는 조건을 무엇이라고 할까요?",
+  "choices": [
+   "종속 결과",
+   "종속 변인",
+   "통제 변인",
+   "조작 변인"
+  ],
+  "answer": 3,
+  "explanation": "조작 변인은 일부러 바꾸는 조건이에요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_inq_0027",
+  "grade": "중등후보",
+  "subject": "탐구·측정",
+  "unit": "변인",
+  "format": "concept",
+  "hands_on": false,
+  "method": {
+   "materials": [],
+   "steps": [],
+   "safety": ""
+  },
+  "question": "실험 결과로 측정되는 것을 무엇이라고 할까요?",
+  "choices": [
+   "종속 변인",
+   "관찰자",
+   "통제 변인",
+   "조작 변인"
+  ],
+  "answer": 0,
+  "explanation": "종속 변인은 결과로 측정하는 값이에요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_phy_0051",
+  "grade": "중등후보",
+  "subject": "물리",
+  "unit": "힘",
+  "format": "card",
+  "hands_on": true,
+  "method": {
+   "materials": [
+    "도르래",
+    "줄",
+    "추"
+   ],
+   "steps": [
+    "줄을 도르래에 걸어요",
+    "아래로 당겨 추를 올려요"
+   ],
+   "safety": "추가 떨어지지 않게 해요."
+  },
+  "question": "도르래에 줄을 걸어 물체를 올릴 때 힘의 방향을 바꾸는 것은?",
+  "choices": [
+   "경사면",
+   "고정 도르래",
+   "나사",
+   "지레"
+  ],
+  "answer": 1,
+  "explanation": "고정 도르래는 힘의 방향을 바꿔 줘요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_phy_0054",
+  "grade": "중등후보",
+  "subject": "물리",
+  "unit": "힘",
+  "format": "concept",
+  "hands_on": false,
+  "method": {
+   "materials": [],
+   "steps": [],
+   "safety": ""
+  },
+  "question": "물체의 질량과 무게의 차이로 알맞은 것은?",
+  "choices": [
+   "무게는 항상 0이에요",
+   "질량은 변하지 않고 무게는 중력에 따라 변해요",
+   "둘 다 같아요",
+   "질량은 중력에 따라 변해요"
+  ],
+  "answer": 1,
+  "explanation": "질량은 고유한 양, 무게는 중력의 크기예요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_phy_0055",
+  "grade": "중등후보",
+  "subject": "물리",
+  "unit": "힘",
+  "format": "concept",
+  "hands_on": false,
+  "method": {
+   "materials": [],
+   "steps": [],
+   "safety": ""
+  },
+  "question": "달에서 물체의 무게가 지구보다 작은 까닭은?",
+  "choices": [
+   "달의 중력이 더 작기 때문이에요",
+   "달의 공기가 많기 때문이에요",
+   "달이 더 가까워서",
+   "달이 더 빨리 돌아서"
+  ],
+  "answer": 0,
+  "explanation": "달의 중력은 지구의 약 1/6이에요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_phy_0059",
+  "grade": "중등후보",
+  "subject": "물리",
+  "unit": "파동",
+  "format": "card",
+  "hands_on": true,
+  "method": {
+   "materials": [
+    "슬링키",
+    "넓은 바닥"
+   ],
+   "steps": [
+    "한쪽 끝을 흔들어요",
+    "물결이 지나가는 모습을 관찰해요"
+   ],
+   "safety": "용수철이 튕겨 다치지 않게 해요."
+  },
+  "question": "슬링키(용수철 장난감)를 흔들면 에너지가 전달되는 모습은?",
+  "choices": [
+   "모양이 사라져요",
+   "물결이 옮겨 가요",
+   "제자리에서 멈춰요",
+   "불이 켜져요"
+  ],
+  "answer": 1,
+  "explanation": "파동은 에너지를 전달해요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_phy_0061",
+  "grade": "중등후보",
+  "subject": "물리",
+  "unit": "소리",
+  "format": "concept",
+  "hands_on": false,
+  "method": {
+   "materials": [],
+   "steps": [],
+   "safety": ""
+  },
+  "question": "높은 소리일수록 파동의 어떤 값이 커질까요?",
+  "choices": [
+   "세기만",
+   "색",
+   "진동수",
+   "속력만"
+  ],
+  "answer": 2,
+  "explanation": "진동수가 클수록 높은 소리예요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_phy_0063",
+  "grade": "중등후보",
+  "subject": "물리",
+  "unit": "전자기",
+  "format": "card",
+  "hands_on": true,
+  "method": {
+   "materials": [
+    "코일",
+    "막대자석",
+    "검류계"
+   ],
+   "steps": [
+    "코일에 자석을 넣었다 빼요",
+    "검류계 바늘의 움직임을 관찰해요"
+   ],
+   "safety": "전선을 오래 연결하지 않아요."
+  },
+  "question": "코일 속에 자석을 넣었다 뺐다 하면 전류가 생기는 현상은?",
+  "choices": [
+   "증발",
+   "전자기 유도",
+   "마찰",
+   "정전기"
+  ],
+  "answer": 1,
+  "explanation": "자기장 변화로 전류가 생겨요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_phy_0064",
+  "grade": "중등후보",
+  "subject": "물리",
+  "unit": "전자기",
+  "format": "concept",
+  "hands_on": false,
+  "method": {
+   "materials": [],
+   "steps": [],
+   "safety": ""
+  },
+  "question": "전동기(모터)가 하는 일은?",
+  "choices": [
+   "전기 에너지를 운동 에너지로 바꿔요",
+   "운동을 전기로 바꿔요",
+   "열을 소리로 바꿔요",
+   "빛을 열로 바꿔요"
+  ],
+  "answer": 0,
+  "explanation": "모터는 전류가 흐르는 도선에 힘이 작용해 돌아요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_che_0042",
+  "grade": "중등후보",
+  "subject": "화학",
+  "unit": "물질",
+  "format": "concept",
+  "hands_on": false,
+  "method": {
+   "materials": [],
+   "steps": [],
+   "safety": ""
+  },
+  "question": "물체의 부피가 같을 때 질량이 더 큰 물질의 밀도는?",
+  "choices": [
+   "더 커요",
+   "더 작아요",
+   "0이에요",
+   "같아요"
+  ],
+  "answer": 0,
+  "explanation": "밀도 = 질량 ÷ 부피예요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_che_0045",
+  "grade": "중등후보",
+  "subject": "화학",
+  "unit": "분리",
+  "format": "concept",
+  "hands_on": false,
+  "method": {
+   "materials": [],
+   "steps": [],
+   "safety": ""
+  },
+  "question": "바닷물에서 깨끗한 물을 얻는 방법은?",
+  "choices": [
+   "손으로 고르기",
+   "거르기",
+   "자석 이용",
+   "증류"
+  ],
+  "answer": 3,
+  "explanation": "끓여서 나온 수증기를 식히면 순수한 물을 얻어요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_che_0046",
+  "grade": "중등후보",
+  "subject": "화학",
+  "unit": "분리",
+  "format": "concept",
+  "hands_on": false,
+  "method": {
+   "materials": [],
+   "steps": [],
+   "safety": ""
+  },
+  "question": "사인펜 잉크의 색 성분이 서로 다른 속도로 이동하는 현상을 이용한 분리 방법은?",
+  "choices": [
+   "자석 분리",
+   "크로마토그래피",
+   "거르기",
+   "증류"
+  ],
+  "answer": 1,
+  "explanation": "성분마다 이동 속도가 달라 분리돼요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_che_0061",
+  "grade": "중등후보",
+  "subject": "화학",
+  "unit": "변화",
+  "format": "concept",
+  "hands_on": false,
+  "method": {
+   "materials": [],
+   "steps": [],
+   "safety": ""
+  },
+  "question": "물질이 산소와 결합하는 반응을 무엇이라고 할까요?",
+  "choices": [
+   "산화",
+   "증발",
+   "중화",
+   "환원"
+  ],
+  "answer": 0,
+  "explanation": "산소와 결합하는 반응이 산화예요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_bio_0048",
+  "grade": "중등후보",
+  "subject": "생물",
+  "unit": "식물",
+  "format": "concept",
+  "hands_on": false,
+  "method": {
+   "materials": [],
+   "steps": [],
+   "safety": ""
+  },
+  "question": "떡잎이 한 장인 식물은?",
+  "choices": [
+   "해바라기",
+   "나팔꽃",
+   "벼",
+   "강낭콩"
+  ],
+  "answer": 2,
+  "explanation": "벼와 옥수수는 외떡잎식물이에요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_bio_0058",
+  "grade": "중등후보",
+  "subject": "생물",
+  "unit": "몸",
+  "format": "concept",
+  "hands_on": false,
+  "method": {
+   "materials": [],
+   "steps": [],
+   "safety": ""
+  },
+  "question": "소장에서 하는 주된 일은?",
+  "choices": [
+   "영양소 흡수",
+   "산소 생성",
+   "소리 듣기",
+   "냄새 맡기"
+  ],
+  "answer": 0,
+  "explanation": "소장에서 영양소가 흡수돼요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_bio_0060",
+  "grade": "중등후보",
+  "subject": "생물",
+  "unit": "몸",
+  "format": "concept",
+  "hands_on": false,
+  "method": {
+   "materials": [],
+   "steps": [],
+   "safety": ""
+  },
+  "question": "동맥과 정맥 중 심장에서 나가는 혈액이 흐르는 혈관은?",
+  "choices": [
+   "모세 혈관",
+   "동맥",
+   "림프관",
+   "정맥"
+  ],
+  "answer": 1,
+  "explanation": "동맥은 심장에서 나가는 혈액이 흘러요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_ear_0054",
+  "grade": "중등후보",
+  "subject": "지구과학",
+  "unit": "지구",
+  "format": "concept",
+  "hands_on": false,
+  "method": {
+   "materials": [],
+   "steps": [],
+   "safety": ""
+  },
+  "question": "지구 내부에서 가장 두꺼운 층은?",
+  "choices": [
+   "내핵",
+   "지각",
+   "맨틀",
+   "외핵"
+  ],
+  "answer": 2,
+  "explanation": "맨틀이 가장 두꺼운 층이에요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_ear_0059",
+  "grade": "중등후보",
+  "subject": "지구과학",
+  "unit": "천체",
+  "format": "concept",
+  "hands_on": false,
+  "method": {
+   "materials": [],
+   "steps": [],
+   "safety": ""
+  },
+  "question": "혜성의 꼬리가 태양 반대쪽으로 향하는 까닭은?",
+  "choices": [
+   "지구가 당겨서",
+   "태양풍과 복사압 때문이에요",
+   "혜성이 얼어서",
+   "혜성이 회전해서"
+  ],
+  "answer": 1,
+  "explanation": "태양에서 불어오는 입자 때문에 꼬리가 반대로 향해요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_ear_0068",
+  "grade": "중등후보",
+  "subject": "지구과학",
+  "unit": "바다",
+  "format": "concept",
+  "hands_on": false,
+  "method": {
+   "materials": [],
+   "steps": [],
+   "safety": ""
+  },
+  "question": "해류에 영향을 주는 것은?",
+  "choices": [
+   "소리만",
+   "달의 그림자만",
+   "태양 전지",
+   "바람과 지구의 자전"
+  ],
+  "answer": 3,
+  "explanation": "해류는 바람과 지구 자전에 영향을 받아요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_inq_0054",
+  "grade": "중등후보",
+  "subject": "탐구·측정",
+  "unit": "오차",
+  "format": "concept",
+  "hands_on": false,
+  "method": {
+   "materials": [],
+   "steps": [],
+   "safety": ""
+  },
+  "question": "눈금을 읽을 때 눈을 비스듬히 하면 생기는 오차는?",
+  "choices": [
+   "환경 오차",
+   "계기 오차",
+   "계산 오차",
+   "시차(읽는 오차)"
+  ],
+  "answer": 3,
+  "explanation": "비스듬히 읽으면 눈금 위치가 달라 보여요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_inq_0059",
+  "grade": "중등후보",
+  "subject": "탐구·측정",
+  "unit": "계산",
+  "format": "concept",
+  "hands_on": false,
+  "method": {
+   "materials": [],
+   "steps": [],
+   "safety": ""
+  },
+  "question": "밀도가 2 g/cm³이고 부피가 5 cm³인 물체의 질량은?",
+  "choices": [
+   "0.4 g",
+   "2.5 g",
+   "7 g",
+   "10 g"
+  ],
+  "answer": 3,
+  "explanation": "질량 = 밀도 × 부피 = 2 × 5 = 10 g이에요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_phy_0072",
+  "grade": "중등후보",
+  "subject": "물리",
+  "unit": "힘",
+  "format": "card",
+  "hands_on": true,
+  "method": {
+   "materials": [
+    "실",
+    "추",
+    "스톱워치"
+   ],
+   "steps": [
+    "실 길이를 다르게 해요",
+    "10번 왕복 시간을 재요"
+   ],
+   "safety": "추를 휘두르지 않아요."
+  },
+  "question": "실에 매단 추를 흔들 때 추의 진자 주기를 바꾸는 것은?",
+  "choices": [
+   "추의 색",
+   "실의 길이",
+   "추의 냄새",
+   "추의 이름"
+  ],
+  "answer": 1,
+  "explanation": "진자의 주기는 길이에 영향을 받아요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_phy_0073",
+  "grade": "중등후보",
+  "subject": "물리",
+  "unit": "힘",
+  "format": "card",
+  "hands_on": true,
+  "method": {
+   "materials": [
+    "도르래",
+    "줄",
+    "추"
+   ],
+   "steps": [
+    "움직 도르래를 설치해요",
+    "줄을 당기며 거리를 재요"
+   ],
+   "safety": "추가 떨어지지 않게 해요."
+  },
+  "question": "도르래를 이용해 물체를 들 때 줄을 당기는 거리와 힘의 관계는?",
+  "choices": [
+   "힘이 늘면 거리가 줄어요",
+   "힘이 줄면 거리도 줄어요",
+   "힘이 줄면 거리는 늘어요",
+   "둘 다 변하지 않아요"
+  ],
+  "answer": 2,
+  "explanation": "일의 이득은 없어요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_phy_0074",
+  "grade": "중등후보",
+  "subject": "물리",
+  "unit": "열",
+  "format": "card",
+  "hands_on": true,
+  "method": {
+   "materials": [
+    "얼음",
+    "온도계",
+    "컵"
+   ],
+   "steps": [
+    "얼음물을 저으며 온도를 재요",
+    "1분마다 기록해요"
+   ],
+   "safety": "온도계를 떨어뜨리지 않아요."
+  },
+  "question": "얼음이 든 컵에 온도계를 꽂고 시간에 따른 온도를 잰다. 얼음이 녹는 동안 온도는?",
+  "choices": [
+   "거의 0 ℃ 근처로 유지돼요",
+   "계속 올라가요",
+   "1000 ℃까지 올라가요",
+   "계속 내려가요"
+  ],
+  "answer": 0,
+  "explanation": "녹는 동안에는 온도가 일정해요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_phy_0081",
+  "grade": "중등후보",
+  "subject": "물리",
+  "unit": "정전기",
+  "format": "card",
+  "hands_on": true,
+  "method": {
+   "materials": [
+    "플라스틱 빗",
+    "종잇조각"
+   ],
+   "steps": [
+    "빗을 머리에 문질러요",
+    "종잇조각에 가져가요"
+   ],
+   "safety": "건조한 날 더 잘 보여요."
+  },
+  "question": "빗으로 머리를 빗고 작은 종잇조각에 가져가면 어떻게 될까요?",
+  "choices": [
+   "불이 나요",
+   "종잇조각이 끌려와요",
+   "종잇조각이 밀려나요",
+   "종잇조각이 녹아요"
+  ],
+  "answer": 1,
+  "explanation": "마찰로 정전기가 생겨 가벼운 물체를 끌어당겨요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_che_0072",
+  "grade": "중등후보",
+  "subject": "화학",
+  "unit": "분리",
+  "format": "card",
+  "hands_on": true,
+  "method": {
+   "materials": [
+    "소금물",
+    "냄비",
+    "접시(어른)"
+   ],
+   "steps": [
+    "소금물을 끓여요(어른)",
+    "수증기를 접시에 모아요",
+    "맛 대신 냄새와 흔적으로 확인해요"
+   ],
+   "safety": "가열은 어른이 해요. 맛을 보지 않아요."
+  },
+  "question": "바닷물을 가열해 나온 수증기를 차가운 접시에 모으면 접시에 모이는 물은?",
+  "choices": [
+   "모래예요",
+   "소금이에요",
+   "짜지 않은 물이에요",
+   "짠 물이에요"
+  ],
+  "answer": 2,
+  "explanation": "증류하면 소금은 남고 순수한 물이 얻어져요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_inq_0067",
+  "grade": "중등후보",
+  "subject": "탐구·측정",
+  "unit": "오차",
+  "format": "card",
+  "hands_on": true,
+  "method": {
+   "materials": [
+    "저울",
+    "물체"
+   ],
+   "steps": [
+    "영점을 확인해요",
+    "물체를 재요"
+   ],
+   "safety": "저울을 떨어뜨리지 않아요."
+  },
+  "question": "저울의 영점을 확인하지 않고 쟀을 때 생기는 오차는?",
+  "choices": [
+   "우연 오차",
+   "없어요",
+   "계산 오차",
+   "계통 오차"
+  ],
+  "answer": 3,
+  "explanation": "영점이 틀리면 매번 같은 방향으로 오차가 생겨요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "kid_l_inq_0070",
+  "grade": "중등후보",
+  "subject": "탐구·측정",
+  "unit": "계산",
+  "format": "card",
+  "hands_on": true,
+  "method": {
+   "materials": [
+    "저울",
+    "눈금실린더",
+    "물"
+   ],
+   "steps": [
+    "물 50 mL를 재어 질량을 재요"
+   ],
+   "safety": "물이 쏟아지지 않게 해요."
+  },
+  "question": "물의 밀도가 1 g/cm³일 때 부피가 50 cm³인 물의 질량은?",
+  "choices": [
+   "50 g",
+   "1 g",
+   "5 g",
+   "500 g"
+  ],
+  "answer": 0,
+  "explanation": "질량 = 밀도 × 부피 = 50 g이에요.",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "claude_reviewed_v3",
+  "status": "draft",
+  "read_aloud": false,
+  "source": "hand",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "fact_e_phy_0131",
+  "grade": "중등후보",
+  "subject": "물리",
+  "unit": "간단한 기계",
+  "format": "concept",
+  "hands_on": false,
+  "method": {
+   "materials": [],
+   "steps": [],
+   "safety": ""
+  },
+  "question": "깃대의 줄을 당겨 올리는 장치는 어떤 원리를 이용했을까요?",
+  "choices": [
+   "지레",
+   "경사면",
+   "도르래"
+  ],
+  "answer": 2,
+  "explanation": "깃대의 줄을 당겨 올리는 장치: 도르래를 이용해요.",
+  "kind": "machine",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "table_reviewed_v2",
+  "status": "draft",
+  "source": "fact_table",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "fact_l_ear_0011",
+  "grade": "중등후보",
+  "subject": "지구과학",
+  "unit": "암석",
+  "format": "concept",
+  "hands_on": false,
+  "method": {
+   "materials": [],
+   "steps": [],
+   "safety": ""
+  },
+  "question": "대리암은 어떤 암석일까요?",
+  "choices": [
+   "화성암",
+   "퇴적암",
+   "변성암"
+  ],
+  "answer": 2,
+  "explanation": "대리암은 변성암이에요.",
+  "kind": "rock",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "table_reviewed_v2",
+  "status": "draft",
+  "source": "fact_table",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "fact_l_ear_0012",
+  "grade": "중등후보",
+  "subject": "지구과학",
+  "unit": "암석",
+  "format": "concept",
+  "hands_on": false,
+  "method": {
+   "materials": [],
+   "steps": [],
+   "safety": ""
+  },
+  "question": "편마암은 어떤 암석일까요?",
+  "choices": [
+   "변성암",
+   "화성암",
+   "퇴적암"
+  ],
+  "answer": 0,
+  "explanation": "편마암은 변성암이에요.",
+  "kind": "rock",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "table_reviewed_v2",
+  "status": "draft",
+  "source": "fact_table",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "fact_l_ear_0013",
+  "grade": "중등후보",
+  "subject": "지구과학",
+  "unit": "암석",
+  "format": "concept",
+  "hands_on": false,
+  "method": {
+   "materials": [],
+   "steps": [],
+   "safety": ""
+  },
+  "question": "규암은 어떤 암석일까요?",
+  "choices": [
+   "화성암",
+   "변성암",
+   "퇴적암"
+  ],
+  "answer": 1,
+  "explanation": "규암은 변성암이에요.",
+  "kind": "rock",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "table_reviewed_v2",
+  "status": "draft",
+  "source": "fact_table",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ },
+ {
+  "id": "fact_l_ear_0016",
+  "grade": "중등후보",
+  "subject": "지구과학",
+  "unit": "암석",
+  "format": "concept",
+  "hands_on": false,
+  "method": {
+   "materials": [],
+   "steps": [],
+   "safety": ""
+  },
+  "question": "다음 중 변성암인 것은?",
+  "choices": [
+   "석회암",
+   "사암",
+   "대리암",
+   "역암"
+  ],
+  "answer": 2,
+  "explanation": "대리암은 변성암이에요.",
+  "kind": "rock_rev",
+  "curriculum": "2022",
+  "achievement_check": "n/a",
+  "fact_check": "table_reviewed_v2",
+  "status": "draft",
+  "source": "fact_table",
+  "grades": [
+   "중등후보"
+  ],
+  "achievement_area": "초등 교육과정 밖(중학교 이상)"
+ }
+]

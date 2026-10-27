@@ -1,0 +1,203 @@
+package com.gwahakbot.app.ui
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import com.gwahakbot.app.data.GradeInfo
+
+// 프로필 탭: 내 정보, 학년 바꾸기, 알림 시간, 기록 내보내기/불러오기, 문제 신고 내보내기.
+@Composable
+fun ProfileScreen(
+    nickname: String,
+    grades: List<GradeInfo>,
+    currentCode: String?,
+    studyDays: Int,
+    cookies: Int,
+    reminderTime: String,
+    message: String?,
+    pendingImportSummary: String?,
+    onChangeGrade: (String) -> Unit,
+    onReminderTimeChange: (String) -> Unit,
+    onExport: () -> Unit,
+    onImport: () -> Unit,
+    onImportConfirm: () -> Unit,
+    onImportCancel: () -> Unit,
+    onExportReports: () -> Unit
+) {
+    var gradeDialog by remember { mutableStateOf(false) }
+    var pendingGrade by remember { mutableStateOf<GradeInfo?>(null) }
+    var timeDialog by remember { mutableStateOf(false) }
+    val currentName = grades.firstOrNull { it.code == currentCode }?.name ?: ""
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(16.dp)
+    ) {
+        Text("프로필", style = MaterialTheme.typography.headlineSmall)
+        Spacer(Modifier.height(12.dp))
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(16.dp))
+                .background(MaterialTheme.colorScheme.secondaryContainer)
+                .padding(16.dp)
+        ) {
+            Text(
+                nickname.ifBlank { "이름 없는 탐험가" },
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold
+            )
+            Text(currentName, style = MaterialTheme.typography.bodyLarge)
+            Spacer(Modifier.height(6.dp))
+            Text("📅 공부한 날 ${studyDays}일   🍪 쿠키 $cookies", style = MaterialTheme.typography.bodyLarge)
+        }
+
+        Spacer(Modifier.height(20.dp))
+        SectionTitle("공부 설정")
+        OutlinedButton(onClick = { gradeDialog = true }, modifier = Modifier.fillMaxWidth()) {
+            Text("학년 바꾸기 (지금: $currentName)")
+        }
+        Spacer(Modifier.height(8.dp))
+        OutlinedButton(onClick = { timeDialog = true }, modifier = Modifier.fillMaxWidth()) {
+            Text("복습 알림 시간: $reminderTime")
+        }
+
+        Spacer(Modifier.height(20.dp))
+        SectionTitle("기록 옮기기")
+        Text(
+            "이 앱은 인터넷에 기록을 보내지 않아요. 기록은 이 휴대폰 안에만 있어요. " +
+                "휴대폰을 바꿀 때는 파일로 내보내서 새 휴대폰에서 불러오세요.",
+            style = MaterialTheme.typography.bodyMedium
+        )
+        Spacer(Modifier.height(8.dp))
+        Button(onClick = onExport, modifier = Modifier.fillMaxWidth()) { Text("기록 내보내기") }
+        Spacer(Modifier.height(8.dp))
+        OutlinedButton(onClick = onImport, modifier = Modifier.fillMaxWidth()) { Text("기록 불러오기") }
+
+        Spacer(Modifier.height(20.dp))
+        SectionTitle("문제 신고")
+        Text(
+            "문제나 정답이 이상하면 문제 화면의 '문제 신고'를 눌러 알려 주세요. 모은 신고는 파일로 내보낼 수 있어요.",
+            style = MaterialTheme.typography.bodyMedium
+        )
+        Spacer(Modifier.height(8.dp))
+        OutlinedButton(onClick = onExportReports, modifier = Modifier.fillMaxWidth()) { Text("신고 목록 내보내기") }
+
+        if (message != null) {
+            Spacer(Modifier.height(16.dp))
+            Text(message, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
+        }
+        Spacer(Modifier.height(24.dp))
+        Text("과학봇 0.1.0", style = MaterialTheme.typography.bodySmall)
+    }
+
+    if (gradeDialog) {
+        AlertDialog(
+            onDismissRequest = { gradeDialog = false },
+            title = { Text("어느 학년으로 바꿀까요?") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    grades.forEach { g ->
+                        OutlinedButton(
+                            onClick = {
+                                gradeDialog = false
+                                if (g.code != currentCode) pendingGrade = g
+                            },
+                            modifier = Modifier.fillMaxWidth()
+                        ) { Text(if (g.code == currentCode) "${g.name} (지금)" else g.name) }
+                    }
+                }
+            },
+            confirmButton = {},
+            dismissButton = { TextButton(onClick = { gradeDialog = false }) { Text("닫기") } }
+        )
+    }
+    pendingGrade?.let { g ->
+        AlertDialog(
+            onDismissRequest = { pendingGrade = null },
+            title = { Text("${g.name}(으)로 바꿀까요?") },
+            text = {
+                Text(
+                    "푼 기록과 쿠키는 그대로 남아요. 학년마다 진도가 따로 저장돼서, 다시 돌아오면 이어서 할 수 있어요. " +
+                        "이미 맞힌 문제와 같은 문제는 건너뛰어요."
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    pendingGrade = null
+                    onChangeGrade(g.code)
+                }) { Text("바꿀래요") }
+            },
+            dismissButton = { TextButton(onClick = { pendingGrade = null }) { Text("그만둘래요") } }
+        )
+    }
+    if (timeDialog) {
+        val options = listOf("16:00", "17:00", "18:00", "19:00", "20:00")
+        AlertDialog(
+            onDismissRequest = { timeDialog = false },
+            title = { Text("복습 알림 시간") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text("복습할 문제가 있는 날에만 알려 줘요. 밤 9시부터 아침 8시까지는 알리지 않아요.")
+                    options.forEach { t ->
+                        OutlinedButton(
+                            onClick = {
+                                timeDialog = false
+                                onReminderTimeChange(t)
+                            },
+                            modifier = Modifier.fillMaxWidth()
+                        ) { Text(if (t == reminderTime) "$t (지금)" else t) }
+                    }
+                }
+            },
+            confirmButton = {},
+            dismissButton = { TextButton(onClick = { timeDialog = false }) { Text("닫기") } }
+        )
+    }
+    if (pendingImportSummary != null) {
+        AlertDialog(
+            onDismissRequest = onImportCancel,
+            title = { Text("이 기록으로 바꿀까요?") },
+            text = {
+                Text(
+                    "파일 안의 기록: $pendingImportSummary\n\n" +
+                        "불러오면 지금 이 휴대폰의 기록이 모두 파일의 기록으로 바뀌어요."
+                )
+            },
+            confirmButton = { TextButton(onClick = onImportConfirm) { Text("불러올래요") } },
+            dismissButton = { TextButton(onClick = onImportCancel) { Text("그만둘래요") } }
+        )
+    }
+}
+
+@Composable
+private fun SectionTitle(text: String) {
+    Text(text, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+    Spacer(Modifier.height(6.dp))
+}
