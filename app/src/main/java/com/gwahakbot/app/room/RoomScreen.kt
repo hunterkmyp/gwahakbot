@@ -95,7 +95,7 @@ fun RoomScreen(onClose: () -> Unit) {
                                         Text(FURNITURE_EMOJI[f] ?: "")
                                         Text(FURNITURE_NAME[f] ?: "")
                                         Text(skinName, style = MaterialTheme.typography.labelSmall)
-                                        Text("소품 ${placed[f]?.size ?: 0}/$MAX_PER_SLOT", style = MaterialTheme.typography.labelSmall)
+                                        Text("소품 ${placed[f]?.size ?: 0}/\${MAX_PER_SLOT}", style = MaterialTheme.typography.labelSmall)
                                     }
                                 }
                             }
@@ -140,7 +140,7 @@ fun RoomScreen(onClose: () -> Unit) {
                     }
 
                     // 가구 위에 올린 소품
-                    Text("${FURNITURE_NAME[f]} 위의 소품 (${placed[f]?.size ?: 0}/$MAX_PER_SLOT)", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                    Text("${FURNITURE_NAME[f]} 위의 소품 (${placed[f]?.size ?: 0}/${MAX_PER_SLOT}MAX_PER_SLOT)", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                     val onTop = placed[f].orEmpty()
                     if (onTop.isEmpty()) {
                         Text("아직 올린 소품이 없어요.", style = MaterialTheme.typography.bodyMedium)
@@ -168,7 +168,7 @@ fun RoomScreen(onClose: () -> Unit) {
                                     placed = placedMapOf(context)
                                     message = "${d.name}을 올렸어요!"
                                 } else {
-                                    message = "${FURNITURE_NAME[f]}에는 $MAX_PER_SLOT개까지만 올릴 수 있어요."
+                                    message = "${FURNITURE_NAME[f]}에는 ${MAX_PER_SLOT}개까지만 올릴 수 있어요."
                                 }
                             },
                             modifier = Modifier.fillMaxWidth()
