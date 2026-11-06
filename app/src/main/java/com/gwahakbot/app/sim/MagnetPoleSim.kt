@@ -100,7 +100,9 @@ fun MagnetPoleSim(compass: Boolean) {
         val gap = if (runs == 0) 40.dp.toPx() else if (same) 40.dp.toPx() + 60.dp.toPx() * t else 40.dp.toPx() * (1f - t)
         val rightX = leftX + mw + gap
         fun magnet(x: Float, leftPole: String, rightPole: String) {
-            drawRect(Color(0xFFE53935), Offset(x, y), Size(mw / 2f, mh)); drawRect(Color(0xFF1E88E5), Offset(x + mw / 2f, y), Size(mw / 2f, mh))
+            // N극은 빨강, S극은 파랑. 글자(극)에 맞춰 색을 칠한다(항상 왼쪽이 빨강이면 극과 색이 어긋남).
+            fun poleColor(p: String) = if (p == "N") Color(0xFFE53935) else Color(0xFF1E88E5)
+            drawRect(poleColor(leftPole), Offset(x, y), Size(mw / 2f, mh)); drawRect(poleColor(rightPole), Offset(x + mw / 2f, y), Size(mw / 2f, mh))
             val a = measurer.measure(leftPole, TextStyle(fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Color.White))
             val b = measurer.measure(rightPole, TextStyle(fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Color.White))
             drawText(a, topLeft = Offset(x + mw / 4f - a.size.width / 2f, y + mh / 2f - a.size.height / 2f))
