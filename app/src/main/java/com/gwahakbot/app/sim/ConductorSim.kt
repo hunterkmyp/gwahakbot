@@ -67,6 +67,7 @@ fun ConductorSim(preselect: String?) {
                 text = chosen?.let { it.icon + "\n" + it.label } ?: "물건을\n골라요",
                 textAlign = TextAlign.Center,
                 style = MaterialTheme.typography.bodyMedium,
+                color = Color(0xFF0F172A),
                 fontWeight = FontWeight.Bold
             )
         }

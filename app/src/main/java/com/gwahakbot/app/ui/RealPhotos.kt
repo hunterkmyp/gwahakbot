@@ -174,11 +174,6 @@ fun PhotoDialog(title: String, photos: List<PhotoFile>, lines: List<String> = em
                 Spacer(Modifier.height(4.dp))
             }
             Text(sourceLine(p.author, p.license), style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center)
-            var showSource by remember(index) { mutableStateOf(false) }
-            TextButton(onClick = { showSource = true }) { Text(if (isAi) "AI 그림 안내" else "출처 보기") }
-            if (showSource) {
-                PhotoSourceDialog(p.author, p.license, PhotoCredits.find(LocalContext.current, p.file)) { showSource = false }
-            }
             Spacer(Modifier.height(2.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                 if (photos.size > 1) {

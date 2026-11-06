@@ -64,7 +64,7 @@ fun MagnetSim(preselect: String?) {
         if (item != null) {
             Text(item.icon, fontSize = 40.sp, modifier = Modifier.align(Alignment.BottomCenter).offset(y = itemY))
         } else {
-            Text("물건을 골라요", modifier = Modifier.align(Alignment.BottomCenter), style = MaterialTheme.typography.bodyMedium)
+            Text("물건을 골라요", modifier = Modifier.align(Alignment.BottomCenter), style = MaterialTheme.typography.bodyMedium, color = Color(0xFF0F172A))
         }
     }
     Spacer(Modifier.height(12.dp))

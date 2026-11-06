@@ -71,22 +71,26 @@ fun WeeklyRankCard(rank: RankView, modifier: Modifier = Modifier) {
             Spacer(Modifier.height(8.dp))
             result.rows.forEachIndexed { index, row ->
                 val me = !row.virtual
+                val meColor = if (me) MaterialTheme.colorScheme.onPrimary else androidx.compose.ui.graphics.Color.Unspecified
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(vertical = 2.dp),
+                        .padding(vertical = 2.dp)
+                        .then(if (me) Modifier.clip(RoundedCornerShape(10.dp)).background(MaterialTheme.colorScheme.primary).padding(horizontal = 10.dp, vertical = 6.dp) else Modifier.padding(horizontal = 10.dp)),
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Text(
-                        "${index + 1}. " + if (me) "나" else rank.names[row.key].orEmpty(),
-                        style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = if (me) FontWeight.Bold else FontWeight.Normal,
+                        "${index + 1}. " + if (me) "나 ★" else rank.names[row.key].orEmpty(),
+                        style = if (me) MaterialTheme.typography.titleMedium else MaterialTheme.typography.bodyMedium,
+                        fontWeight = if (me) FontWeight.ExtraBold else FontWeight.Normal,
+                        color = meColor,
                         modifier = Modifier.weight(1f)
                     )
                     Text(
                         "쿠키 ${row.score}개",
-                        style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = if (me) FontWeight.Bold else FontWeight.Normal
+                        style = if (me) MaterialTheme.typography.titleMedium else MaterialTheme.typography.bodyMedium,
+                        fontWeight = if (me) FontWeight.ExtraBold else FontWeight.Normal,
+                        color = meColor
                     )
                 }
             }

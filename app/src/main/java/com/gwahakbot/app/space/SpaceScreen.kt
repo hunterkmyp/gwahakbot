@@ -201,12 +201,12 @@ private fun SpaceBrowse(top: String, onBack: () -> Unit) {
         }
     }
     openCard?.let { c ->
-        SpaceDialog(c.title, c.facts, { openCard = null }) {
+        SpaceDialog(c.title, withDistance(c), { openCard = null }) {
             SpacePhoto(c.key, c.emoji, Modifier.fillMaxWidth().aspectRatio(4f / 3f).clip(RoundedCornerShape(14.dp)), 1)
         }
     }
     openStar?.let { s ->
-        SpaceDialog(s.title, s.facts, { openStar = null }) {
+        SpaceDialog(s.title, listOf("지구와의 거리: $CONSTELLATION_DIST") + s.facts, { openStar = null }) {
             ConstellationDrawing(s, Modifier.fillMaxWidth().aspectRatio(4f / 3f).clip(RoundedCornerShape(14.dp)))
         }
     }
@@ -223,7 +223,7 @@ fun SpaceCardDialog(key: String, onDismiss: () -> Unit) {
         return
     }
     val c = SPACE_CARDS.firstOrNull { it.key == key } ?: return
-    SpaceDialog(c.title, c.facts, onDismiss) {
+    SpaceDialog(c.title, withDistance(c), onDismiss) {
         SpacePhoto(c.key, c.emoji, Modifier.fillMaxWidth().aspectRatio(4f / 3f).clip(RoundedCornerShape(14.dp)), 1)
     }
 }

@@ -68,6 +68,27 @@ object Dex {
     }
 }
 
+// 영문 이름과 서식지(광물은 분포): assets/data/dex/extra.tsv — 줄마다 "분류키<TAB>이름<TAB>영문명<TAB>서식지·분포".
+object DexExtra {
+    class Info(val en: String, val place: String)
+    private var map: HashMap<String, Info>? = null
+
+    @Synchronized
+    fun get(context: Context, key: String, name: String): Info? {
+        val m = map ?: HashMap<String, Info>().also { mm ->
+            try {
+                context.assets.open("data/dex/extra.tsv").use { s ->
+                    s.readBytes().decodeToString().trimStart('﻿').lineSequence().forEach { line ->
+                        val p = line.split('\t')
+                        if (p.size >= 3) mm[p[0].trim() + "|" + p[1].trim()] = Info(p[2].trim(), p.getOrElse(3) { "" }.trim())
+                    }
+                }
+            } catch (e: Exception) { }
+        }.also { map = it }
+        return m[key + "|" + name]
+    }
+}
+
 @Composable
 private fun DexImage(file: String, maxPx: Int, modifier: Modifier) {
     val context = LocalContext.current
@@ -162,7 +183,12 @@ fun DexScreen(key: String) {
     }
     val o = open
     if (o != null) {
-        val lines = if (o.sci.isNotEmpty()) o.lines + ("학명: ${o.sci}") else o.lines
-        PhotoDialog(o.name, listOf(PhotoFile(o.file, "", o.author, o.license)), lines) { open = null }
+        val info = DexExtra.get(context, key, o.name)
+        val head = buildList {
+            if (info != null && info.place.isNotEmpty()) add((if (key == "mineral") "분포: " else if (key == "nature") "어디서: " else "서식지: ") + info.place)
+        }
+        val tail = if (o.sci.isNotEmpty()) listOf("학명: ${o.sci}") else emptyList()
+        val title = if (info != null && info.en.isNotEmpty()) "${o.name} (${info.en})" else o.name
+        PhotoDialog(title, listOf(PhotoFile(o.file, "", o.author, o.license)), head + o.lines + tail) { open = null }
     }
 }

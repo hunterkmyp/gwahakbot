@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
@@ -112,11 +113,12 @@ private fun LensMagnify() {
             ) {
                 Text(
                     if (through) "렌즈로 본 모습" else "그냥 본 모습",
-                    fontSize = 11.sp, modifier = Modifier.align(Alignment.TopCenter)
+                    fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color(0xFF334155),
+                    modifier = Modifier.align(Alignment.TopCenter).padding(top = 6.dp)
                 )
                 Text(
                     "가나",
-                    fontSize = 28.sp, fontWeight = FontWeight.Bold,
+                    fontSize = 28.sp, fontWeight = FontWeight.Bold, color = Color(0xFF0F172A),
                     modifier = if (through) Modifier.graphicsLayer(
                         scaleX = m.coerceAtMost(2.5f) * (if (inv) -1f else 1f),
                         scaleY = m.coerceAtMost(2.5f) * (if (inv) -1f else 1f)
