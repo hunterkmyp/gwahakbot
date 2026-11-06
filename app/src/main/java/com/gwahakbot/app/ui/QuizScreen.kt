@@ -204,6 +204,7 @@ fun QuizScreen(
                 ExperimentCardPage(
                     q = current.question,
                     showRead = canRead,
+                    onReadQuestion = { speak(current.question.question) },
                     onRead = { speak(cardReadAloudText(current.question)) }
                 )
             } else {
@@ -233,22 +234,23 @@ fun QuizScreen(
                         "문제",
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Bold,
-                        color = if (darkTheme) Color(0xFF9DB9F5) else Color(0xFF1E63C6)
+                        color = if (darkTheme) Color(0xFFFFD54F) else Color(0xFFB3261E)
                     )
                     Spacer(Modifier.height(4.dp))
                     Text(
                         current.question.question,
-                        fontSize = 24.sp,
-                        lineHeight = 34.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = if (darkTheme) Color.White else Color(0xFF0F1F3D)
+                        fontSize = 26.sp,
+                        lineHeight = 36.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = if (darkTheme) Color(0xFFFFE57F) else Color(0xFF0B2A6B)
                     )
-                    if (canRead) {
-                        Spacer(Modifier.height(12.dp))
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            ReadAloudButton("문제만 읽기") { speak(readAloudText(current, withChoices = false)) }
-                            ReadAloudButton("보기까지 읽기") { speak(readAloudText(current, withChoices = true)) }
-                        }
+                }
+                if (canRead) {
+                    // 읽어 주기 버튼은 문제 카드와 따로, 작게 둔다.
+                    Spacer(Modifier.height(8.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        SmallReadButton("문제 읽기") { speak(readAloudText(current, withChoices = false)) }
+                        SmallReadButton("보기까지 읽기") { speak(readAloudText(current, withChoices = true)) }
                     }
                 }
                 Spacer(Modifier.height(16.dp))
@@ -348,11 +350,15 @@ private fun RowScope.ActionButton(text: String, color: Color, icon: Int, onClick
 
 // 소리 내어 읽기 버튼 (스피커 아이콘)
 @Composable
-private fun ReadAloudButton(label: String = "읽어 주기", onClick: () -> Unit) {
-    OutlinedButton(onClick = onClick) {
-        IconChip(R.drawable.ic_btn_speaker, 30.dp)
-        Spacer(Modifier.width(8.dp))
-        Text(label)
+private fun SmallReadButton(label: String, onClick: () -> Unit) {
+    OutlinedButton(
+        onClick = onClick,
+        modifier = Modifier.height(36.dp),
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 10.dp, vertical = 0.dp)
+    ) {
+        IconChip(R.drawable.ic_btn_speaker, 22.dp)
+        Spacer(Modifier.width(5.dp))
+        Text(label, fontSize = 13.sp, maxLines = 1, softWrap = false)
     }
 }
 
@@ -484,7 +490,7 @@ private fun ResultPanel(
 
 // 실험 카드: 준비물, 방법, 안전. 직접 하는 실험이 아니면 "눈으로 보는 실험"으로 표시한다.
 @Composable
-private fun ExperimentCardPage(q: Question, showRead: Boolean, onRead: () -> Unit) {
+private fun ExperimentCardPage(q: Question, showRead: Boolean, onReadQuestion: () -> Unit, onRead: () -> Unit) {
     val method = q.method ?: return
     Row(verticalAlignment = Alignment.CenterVertically) {
         androidx.compose.foundation.Image(
@@ -518,10 +524,20 @@ private fun ExperimentCardPage(q: Question, showRead: Boolean, onRead: () -> Uni
         }
     }
     Spacer(Modifier.height(8.dp))
-    Text(q.question, style = MaterialTheme.typography.bodyLarge)
+    val darkCard = isSystemInDarkTheme()
+    Text(
+        q.question,
+        fontSize = 24.sp,
+        lineHeight = 34.sp,
+        fontWeight = FontWeight.ExtraBold,
+        color = if (darkCard) Color(0xFFFFE57F) else Color(0xFF0B2A6B)
+    )
     if (showRead) {
-        Spacer(Modifier.height(12.dp))
-        ReadAloudButton(onClick = onRead)
+        Spacer(Modifier.height(8.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            SmallReadButton("문제 읽기") { onReadQuestion() }
+            SmallReadButton("카드 전체 읽기") { onRead() }
+        }
     }
     Spacer(Modifier.height(12.dp))
     QuestionImage(q.id)
