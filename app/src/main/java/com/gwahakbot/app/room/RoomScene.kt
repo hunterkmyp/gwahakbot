@@ -24,6 +24,7 @@ import kotlinx.coroutines.delay
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
@@ -59,6 +60,12 @@ private fun seasonOf(today: LocalDate): SeasonLook = when (today.monthValue) {
 private val FURNITURE_SIZE = 84.dp
 private val TOP_ITEM_SIZE = 40.dp
 private val WINDOW_SIZE = 80.dp
+
+// 가구 줄 맞추기: 뒤줄(벽에 붙임)은 바닥 윗선 바로 아래, 앞줄(책상·실험대)은 두 가구 다리 끝을 같은 선에 둔다.
+private val BACK_ROW_Y = 112.dp
+private val FRONT_ROW_Y = 34.dp
+private val BACK_SIDE_PAD = 14.dp
+private val FRONT_SIDE_PAD = 14.dp
 
 // 깃발 줄 색 (빨강, 노랑, 파랑, 초록, 보라)
 private val FLAG_COLORS = listOf(
@@ -166,15 +173,15 @@ fun RoomScene(
             f = Furniture.SHELF,
             skinId = selected[Furniture.SHELF],
             placedIds = placed[Furniture.SHELF].orEmpty(),
-            modifier = Modifier.align(Alignment.BottomEnd).padding(end = 16.dp, bottom = 118.dp),
+            modifier = Modifier.align(Alignment.BottomStart).padding(start = BACK_SIDE_PAD, bottom = BACK_ROW_Y),
             onClick = { onFurnitureClick(Furniture.SHELF) },
         )
 
         // 놀이 공간: 바닥 공, 가운데 화분, 곰인형 (임시 이모지 장식)
         DecorImage(
             id = "room_ball",
-            modifier = Modifier.align(Alignment.BottomStart).padding(start = 22.dp, bottom = 6.dp),
-            size = 36.dp,
+            modifier = Modifier.align(Alignment.BottomStart).padding(start = 92.dp, bottom = 10.dp),
+            size = 28.dp,
             alignment = Alignment.BottomCenter,
             trim = true,
         )
@@ -192,8 +199,8 @@ fun RoomScene(
             MascotAvatar(
                 mascotId = visitor.id,
                 nameKo = visitor.name,
-                size = 120.dp,
-                modifier = Modifier.align(Alignment.BottomStart).padding(start = 92.dp, bottom = 0.dp).zIndex(1f)
+                size = 104.dp,
+                modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 2.dp).zIndex(1f)
                     .clickable { showBubble = true },
             )
         }
@@ -201,12 +208,12 @@ fun RoomScene(
             visible = showBubble,
             enter = fadeIn(),
             exit = fadeOut(),
-            modifier = Modifier.align(Alignment.BottomStart).padding(start = 40.dp, bottom = 118.dp).zIndex(2f),
+            modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 112.dp).zIndex(2f),
         ) {
             // 말풍선: 마스코트 머리 바로 위에 띄우고, 꼬리(▼)가 마스코트를 가리킨다. 가구보다 앞에 그린다.
             Column {
                 Column(
-                    Modifier.widthIn(max = 230.dp)
+                    Modifier.widthIn(max = 210.dp)
                         .clip(RoundedCornerShape(14.dp))
                         .background(Color(0xFFFFFFFF))
                         .border(2.dp, Color(0xFFE0A050), RoundedCornerShape(14.dp))
@@ -225,15 +232,15 @@ fun RoomScene(
         }
         DecorImage(
             id = "room_plant",
-            modifier = Modifier.align(Alignment.BottomStart).padding(start = 206.dp, bottom = 96.dp),
-            size = 36.dp,
+            modifier = Modifier.align(Alignment.BottomEnd).padding(end = BACK_SIDE_PAD + 4.dp, bottom = BACK_ROW_Y),
+            size = 44.dp,
             alignment = Alignment.BottomCenter,
             trim = true,
         )
         DecorImage(
             id = "room_teddy",
-            modifier = Modifier.align(Alignment.BottomEnd).padding(end = 80.dp, bottom = 8.dp),
-            size = 44.dp,
+            modifier = Modifier.align(Alignment.BottomEnd).padding(end = 96.dp, bottom = 8.dp),
+            size = 36.dp,
             alignment = Alignment.BottomCenter,
             trim = true,
         )
@@ -243,7 +250,7 @@ fun RoomScene(
             f = Furniture.STUDY,
             skinId = selected[Furniture.STUDY],
             placedIds = placed[Furniture.STUDY].orEmpty(),
-            modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 90.dp),
+            modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = BACK_ROW_Y),
             onClick = { onFurnitureClick(Furniture.STUDY) },
         )
 
@@ -252,7 +259,7 @@ fun RoomScene(
             f = Furniture.DESK,
             skinId = selected[Furniture.DESK],
             placedIds = placed[Furniture.DESK].orEmpty(),
-            modifier = Modifier.align(Alignment.BottomStart).padding(start = 14.dp, bottom = 34.dp),
+            modifier = Modifier.align(Alignment.BottomStart).padding(start = FRONT_SIDE_PAD, bottom = FRONT_ROW_Y),
             onClick = { onFurnitureClick(Furniture.DESK) },
         )
 
@@ -261,7 +268,7 @@ fun RoomScene(
             f = Furniture.LAB_TABLE,
             skinId = selected[Furniture.LAB_TABLE],
             placedIds = placed[Furniture.LAB_TABLE].orEmpty(),
-            modifier = Modifier.align(Alignment.BottomEnd).padding(end = 14.dp, bottom = 16.dp),
+            modifier = Modifier.align(Alignment.BottomEnd).padding(end = FRONT_SIDE_PAD, bottom = FRONT_ROW_Y),
             onClick = { onFurnitureClick(Furniture.LAB_TABLE) },
         )
     }
@@ -284,12 +291,22 @@ private fun FurnitureSlot(
     val folder = skin?.imageFolder ?: "items"
     val bmp = rememberDecorBitmap(imageId, folder, trim = true)
     Box(modifier.width(FURNITURE_SIZE).clickable { onClick() }) {
-        // 바닥 그림자: 다리 끝에 걸쳐 깐다
+        // 바닥 그림자: 실제 가구 폭의 90%, 가장자리가 부드럽게 사라지는 타원. 다리 끝 선 위에 얹는다.
+        val shadowW = if (bmp != null) {
+            val r = bmp.width.toFloat() / bmp.height
+            (if (r >= 1f) FURNITURE_SIZE else FURNITURE_SIZE * r) * 0.9f
+        } else FURNITURE_SIZE * 0.8f
         Box(
-            Modifier.align(Alignment.BottomCenter).offset(y = 4.dp)
-                .size(width = 66.dp, height = 12.dp)
-                .clip(CircleShape)
-                .background(Color(0x38000000))
+            Modifier.align(Alignment.BottomCenter).offset(y = 5.dp)
+                .size(width = shadowW, height = 14.dp)
+                .drawBehind {
+                    drawOval(Color(0x1F000000))
+                    drawOval(
+                        Color(0x30000000),
+                        topLeft = androidx.compose.ui.geometry.Offset(size.width * 0.14f, size.height * 0.18f),
+                        size = androidx.compose.ui.geometry.Size(size.width * 0.72f, size.height * 0.64f),
+                    )
+                }
         )
         Column(
             Modifier.align(Alignment.BottomCenter),
