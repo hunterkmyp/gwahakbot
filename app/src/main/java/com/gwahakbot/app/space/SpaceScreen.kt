@@ -138,7 +138,7 @@ private fun cardSub(c: SpaceCard): String = when (c.key) {
     "iss", "spacewalk", "apollo11", "earthrise" -> "우주인과 정거장"
     "curiosity", "hubble", "webb" -> "탐사선·망원경"
     "launch", "aurora" -> "로켓·지구 하늘"
-    else -> SPACE_SUB_EXTRA[c.key] ?: SPACE_SUB_MORE[c.key] ?: SPACE_SUB_MORE2[c.key] ?: SPACE_SUB_MORE3[c.key] ?: SPACE_SUB_MORE4[c.key] ?: "그 밖의 것"
+    else -> SPACE_SUB_EXTRA[c.key] ?: SPACE_SUB_MORE[c.key] ?: SPACE_SUB_MORE2[c.key] ?: SPACE_SUB_MORE3[c.key] ?: SPACE_SUB_MORE4[c.key] ?: SPACE_SUB_MORE5[c.key] ?: "그 밖의 것"
 }
 
 private fun starSub(s: ConstellationCard): String = when (s.key) {

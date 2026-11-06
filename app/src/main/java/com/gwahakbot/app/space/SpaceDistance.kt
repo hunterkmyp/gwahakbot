@@ -144,6 +144,7 @@ fun spaceDistance(category: String, title: String): String? {
 }
 
 fun withDistance(c: SpaceCard): List<String> {
+    SPACE_DIST_MORE5[c.key]?.let { return if (it.isEmpty()) c.facts else listOf("지구와의 거리: $it") + c.facts }
     val d = spaceDistance(c.category, c.title) ?: return c.facts
     return listOf("지구와의 거리: $d") + c.facts
 }

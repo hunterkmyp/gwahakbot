@@ -1228,5 +1228,245 @@
     "m6c_earthshine": {
         "credit": "Wikimedia Commons / CC BY 4.0",
         "page": "https://commons.wikimedia.org/wiki/File:The_crescent_Moon_and_earthshine.jpg"
+    },
+    "m7_sgra": {
+        "credit": "EHT Collaboration / CC BY 4.0 (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:Sag_A*.jpg"
+    },
+    "m7_m87eht": {
+        "credit": "NASA/JPL-Caltech/IPAC/Event Horizon Telescope Collaboration / Public domain (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:PIA23122-M87-SMBH-SpitzerST-Combined-20190424.jpg"
+    },
+    "m7_cygx1": {
+        "credit": "NASA's Chandra X-ray Observatory; Credits: NASA/CXC / Public domain (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:Chandra_image_of_Cygnus_X-1.jpg"
+    },
+    "m7_ton618": {
+        "credit": "SDSS / CC0 (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:TON_618.jpg"
+    },
+    "m7_phoenixa": {
+        "credit": "NASA, ESA, and NRAO / Public domain (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:Phoenix_Cluster.png"
+    },
+    "m7_v404cyg": {
+        "credit": "NASA Goddard Space Flight Center from Greenbelt, MD, USA / Public domain (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:NASA_Missions_Monitor_a_Waking_Black_Hole_(19115493618).jpg"
+    },
+    "m7_grs1915": {
+        "credit": "(Credit: X-ray (NASA/CXC/Harvard/J.Neilsen); Optical &amp; I / Public domain (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:DSS_Optical-Infrared_%26_Chandra_X-ray_Images_of_GRS_1915%2B105_(2009-g1915-more-2_-_optical).jpg"
+    },
+    "m7_ngc1277": {
+        "credit": "NASA / ESA / Andrew C. Fabian / Remco C. E. van den Bosch (M / CC BY 4.0 (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:NGC_1277_viewed_by_Hubble.jpg"
+    },
+    "m7_cena_bh": {
+        "credit": "ESO/WFI (Optical); MPIfR/ESO/APEX/A.Weiss et al. (Submillime / CC BY 4.0 (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:Black_Hole_Outflows_From_Centaurus_A.jpg"
+    },
+    "m7_3c273": {
+        "credit": "Image: NASA, ESA, Bin Ren (Universit\u00e9 C\u00f4te d\u2019Azur/CNRS) Ackn / Public domain (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:Quasar_3C_273_(2024-024).png"
+    },
+    "m7_m87jet": {
+        "credit": "NASA and The Hubble Heritage Team (STScI/AURA) / Public domain (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:M87_jet.jpg"
+    },
+    "m7_cygnusa": {
+        "credit": "X-ray: NASA/CXC/SAO; Optical: NASA/STScI; Radio: NSF/NRAO/AU / Public domain (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:Cygnus_A_composite.jpg"
+    },
+    "m7_holmberg15a": {
+        "credit": "X-ray (NASA/CXC/SAO/A.Vikhlinin et al.); Optical (SDSS) / CC0 (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:Holmberg_15A_chandra.jpg"
+    },
+    "m7_ngc4261": {
+        "credit": "NASA &amp; ESA / Public domain (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:NGC_4261_WFPC_with_illustration_of_jet_(opo9814o).jpg"
+    },
+    "m7_ngc1068": {
+        "credit": "Unknown authorUnknown author / Public domain (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:Active_Galaxy_NGC_1068_(opo9407b).jpg"
+    },
+    "m7_ngc4889": {
+        "credit": "NASA Hubble / CC BY 2.0 (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:Caldwell_35.jpg"
+    },
+    "m7_ngc4151": {
+        "credit": "John Hutchings (Dominion Astrophysical Observatory), Bruce W / Public domain (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:Fireworks_near_galaxy_NGC_4151_(STIS_optical)_(opo9718e).jpg"
+    },
+    "m7_pictora": {
+        "credit": "X-ray: NASA/CXC/Univ of Hertfordshire/M.Hardcastle et al., R / Public domain (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:Pictor_A_composite.jpg"
+    },
+    "m7_tde": {
+        "credit": "Illustration: NASA/CXC/M.Weiss; X-ray: NASA/CXC/MPE/S.Komoss / Public domain (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:RX_J1242-11-_Giant_Black_Hole_Rips_Star_Apart_(2004-rxj1242_-_rxj1242_xmm).jpg"
+    },
+    "m7_gw190521": {
+        "credit": "Deborah Ferguson, Karan Jani, Deirdre Shoemaker, Pablo Lagun / CC BY-SA 4.0 (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:Maya-NR-Simulation-with-Waveform-frame788.png"
+    },
+    "m7_gaiabh1": {
+        "credit": "International Gemini Observatory/NOIRLab/NSF/AURA/J. da Silv / CC BY 4.0 (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:Artist%27s_impression_of_the_closest_black_hole_to_Earth_and_its_Sun-like_companion_star.jpg"
+    },
+    "m7_j0529": {
+        "credit": "ESO/M. Kornmesser / CC BY 4.0 (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:Artist%E2%80%99s_impression_of_the_record-breaking_quasar_J0529-4351_(eso2402a).jpg"
+    },
+    "m7_lensing": {
+        "credit": "Jeremy Schnittman / CC BY 4.0 (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:Binary_Black_Hole.jpg"
+    },
+    "m7_accdisk": {
+        "credit": "NASA/CXC/M.Weiss / Public domain (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:Illustration_of_a_Stellar-Mass_Black_Hole.jpg"
+    },
+    "m7_m106bh": {
+        "credit": "NASA, ESA, the Hubble Heritage Team (STScI/AURA), and R. Gen / Public domain (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:Messier_106_visible_and_infrared_composite.jpg"
+    },
+    "m7_ic1101": {
+        "credit": "SDSS / Public domain (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:IC_1101.jpg"
+    },
+    "m7_herculesa": {
+        "credit": "NASA, ESA, S. Baum and C. O'Dea (RIT), R. Perley and W. Cott / CC BY 3.0 (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:A_Multi-Wavelength_View_of_Radio_Galaxy_Hercules_A.jpg"
+    },
+    "m7_gnz11": {
+        "credit": "NASA, ESA, P. Oesch (Yale University), G. Brammer (STScI), P / Public domain (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:Distant_galaxy_GN-z11_in_GOODS-N_image_by_HST.jpg"
+    },
+    "m7_uhz1": {
+        "credit": "X-ray: NASA/CXC/SAO/\u00c1kos Bogd\u00e1n; Infrared: NASA/ESA/CSA/STSc / Public domain (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:NASA_Telescopes_Discover_Record-Breaking_Black_Hole_(pandora-cluster-nircam-image).jpg"
+    },
+    "m7_perseus_bh": {
+        "credit": "NASA/CXC/IoA/A.Fabian et al. / Public domain (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:Perseus_Cluster-_Chandra_Proves_Black_Hole_Influence_is_Far_Reaching_(2005-perseus_-_perseus).jpg"
+    },
+    "m7_polaris": {
+        "credit": "NASA, ESA, G. Bacon (STScI) / Public domain (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:Artist%27s_concept_of_Polaris_system_(opo0602e).jpg"
+    },
+    "m7_alphacen": {
+        "credit": "ESA/Hubble &amp; NASA / CC BY 4.0 (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:Best_image_of_Alpha_Centauri_A_and_B.jpg"
+    },
+    "m7_proxima": {
+        "credit": "ESA/Hubble &amp; NASA / CC BY 4.0 (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:New_shot_of_Proxima_Centauri,_our_nearest_neighbour.jpg"
+    },
+    "m7_vega": {
+        "credit": "Courtesy NASA/JPL-Caltech/University of Arizona / Public domain (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:Vega_Spitzer.jpg"
+    },
+    "m7_canopus": {
+        "credit": "NASA / Public domain (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:Canopus.jpg"
+    },
+    "m7_arcturus": {
+        "credit": "Daniel William \"Danny\" Wilson / CC BY-SA 4.0 (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:Sun_to_Arcturus_comparison.jpg"
+    },
+    "m7_crabpulsar": {
+        "credit": "Optical: NASA/HST/ASU/J. Hester et al. X-Ray: NASA/CXC/ASU/J / Public domain (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:Chandra-crab.jpg"
+    },
+    "m7_rigel": {
+        "credit": "TheStarmon / CC BY 3.0 (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:Orion_tjt.jpg"
+    },
+    "m7_procyon": {
+        "credit": "Giuseppe Donatiello / CC0 (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:Procyon_A_and_Procyon_B_(29468251154).jpg"
+    },
+    "m7_achernar": {
+        "credit": "Merikanto / CC BY-SA 4.0 (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:Achernar_and_surrounding_gas_disk_or_ring.png"
+    },
+    "m7_altair": {
+        "credit": "geckzilla / CC BY 2.0 (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:Altair_(35529679801).png"
+    },
+    "m7_aldebaran": {
+        "credit": "NASA, ESA, and STScI / CC BY-SA 4.0 (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:Aldebaran.jpg"
+    },
+    "m7_antares": {
+        "credit": "Dylan O'Donnell (deography.com) / CC0 (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:Antares_and_the_Rho_Ophiuchus_Region.jpg"
+    },
+    "m7_spica": {
+        "credit": "Roberto Mura / CC BY-SA 4.0 (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:Spica_DSS.png"
+    },
+    "m7_pollux": {
+        "credit": "Till Credner / CC BY-SA 3.0 (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:GeminiCC.jpg"
+    },
+    "m7_fomalhaut": {
+        "credit": "NASA, ESA, P. Kalas, J. Graham, E. Chiang, E. Kite (Universi / Public domain (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:Fomalhaut_with_Disk_Ring_and_extrasolar_planet_b.jpg"
+    },
+    "m7_deneb": {
+        "credit": "Pablo Carlos Budassi / CC BY-SA 4.0 (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:Deneb.png"
+    },
+    "m7_regulus": {
+        "credit": "Stanley Joseph \"Stan\" / CC BY 4.0 (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:Regulus_in_true_color.jpg"
+    },
+    "m7_etacar": {
+        "credit": "Jon Morse (University of Colorado) &amp; NASA Hubble Space T / Public domain (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:Eta_Carinae.jpg"
+    },
+    "m7_vycma": {
+        "credit": "NASA, ESA, and R. Humphreys (University of Minnesota) / Public domain (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:VY_Canis_Majoris.jpg"
+    },
+    "m7_uyscuti": {
+        "credit": "21.Andromedae / CC BY 4.0 (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:New_shot_of_UY_Scuti,_the_former_largest_known_star.png"
+    },
+    "m7_pistol": {
+        "credit": "Credit: Don F. Figer (UCLA) and NASA / Public domain (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:The_Pistol_Star-_A_Brilliant_Star_in_Milky_Way%27s_Core_(1997-33-524).jpg"
+    },
+    "m7_mira": {
+        "credit": "NASA/JPL-Caltech/C. Martin (Caltech)/M. Seibert(OCIW) / Public domain (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:Mira_the_star-by_Nasa_alt_crop.jpg"
+    },
+    "m7_hd140283": {
+        "credit": "Digitized Sky Survey (DSS), STScI/AURA, Palomar/Caltech, and / CC BY 4.0 (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:Oldest_star_in_solar_neighbourhood.jpg"
+    },
+    "m7_barnard": {
+        "credit": "ESO/Digitized Sky Survey 2 Acknowledgement: Davide De Martin / CC BY 4.0 (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:Widefield_image_of_the_sky_around_Barnard%E2%80%99s_Star_showing_its_motion.jpg"
+    },
+    "m7_wolf359": {
+        "credit": "NASA's Goddard Space Flight Center / NASA, ESA, and A. Simon / Public domain (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:Sun,_Wolf_359,_and_Jupiter.png"
+    },
+    "m7_tabby": {
+        "credit": "Infrared: IPAC/NASA  Ultraviolet: STScI (NASA) / Public domain (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:KIC_8462852_in_IR_and_UV.png"
+    },
+    "m7_epseri": {
+        "credit": "Mark Booth / CC BY-SA 4.0 (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:Epsilon_Eridani_ALMA_Image.png"
+    },
+    "m7_mizar": {
+        "credit": "Chuck Ayoub / CC0 (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:Mizar_and_Alcor.png"
+    },
+    "m7_siriusb": {
+        "credit": "NASA, H.E. Bond and E. Nelan (Space Telescope Science Instit / Public domain (Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:The_Dog_Star,_Sirius,_and_its_Tiny_Companion_(2005-36-1820).jpg"
     }
 }
