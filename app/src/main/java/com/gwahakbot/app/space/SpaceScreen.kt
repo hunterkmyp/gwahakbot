@@ -128,7 +128,7 @@ fun SpaceScreen() {
     if (showQuiz) SpaceQuizDialog(onDismiss = { showQuiz = false })
 }
 
-private fun cardSub(c: SpaceCard): String = when (c.key) {
+private fun cardSub(c: SpaceCard): String = SPACE_SUB_FIX[c.key] ?: when (c.key) {
     "sun", "flare", "eclipse" -> "태양과 태양 현상"
     "mercury", "venus", "earth", "mars", "jupiter", "saturn", "uranus", "neptune", "redspot" -> "행성"
     "moon", "pluto", "comet" -> "달·왜소행성·혜성"

@@ -349,18 +349,6 @@
         "credit": "Bob3Studios",
         "page": "https://commons.wikimedia.org/wiki/File:Sedna_Dwarf_Planet_(Artist%E2%80%99s_Interpretation).jpg"
     },
-    "m_neptune": {
-        "credit": "NASA",
-        "page": "https://commons.wikimedia.org/wiki/File:Neptune_Full.jpg"
-    },
-    "m_uranus": {
-        "credit": "NASA",
-        "page": "https://commons.wikimedia.org/wiki/File:Uranus_from_Voyager_2.jpg"
-    },
-    "m_grs": {
-        "credit": "NASA",
-        "page": "https://commons.wikimedia.org/wiki/File:Great_Red_Spot_From_Voyager_1.jpg"
-    },
     "m_perseverance": {
         "credit": "semeion.photo Credit: NASA/JPL-Caltech/ASU/Simeon Schmau\u00df",
         "page": "https://commons.wikimedia.org/wiki/File:NASA%27s_Ingenuity_helicopter_on_Mars_by_Perseverance_Mastcam-Z,_Sol_768_(53475637956).jpg"
@@ -376,10 +364,6 @@
     "m_halebopp": {
         "credit": "Philipp Salzgeber",
         "page": "https://commons.wikimedia.org/wiki/File:Comet-Hale-Bopp-29-03-1997_hires_adj.jpg"
-    },
-    "m_casa": {
-        "credit": "Tk833",
-        "page": "https://commons.wikimedia.org/wiki/File:Emission_nebulae_in_Cassiopeia.jpg"
     },
     "m_eagle": {
         "credit": "Credit: NASA, Jeff Hester, and Paul Scowen (Arizona State Un",
@@ -745,10 +729,6 @@
         "credit": "CTIO/NOIRLab/DOE/NSF/AURA\n\nImage Processing: T.A. Rector (Un",
         "page": "https://commons.wikimedia.org/wiki/File:Rosette_Nebula_Captured_with_DECam_(noirlab2424a).jpg"
     },
-    "m2_carina": {
-        "credit": "ESO/T. Preibisch",
-        "page": "https://commons.wikimedia.org/wiki/File:Carina_Nebula.jpg"
-    },
     "m2_sgrstar": {
         "credit": "(Credit) ESO/TIMER survey",
         "page": "https://commons.wikimedia.org/wiki/File:M24_-_VST_-_potw2237a.jpg"
@@ -937,10 +917,6 @@
         "credit": "Wikimedia Commons / Public domain",
         "page": "https://commons.wikimedia.org/wiki/File:MESSENGER_first_photo_of_unseen_side_of_mercury.jpg"
     },
-    "m6_saturnrings": {
-        "credit": "Wikimedia Commons / Public domain",
-        "page": "https://commons.wikimedia.org/wiki/File:Top_view_of_the_rings_of_Saturn_by_Cassini_-_October_10,_2013.jpg"
-    },
     "m6_jupiterpole": {
         "credit": "Wikimedia Commons / Public domain",
         "page": "https://commons.wikimedia.org/wiki/File:PIA21972_Jupiter_Blues.jpg"
@@ -948,10 +924,6 @@
     "m6_solareclipse": {
         "credit": "Wikimedia Commons / CC BY-SA 3.0",
         "page": "https://commons.wikimedia.org/wiki/File:Solar_eclipse_1999_4.jpg"
-    },
-    "m6_sunprominence": {
-        "credit": "Wikimedia Commons / CC BY-SA 4.0",
-        "page": "https://commons.wikimedia.org/wiki/File:The_Sun_with_prominences_in_the_H-alpha_line.jpg"
     },
     "m6_venustransit": {
         "credit": "Wikimedia Commons / CC BY 2.5",
@@ -1001,10 +973,6 @@
         "credit": "Wikimedia Commons / CC BY 4.0",
         "page": "https://commons.wikimedia.org/wiki/File:Omega_Centauri_by_ESO.jpg"
     },
-    "m6_milkyway": {
-        "credit": "Wikimedia Commons / CC BY 4.0",
-        "page": "https://commons.wikimedia.org/wiki/File:Guisard_-_Milky_Way.jpg"
-    },
     "m6_westerlund2": {
         "credit": "Wikimedia Commons / Public domain",
         "page": "https://commons.wikimedia.org/wiki/File:NASA_Unveils_Celestial_Fireworks_as_Official_Hubble_25th_Anniversary_Image.jpg"
@@ -1029,141 +997,13 @@
         "credit": "Wikimedia Commons / CC BY 4.0",
         "page": "https://commons.wikimedia.org/wiki/File:VST_image_of_the_spectacular_star-forming_region_Messier_17_(Omega_Nebula).jpg"
     },
-    "m6b_ganymede": {
-        "credit": "Wikimedia Commons / CC BY 2.0",
-        "page": "https://commons.wikimedia.org/wiki/File:Ganymede_-_Perijove_34_Composite.jpg"
-    },
-    "m6b_callisto": {
-        "credit": "Wikimedia Commons / CC BY 2.0",
-        "page": "https://commons.wikimedia.org/wiki/File:Callisto_and_the_Earth's_Moon_(4078806698).jpg"
-    },
-    "m6b_triton": {
-        "credit": "Wikimedia Commons / Public domain",
-        "page": "https://commons.wikimedia.org/wiki/File:Voyager_2_Neptune_and_Triton.jpg"
-    },
-    "m6b_pluto": {
-        "credit": "Wikimedia Commons / Public domain",
-        "page": "https://commons.wikimedia.org/wiki/File:15-152-Pluto-NewHorizons-HighResolution-20150714-IFV.jpg"
-    },
-    "m6b_charon": {
-        "credit": "Wikimedia Commons / Public domain",
-        "page": "https://commons.wikimedia.org/wiki/File:Charon_in_True_Color_-_High-Res.jpg"
-    },
-    "m6b_phoebe": {
-        "credit": "Wikimedia Commons / Public domain",
-        "page": "https://commons.wikimedia.org/wiki/File:Phoebe_closeup_cassini_NASA.jpg"
-    },
-    "m6b_rhea": {
-        "credit": "Wikimedia Commons / Public domain",
-        "page": "https://commons.wikimedia.org/wiki/File:PIA07763_Rhea_full_globe5.jpg"
-    },
-    "m6b_iapetus": {
-        "credit": "Wikimedia Commons / Public domain",
-        "page": "https://commons.wikimedia.org/wiki/File:Iapetus_as_seen_by_the_Cassini_probe_-_20071008.jpg"
-    },
-    "m6b_oberon": {
-        "credit": "Wikimedia Commons / Public domain",
-        "page": "https://commons.wikimedia.org/wiki/File:Voyager_2_picture_of_Oberon_mod.jpg"
-    },
-    "m6b_vesta": {
-        "credit": "Wikimedia Commons / Public domain",
-        "page": "https://commons.wikimedia.org/wiki/File:Dark_areas_in_cratered_terrain_on_the_asteroid_Vesta_image_of_NASA\u2019s_Dawn_spacecraft_IOTD_68_full.jpg"
-    },
     "m6b_ceres": {
         "credit": "Wikimedia Commons / Public domain",
         "page": "https://commons.wikimedia.org/wiki/File:Ceres_-_RC3_-_Haulani_Crater_(22381131691)_(cropped).jpg"
     },
-    "m6b_eros": {
-        "credit": "Wikimedia Commons / Public domain",
-        "page": "https://commons.wikimedia.org/wiki/File:Eros_-_PIA02923_(color).jpg"
-    },
-    "m6b_gaspra": {
-        "credit": "Wikimedia Commons / Public domain",
-        "page": "https://commons.wikimedia.org/wiki/File:Galileo_Gaspra_Mosaic.jpg"
-    },
-    "m6b_ida": {
-        "credit": "Wikimedia Commons / Public domain",
-        "page": "https://commons.wikimedia.org/wiki/File:Ida_and_Dactyl_by_Galileo_(P-44131).jpg"
-    },
     "m6b_dimorphos": {
         "credit": "Wikimedia Commons / Public domain",
         "page": "https://commons.wikimedia.org/wiki/File:Stacked_image_of_Dimorphos_true_orientation.jpg"
-    },
-    "m6b_phobos": {
-        "credit": "Wikimedia Commons / Public domain",
-        "page": "https://commons.wikimedia.org/wiki/File:Phobos_colour_2008.jpg"
-    },
-    "m6b_orion": {
-        "credit": "Wikimedia Commons / Public domain",
-        "page": "https://commons.wikimedia.org/wiki/File:Orion_Nebula_-_Hubble_2006_mosaic_18000.jpg"
-    },
-    "m6b_crab": {
-        "credit": "Wikimedia Commons / CC BY 4.0",
-        "page": "https://commons.wikimedia.org/wiki/File:M1,_NGC_1952,_Crab_Nebula_(noao-crab3).jpg"
-    },
-    "m6b_pillars": {
-        "credit": "Wikimedia Commons / Public domain",
-        "page": "https://commons.wikimedia.org/wiki/File:Pillars_of_creation_2014_HST_WFC3-UVIS_full-res_denoised.jpg"
-    },
-    "m6b_ringnebula": {
-        "credit": "Wikimedia Commons / Public domain",
-        "page": "https://commons.wikimedia.org/wiki/File:Hubble_image_of_the_Ring_Nebula_(Messier_57).jpg"
-    },
-    "m6b_helix": {
-        "credit": "Wikimedia Commons / Public domain",
-        "page": "https://commons.wikimedia.org/wiki/File:Comets_Kick_up_Dust_in_Helix_Nebula_(PIA09178).jpg"
-    },
-    "m6b_andromeda": {
-        "credit": "Wikimedia Commons / CC BY 2.0",
-        "page": "https://commons.wikimedia.org/wiki/File:Andromeda_Galaxy_(with_h-alpha).jpg"
-    },
-    "m6b_m51": {
-        "credit": "Wikimedia Commons / Public domain",
-        "page": "https://commons.wikimedia.org/wiki/File:Messier51_sRGB.jpg"
-    },
-    "m6b_m101": {
-        "credit": "Wikimedia Commons / CC BY 4.0",
-        "page": "https://commons.wikimedia.org/wiki/File:M101_hires_STScI-PRC2006-10a.jpg"
-    },
-    "m6b_lmc": {
-        "credit": "Wikimedia Commons / Public domain",
-        "page": "https://commons.wikimedia.org/wiki/File:Large_Magellanic_Cloud.jpg"
-    },
-    "m6b_tarantula": {
-        "credit": "Wikimedia Commons / Public domain",
-        "page": "https://commons.wikimedia.org/wiki/File:A_New_View_of_the_Tarantula_Nebula.jpg"
-    },
-    "m6b_carina": {
-        "credit": "Wikimedia Commons / CC BY 4.0",
-        "page": "https://commons.wikimedia.org/wiki/File:Carina_Nebula.jpg"
-    },
-    "m6b_lagoon": {
-        "credit": "Wikimedia Commons / CC BY 4.0",
-        "page": "https://commons.wikimedia.org/wiki/File:Lagoon_Nebula_(ESO).jpg"
-    },
-    "m6b_trifid": {
-        "credit": "Wikimedia Commons / CC BY 4.0",
-        "page": "https://commons.wikimedia.org/wiki/File:Trifid_and_Lagoon_nebulae.jpg"
-    },
-    "m6b_veil": {
-        "credit": "Wikimedia Commons / Public domain",
-        "page": "https://commons.wikimedia.org/wiki/File:Ultraviolet_image_of_the_Cygnus_Loop_Nebula_crop.jpg"
-    },
-    "m6b_butterfly": {
-        "credit": "Wikimedia Commons / Public domain",
-        "page": "https://commons.wikimedia.org/wiki/File:NGC_6302_Hubble_2009.full.jpg"
-    },
-    "m6b_catseye": {
-        "credit": "Wikimedia Commons / Public domain",
-        "page": "https://commons.wikimedia.org/wiki/File:NGC6543.jpg"
-    },
-    "m6b_halebopp": {
-        "credit": "Wikimedia Commons / CC BY-SA 2.0 at",
-        "page": "https://commons.wikimedia.org/wiki/File:Comet-Hale-Bopp-29-03-1997_hires_adj.jpg"
-    },
-    "m6b_hyakutake": {
-        "credit": "Wikimedia Commons / Public domain",
-        "page": "https://commons.wikimedia.org/wiki/File:Comet_Hyakutake_by_Bill_Ingalls.jpg"
     },
     "m6b_apollo11lm": {
         "credit": "Wikimedia Commons / Public domain",
@@ -1176,46 +1016,6 @@
     "m6b_kepler": {
         "credit": "Wikimedia Commons / Public domain",
         "page": "https://commons.wikimedia.org/wiki/File:Keplers_supernova.jpg"
-    },
-    "m6b_bloodmoon": {
-        "credit": "Wikimedia Commons / CC BY-SA 4.0",
-        "page": "https://commons.wikimedia.org/wiki/File:Eclipse_and_Super_blue_blood_moon_31.01.2018_DSCN9664.jpg"
-    },
-    "m6b_cme": {
-        "credit": "Wikimedia Commons / CC BY 2.0",
-        "page": "https://commons.wikimedia.org/wiki/File:Magnificent_CME_Erupts_on_the_Sun_-_August_31.jpg"
-    },
-    "m6b_iss134": {
-        "credit": "Wikimedia Commons / Public domain",
-        "page": "https://commons.wikimedia.org/wiki/File:STS-134_International_Space_Station_after_undocking.jpg"
-    },
-    "m6c_neptune": {
-        "credit": "Wikimedia Commons / Public domain",
-        "page": "https://commons.wikimedia.org/wiki/File:Neptune_Full_Disk_View_-_GPN-2000-000443.jpg"
-    },
-    "m6c_grs": {
-        "credit": "Wikimedia Commons / CC BY 2.0",
-        "page": "https://commons.wikimedia.org/wiki/File:Jupiter's_Great_Red_Spot_-_Juno_Perijove_7_-_July_11_2017_(37830819774).jpg"
-    },
-    "m6c_hyades": {
-        "credit": "Wikimedia Commons / CC BY 4.0",
-        "page": "https://commons.wikimedia.org/wiki/File:The_Hyades_star_cluster_(noirlab2018e).jpg"
-    },
-    "m6c_horsehead": {
-        "credit": "Wikimedia Commons / CC BY-SA 3.0",
-        "page": "https://commons.wikimedia.org/wiki/File:Barnard_33.jpg"
-    },
-    "m6c_antennae": {
-        "credit": "Wikimedia Commons / Public domain",
-        "page": "https://commons.wikimedia.org/wiki/File:Antennae_galaxies_xl.jpg"
-    },
-    "m6c_m63": {
-        "credit": "Wikimedia Commons / CC0",
-        "page": "https://commons.wikimedia.org/wiki/File:M63_final.jpg"
-    },
-    "m6c_cartwheel": {
-        "credit": "Wikimedia Commons / Public domain",
-        "page": "https://commons.wikimedia.org/wiki/File:Cartwheel_Galaxy_(NIRCam_and_MIRI_Composite_Image)_(weic2211a).jpeg"
     },
     "m6c_milkyway": {
         "credit": "Wikimedia Commons / CC BY 4.0",
