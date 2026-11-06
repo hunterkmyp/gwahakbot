@@ -101,9 +101,9 @@ fun StrataSim(fossilFocus: Boolean) {
             }
             drawRect(Color(0x44000000), Offset(left, y), Size(boxW, lh), style = Stroke(1f))
         }
-        val up = measurer.measure("나중에 쌓인 층(위)", TextStyle(fontSize = 11.sp))
+        val up = measurer.measure("나중에 쌓인 층(위)", TextStyle(color = androidx.compose.ui.graphics.Color(0xFFE2E8F0), fontSize = 11.sp))
         drawText(up, topLeft = Offset(left + boxW + 8.dp.toPx(), bottom - MAX_LAYERS * 28.dp.toPx()))
-        val dn = measurer.measure("먼저 쌓인 층(아래)", TextStyle(fontSize = 11.sp))
+        val dn = measurer.measure("먼저 쌓인 층(아래)", TextStyle(color = androidx.compose.ui.graphics.Color(0xFFE2E8F0), fontSize = 11.sp))
         drawText(dn, topLeft = Offset(left + boxW + 8.dp.toPx(), bottom - 16.dp.toPx()))
     }
     Spacer(Modifier.height(4.dp))

@@ -96,7 +96,7 @@ fun SpeedSim(meters: Int, seconds: Int) {
         for (i in 0..4) {
             val tx = pad + trackW * i / 4f
             drawLine(Color(0xFF546E7A), Offset(tx, y), Offset(tx, y + 10.dp.toPx()), 2.dp.toPx())
-            val label = measurer.measure("${meters * i / 4} m", TextStyle(fontSize = 11.sp))
+            val label = measurer.measure("${meters * i / 4} m", TextStyle(color = androidx.compose.ui.graphics.Color(0xFFE2E8F0), fontSize = 11.sp))
             drawText(label, topLeft = Offset(tx - label.size.width / 2f, y + 12.dp.toPx()))
         }
         val carW = 44.dp.toPx()
@@ -151,7 +151,7 @@ fun SpeedRaceSim() {
             drawLine(Color(0xFF90A4AE), Offset(pad, y), Offset(pad + trackW, y), 5.dp.toPx())
             drawLine(Color(0xFF2E7D32), Offset(pad + trackW, y - 22.dp.toPx()), Offset(pad + trackW, y + 4.dp.toPx()), 3.dp.toPx())
             drawToyCar(pad + (trackW - carW) * f, y - 2.dp.toPx(), carW, if (i == 0) Color(0xFFE53935) else Color(0xFF1E88E5))
-            val label = measurer.measure(name, TextStyle(fontSize = 14.sp, fontWeight = FontWeight.Bold))
+            val label = measurer.measure(name, TextStyle(color = androidx.compose.ui.graphics.Color(0xFFE2E8F0), fontSize = 14.sp, fontWeight = FontWeight.Bold))
             drawText(label, topLeft = Offset(2.dp.toPx(), y - label.size.height / 2f))
         }
     }

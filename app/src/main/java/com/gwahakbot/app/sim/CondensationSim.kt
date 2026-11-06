@@ -97,7 +97,7 @@ fun CondensationSim() {
                 drawCircle(Color(0xAAFFFFFF), r * 0.35f, Offset(x - r * 0.3f, y - r * 0.3f))
             }
             val label = if (cold) "🧊 얼음물" else "🥤 미지근한 물"
-            val tr = measurer.measure(label, TextStyle(fontSize = 13.sp))
+            val tr = measurer.measure(label, TextStyle(color = androidx.compose.ui.graphics.Color(0xFFE2E8F0), fontSize = 13.sp))
             drawText(tr, topLeft = Offset(cx - tr.size.width / 2f, size.height - tr.size.height.toFloat()))
         }
     }

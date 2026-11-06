@@ -66,7 +66,7 @@ fun MagnetPoleSim(compass: Boolean) {
             drawCircle(Color(0xFFECEFF1), r, c)
             drawCircle(Color(0xFF546E7A), r, c, style = androidx.compose.ui.graphics.drawscope.Stroke(3.dp.toPx()))
             listOf("북" to Offset(0f, -r - 14.dp.toPx()), "남" to Offset(0f, r + 14.dp.toPx()), "동" to Offset(r + 14.dp.toPx(), 0f), "서" to Offset(-r - 14.dp.toPx(), 0f)).forEach { (s, o) ->
-                val tl = measurer.measure(s, TextStyle(fontSize = 14.sp, fontWeight = FontWeight.Bold))
+                val tl = measurer.measure(s, TextStyle(color = androidx.compose.ui.graphics.Color(0xFFE2E8F0), fontSize = 14.sp, fontWeight = FontWeight.Bold))
                 drawText(tl, topLeft = Offset(c.x + o.x - tl.size.width / 2f, c.y + o.y - tl.size.height / 2f))
             }
             // 바늘: 시작은 60도 틀어져 있다가 흔들리며 북쪽(위)으로 돌아옴

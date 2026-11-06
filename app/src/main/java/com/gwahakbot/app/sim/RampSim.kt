@@ -92,10 +92,10 @@ fun RampSim(mode: RampMode) {
             } else {
                 drawRect(Color(0xFF6D4C41), Offset(px - r, py - r * 2f), Size(r * 2f, r * 2f))
             }
-            val lbl = measurer.measure(if (steep) "가파른 비탈" else "완만한 비탈", TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Bold))
+            val lbl = measurer.measure(if (steep) "가파른 비탈" else "완만한 비탈", TextStyle(color = androidx.compose.ui.graphics.Color(0xFFE2E8F0), fontSize = 12.sp, fontWeight = FontWeight.Bold))
             drawText(lbl, topLeft = Offset(left + w / 2f - lbl.size.width / 2f, ground + 6.dp.toPx()))
             if (mode == RampMode.LIFT) {
-                val force = measurer.measure("힘 ${rampPullForce(steep)}", TextStyle(fontSize = 16.sp, fontWeight = FontWeight.Bold))
+                val force = measurer.measure("힘 ${rampPullForce(steep)}", TextStyle(color = androidx.compose.ui.graphics.Color(0xFFE2E8F0), fontSize = 16.sp, fontWeight = FontWeight.Bold))
                 drawText(force, topLeft = Offset(left + w - force.size.width.toFloat(), ground - rampH - 4.dp.toPx() - force.size.height.toFloat()))
             }
         }

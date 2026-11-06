@@ -65,7 +65,7 @@ fun SeasonSim() {
         // 한낮의 해와 햇빛 각도
         drawCircle(Color(0xFFFFEE58), 14.dp.toPx(), Offset(cx, gy - peak))
         drawLine(Color(0xFFFFB300), Offset(cx, gy - peak), Offset(cx - peak / 3f * cos(alt * PI / 180.0).toFloat().coerceAtLeast(0.1f) * 2f, gy), strokeWidth = 1.5f.dp.toPx())
-        val tr = measurer.measure("한낮 해 높이 ${alt}°", TextStyle(fontSize = 13.sp))
+        val tr = measurer.measure("한낮 해 높이 ${alt}°", TextStyle(color = androidx.compose.ui.graphics.Color(0xFFE2E8F0), fontSize = 13.sp))
         drawText(tr, topLeft = Offset(8.dp.toPx(), 6.dp.toPx()))
         // 낮의 길이 막대
         val bw = size.width - 16.dp.toPx()

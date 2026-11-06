@@ -80,7 +80,7 @@ fun IceSim(pair: IcePair) {
             // 얼음
             val side = 60.dp.toPx() * left
             if (left > 0f) drawRoundRect(Color(0xCCB3E5FC), Offset(cx - side / 2f, floorY - side), Size(side, side), CornerRadius(6.dp.toPx()))
-            val tr = measurer.measure(label, TextStyle(fontSize = 13.sp))
+            val tr = measurer.measure(label, TextStyle(color = androidx.compose.ui.graphics.Color(0xFFE2E8F0), fontSize = 13.sp))
             drawText(tr, topLeft = Offset(cx - tr.size.width / 2f, size.height - tr.size.height.toFloat()))
         }
     }

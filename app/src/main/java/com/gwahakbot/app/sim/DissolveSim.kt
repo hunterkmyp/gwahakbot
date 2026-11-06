@@ -146,7 +146,7 @@ fun DissolveSim(preselect: String?) {
             val sx = cx + sin(t * 6f) * 24.dp.toPx()
             drawLine(Color(0xFF8D6E63), Offset(sx + 20.dp.toPx(), cupTop - 10.dp.toPx()), Offset(sx, bottom - 24.dp.toPx()), 5.dp.toPx())
         }
-        val tr = measurer.measure("물 ${if (warm) "(따뜻한 물)" else "(찬물)"} + ${item.label}", TextStyle(fontSize = 12.sp))
+        val tr = measurer.measure("물 ${if (warm) "(따뜻한 물)" else "(찬물)"} + ${item.label}", TextStyle(color = androidx.compose.ui.graphics.Color(0xFFE2E8F0), fontSize = 12.sp))
         drawText(tr, topLeft = Offset(cx - tr.size.width / 2f, size.height - tr.size.height.toFloat()))
     }
     Spacer(Modifier.height(4.dp))
@@ -196,13 +196,13 @@ fun SolutionMassSim(waterG: Int, sugarG: Int) {
                 drawRect(Color(0x33000000), Offset(cx - 28.dp.toPx(), top + h - 14.dp.toPx()), Size(56.dp.toPx(), 12.dp.toPx()), style = Stroke(1f))
             }
         }
-        val l1 = measurer.measure(if (mixed) "섞기 전" else "넣기 전", TextStyle(fontSize = 13.sp, fontWeight = FontWeight.Bold))
+        val l1 = measurer.measure(if (mixed) "섞기 전" else "넣기 전", TextStyle(color = androidx.compose.ui.graphics.Color(0xFFE2E8F0), fontSize = 13.sp, fontWeight = FontWeight.Bold))
         drawText(l1, topLeft = Offset(colW / 2f - l1.size.width / 2f, 4.dp.toPx() - 2.dp.toPx()))
-        val l2 = measurer.measure("녹인 뒤", TextStyle(fontSize = 13.sp, fontWeight = FontWeight.Bold))
+        val l2 = measurer.measure("녹인 뒤", TextStyle(color = androidx.compose.ui.graphics.Color(0xFFE2E8F0), fontSize = 13.sp, fontWeight = FontWeight.Bold))
         drawText(l2, topLeft = Offset(colW * 1.5f - l2.size.width / 2f, 4.dp.toPx() - 2.dp.toPx()))
-        val beforeTxt = measurer.measure("물 $waterG g + 설탕 $sugarG g", TextStyle(fontSize = 13.sp))
+        val beforeTxt = measurer.measure("물 $waterG g + 설탕 $sugarG g", TextStyle(color = androidx.compose.ui.graphics.Color(0xFFE2E8F0), fontSize = 13.sp))
         drawText(beforeTxt, topLeft = Offset(colW / 2f - beforeTxt.size.width / 2f, 142.dp.toPx()))
-        val afterTxt = measurer.measure(if (mixed) "설탕물 ${waterG + sugarG} g" else "? g", TextStyle(fontSize = 16.sp, fontWeight = FontWeight.Bold))
+        val afterTxt = measurer.measure(if (mixed) "설탕물 ${waterG + sugarG} g" else "? g", TextStyle(color = androidx.compose.ui.graphics.Color(0xFFE2E8F0), fontSize = 16.sp, fontWeight = FontWeight.Bold))
         drawText(afterTxt, topLeft = Offset(colW * 1.5f - afterTxt.size.width / 2f, 142.dp.toPx()))
     }
     Spacer(Modifier.height(4.dp))
