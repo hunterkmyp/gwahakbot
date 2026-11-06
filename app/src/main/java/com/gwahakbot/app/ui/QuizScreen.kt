@@ -103,9 +103,9 @@ fun QuizScreen(
 
     val speaker = remember { Speaker(context) }
     DisposableEffect(speaker) { onDispose { speaker.shutdown() } }
-    // 문제 풀이 중에는 배경음악을 틀지 않는다(집중 방해 방지). 나갈 때 배경음은 MainActivity가 다시 튼다.
+    // 문제 풀이 중에는 해당 마스코트의 테마곡을 튼다. 나갈 때 배경음은 MainActivity가 다시 튼다.
     DisposableEffect(stageKey) {
-        SoundManager.stopBgm()
+        SoundManager.playTheme(mascotId)
         onDispose { }
     }
     LaunchedEffect(flow.position, cardDone) { speaker.stop() }

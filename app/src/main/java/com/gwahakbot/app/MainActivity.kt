@@ -237,7 +237,13 @@ private fun HomeShell(repo: GameDataRepository, store: ProfileStore) {
     // 학습(단원 지도) 탭에 있을 때 메인 배경음을 튼다. 앱을 처음 켰을 때도 바로 재생된다.
     // 문제 풀이 중에는 QuizScreen이 캐릭터 테마곡을 틀므로 여기서는 건드리지 않는다.
     LaunchedEffect(tab, hideBar) {
-        if (tab == 0 && !hideBar) SoundManager.playBgm(SoundManager.Bgm.MAIN)
+        if (!hideBar) when (tab) {
+            0 -> SoundManager.playBgm(SoundManager.Bgm.MAIN)
+            1 -> SoundManager.playBgm(SoundManager.Bgm.COLLECTION)
+            2 -> SoundManager.playBgm(SoundManager.Bgm.LAB)
+            4 -> SoundManager.playBgm(SoundManager.Bgm.PROFILE)
+            // 3(상점)은 ShopScreen이 직접 튼다.
+        }
     }
 
     // 뒤로가기: 다른 탭이면 학습 탭(메인)으로, 학습 탭이면 종료할지 묻는다.

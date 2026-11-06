@@ -28,7 +28,7 @@ object SoundManager {
     enum class Bgm(val file: String) {
         MAIN("bgm_main.ogg"), BRIGHT("bgm_bright.ogg"), ONBOARDING("bgm_onboarding.ogg"),
         RESULT("bgm_result.ogg"), ROOM_DAY("bgm_room_day.ogg"), ROOM_NIGHT("bgm_room_night.ogg"),
-        LAB("bgm_lab.ogg"), COLLECTION("bgm_collection.ogg")
+        LAB("bgm_lab.ogg"), COLLECTION("bgm_collection.ogg"), PROFILE("bgm_profile.ogg")
     }
 
     /** 캐릭터별 테마곡 파일명 (문제 풀이 중 적용) */
