@@ -13,6 +13,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
 // 물건 버튼 안의 그림 + 이름. 그림은 ic_cond_c01.. (CONDUCTOR_ITEMS 순서)를 쓰고, 없으면 이모지로 대신한다.
 @Composable
@@ -26,7 +27,7 @@ fun ItemLabel(item: ConductorItem) {
         if (resId != 0) {
             Image(painterResource(resId), contentDescription = null, modifier = Modifier.size(44.dp))
         } else {
-            Text(item.icon, style = MaterialTheme.typography.titleLarge)
+            com.gwahakbot.app.ui.EmojiText(item.icon, fontSize = 32.sp)
         }
         Text(item.label, textAlign = TextAlign.Center, style = MaterialTheme.typography.labelMedium)
     }

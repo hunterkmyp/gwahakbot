@@ -37,17 +37,17 @@ data class EnergyDevice(
 )
 
 val ENERGY_DEVICES: List<EnergyDevice> = listOf(
-    EnergyDevice("전구", "전구", "💡", "전기 에너지", "빛 에너지(와 열 에너지)", "✨", "전구가 환하게 빛나고 조금 따뜻해져요."),
+    EnergyDevice("전구", "전구", "res:ic_u5_044", "전기 에너지", "빛 에너지(와 열 에너지)", "res:ic_u5_052", "전구가 환하게 빛나고 조금 따뜻해져요."),
     EnergyDevice("선풍기", "선풍기", "🌀", "전기 에너지", "운동 에너지", "💨", "날개가 빙글빙글 돌아요."),
-    EnergyDevice("전기난로", "전기난로", "♨️", "전기 에너지", "열 에너지", "🌡️", "따뜻한 열이 나와요."),
+    EnergyDevice("전기난로", "전기난로", "res:ic_u5_042", "전기 에너지", "열 에너지", "🌡️", "따뜻한 열이 나와요."),
     EnergyDevice("전기 주전자", "전기 주전자", "🫖", "전기 에너지", "열 에너지", "🌡️", "물이 뜨거워져요."),
     EnergyDevice("스피커", "스피커", "🔊", "전기 에너지", "소리 에너지", "🎵", "소리가 나와요."),
-    EnergyDevice("태양 전지", "태양 전지", "☀️", "빛 에너지", "전기 에너지", "⚡", "햇빛을 받아 전기가 만들어져요."),
+    EnergyDevice("태양 전지", "태양 전지", "res:ic_u5_047", "빛 에너지", "전기 에너지", "⚡", "햇빛을 받아 전기가 만들어져요."),
     EnergyDevice("건전지", "건전지", "🔋", "화학 에너지", "전기 에너지", "⚡", "건전지 속 화학 에너지가 전기가 돼요."),
-    EnergyDevice("발전기", "발전기", "⚙️", "운동 에너지", "전기 에너지", "⚡", "돌려서 전기를 만들어요."),
-    EnergyDevice("식물의 잎", "식물의 잎", "🌿", "빛 에너지", "화학 에너지", "🍬", "햇빛으로 양분을 만들어요(광합성)."),
-    EnergyDevice("미끄럼틀", "미끄럼틀", "🛝", "위치 에너지", "운동 에너지", "💨", "높은 곳에서 내려오며 빨라져요."),
-    EnergyDevice("손 비비기", "손을 빠르게 비비", "🙌", "운동 에너지", "열 에너지", "🌡️", "손바닥이 따뜻해져요."),
+    EnergyDevice("발전기", "발전기", "res:ic_u5_048", "운동 에너지", "전기 에너지", "⚡", "돌려서 전기를 만들어요."),
+    EnergyDevice("식물의 잎", "식물의 잎", "res:ic_u5_049", "빛 에너지", "화학 에너지", "🍬", "햇빛으로 양분을 만들어요(광합성)."),
+    EnergyDevice("미끄럼틀", "미끄럼틀", "res:ic_u5_050", "위치 에너지", "운동 에너지", "💨", "높은 곳에서 내려오며 빨라져요."),
+    EnergyDevice("손 비비기", "손을 빠르게 비비", "res:ic_u5_051", "운동 에너지", "열 에너지", "🌡️", "손바닥이 따뜻해져요."),
 )
 
 /** 문제 글에 나온 기구를 찾는다. "다음 중 …" 문제는 고르는 문제라서 미리 고르지 않는다. */
@@ -78,9 +78,9 @@ fun EnergySim(preselect: String?) {
         Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically
     ) {
         EnergyBox("들어가는\n에너지", device.input, "🔌", 1f, Modifier.weight(1f))
-        Text(if (on) " ➡ " else " ➡ ", fontSize = 22.sp)
+        com.gwahakbot.app.ui.EmojiText("res:ic_u5_011", fontSize = 18.sp)
         EnergyBox("기구", device.label, device.icon, s, Modifier.weight(1f))
-        Text(" ➡ ", fontSize = 22.sp)
+        com.gwahakbot.app.ui.EmojiText("res:ic_u5_011", fontSize = 18.sp)
         EnergyBox("나오는\n에너지", if (on) device.output else "?", if (on) device.outIcon else "❔", s, Modifier.weight(1f))
     }
     Spacer(Modifier.height(8.dp))
@@ -97,7 +97,7 @@ private fun EnergyBox(title: String, value: String, icon: String, scale: Float, 
     Card(modifier = modifier, border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)) {
         Column(Modifier.padding(6.dp).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
             Text(title, fontSize = 10.sp, textAlign = TextAlign.Center)
-            Text(icon, fontSize = 28.sp, modifier = Modifier.graphicsLayer(scaleX = scale, scaleY = scale))
+            com.gwahakbot.app.ui.EmojiText(icon, fontSize = 28.sp, modifier = Modifier.graphicsLayer(scaleX = scale, scaleY = scale))
             Text(value, fontSize = 11.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
         }
     }

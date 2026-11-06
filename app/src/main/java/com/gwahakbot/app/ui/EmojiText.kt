@@ -24,6 +24,20 @@ import androidx.compose.ui.unit.sp
 // 아이콘이 아직 없는 이모지는 그대로 글자로 보인다(없는 그림 때문에 앱이 멈추지 않게).
 // 맨 앞에 "res:이름 " 을 쓰면 그 이름의 그림을 직접 쓴다.
 private val EMOJI_ICON = mapOf(
+    "🍬" to "ic_u5_013", "🧂" to "ic_u5_014", "🫒" to "ic_u5_015", "🧃" to "ic_u5_024", "🏖️" to "ic_u5_017", "🏖" to "ic_u5_017",
+    "🌾" to "ic_u5_018", "🍚" to "ic_u5_019", "🪵" to "ic_u5_020", "🍶" to "ic_u5_021", "🍋" to "ic_u5_022", "🧼" to "ic_u5_023",
+    "🫧" to "ic_u5_027", "🥚" to "ic_u5_028", "🍞" to "ic_u5_029", "🧊" to "ic_u5_030", "☁️" to "ic_u5_031", "☁" to "ic_u5_031",
+    "🔥" to "ic_u5_032", "🥄" to "ic_u5_033", "🌿" to "ic_u5_037", "❄️" to "ic_u5_038", "❄" to "ic_u5_038", "🌡️" to "ic_u5_040",
+    "🌡" to "ic_u5_040", "🌀" to "ic_u5_041", "🔊" to "ic_u5_043", "🫖" to "ic_u5_045", "🔋" to "ic_u5_081", "💨" to "ic_u5_053",
+    "🎵" to "ic_u5_055", "⚡" to "ic_u5_056", "💉" to "ic_u5_058", "🎈" to "ic_u5_059", "♨️" to "ic_u5_060", "♨" to "ic_u5_060",
+    "🌈" to "ic_u5_063", "🦗" to "ic_u5_065", "🐸" to "ic_u5_066", "🐍" to "ic_u5_067", "🦅" to "ic_u5_068", "🪞" to "ic_u5_069",
+    "🧲" to "ic_u5_070", "🧭" to "ic_u5_071", "🔺" to "ic_u5_062", "🧱" to "ic_u5_074", "🌋" to "ic_u5_079", "🌍" to "ic_u5_080",
+    "🕯️" to "ic_u5_082", "🕯" to "ic_u5_082", "💧" to "ic_u5_084", "🔬" to "ic_u5_086", "🧪" to "ic_u5_087", "🔦" to "ic_u5_088",
+    "🏀" to "ic_u5_089", "⬇️" to "ic_u5_090", "⬇" to "ic_u5_090", "🌱" to "ic_u5_092", "🥁" to "ic_u5_093", "🔔" to "ic_u5_094",
+    "🦋" to "ic_u5_098", "🌸" to "ic_u5_099", "🐟" to "ic_u5_097", "🌧️" to "ic_u5_100", "🌧" to "ic_u5_100", "⭐" to "ic_u5_106",
+    "🎁" to "ic_u5_107", "🔑" to "ic_u5_108", "🔌" to "ic_u5_010", "❔" to "ic_u5_009", "❓" to "ic_u5_009", "➡️" to "ic_u5_011",
+    "➡" to "ic_u5_011", "✋" to "ic_u5_012", "❤️" to "ic_u5_001", "❤" to "ic_u5_001", "✔️" to "ic_u5_002", "✅" to "ic_u5_002",
+    "🎉" to "ic_u5_005", "🔭" to "ic_u5_006", "🧰" to "ic_u5_008", "🍎" to "ic_u5_057", "👏" to "ic_u5_051", "🧲" to "ic_u5_070",
     "☀️" to "ic_time_day",
     "☀" to "ic_time_day",
     "🌇" to "ic_time_sunset",

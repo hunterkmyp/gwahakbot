@@ -25,11 +25,11 @@ val WALLPAPERS: List<Wallpaper> = listOf(
     Wallpaper("wall_dots", "민트 물방울", "🫧"),
     Wallpaper("wall_check", "딸기우유 체크", "🍓"),
     Wallpaper("wall_rainbow", "무지개 띠", "🌈"),
-    Wallpaper("wall_cloud", "뭉게구름 하늘", "☁️"),
-    Wallpaper("wall_forest", "초록 숲속", "🌿"),
-    Wallpaper("wall_lemon", "레몬 지그재그", "🍋"),
-    Wallpaper("wall_galaxy", "보랏빛 행성", "🪐"),
-    Wallpaper("wall_night", "반짝 밤하늘", "🌙"),
+    Wallpaper("wall_cloud", "뭉게구름 하늘", "res:ic_u5_101"),
+    Wallpaper("wall_forest", "초록 숲속", "res:ic_u5_102"),
+    Wallpaper("wall_lemon", "레몬 지그재그", "res:ic_u5_103"),
+    Wallpaper("wall_galaxy", "보랏빛 행성", "res:ic_u5_104"),
+    Wallpaper("wall_night", "반짝 밤하늘", "res:ic_u5_105"),
 )
 
 fun wallpaperOf(id: String?): Wallpaper = WALLPAPERS.firstOrNull { it.id == id } ?: WALLPAPERS.first()
