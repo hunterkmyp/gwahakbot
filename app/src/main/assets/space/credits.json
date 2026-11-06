@@ -318,12 +318,12 @@
         "page": "https://commons.wikimedia.org/wiki/File:New_Horizons_1.jpg"
     },
     "juno": {
-        "credit": "NASA/JPL-Caltech/SwRI/MSSS/Gerald Eichstadt/Sean Doran (Public domain)",
-        "page": "https://commons.wikimedia.org/wiki/File:PIA21972_Jupiter_Blues.jpg"
+        "credit": "NASA/JPL (Public domain)",
+        "page": "https://commons.wikimedia.org/wiki/File:JUNO_-_PIA13746.jpg"
     },
     "cassini": {
-        "credit": "NASA/JPL-Caltech/SSI/Cornell (Public domain)",
-        "page": "https://commons.wikimedia.org/wiki/File:Top_view_of_the_rings_of_Saturn_by_Cassini_-_October_10,_2013.jpg"
+        "credit": "NASA/JPL (Public domain)",
+        "page": "https://commons.wikimedia.org/wiki/File:Cassini_Saturn_Orbit_Insertion.jpg"
     },
     "parker": {
         "credit": "NASA/Johns Hopkins APL/Steve Gribben (Public domain)",
@@ -334,8 +334,8 @@
         "page": "https://commons.wikimedia.org/wiki/File:Artemis_I_Launch_(NHQ202211160017).jpg"
     },
     "danuri": {
-        "credit": "U.S. Space Force photo by Joshua Conti (Public domain)",
-        "page": "https://commons.wikimedia.org/wiki/File:Korea_Pathfinder_Lunar_Orbiter_(KPLO)_Launches_from_Cape_Canaveral_Space_Force_Station_(7353885).jpeg"
+        "credit": "Wikimedia Commons contributor, Danuri (KPLO) diagram (CC BY 4.0)",
+        "page": "https://commons.wikimedia.org/wiki/File:KPLO_flight_configuration.jpg"
     },
     "lunarrover": {
         "credit": "NASA / Harrison H. Schmitt (Public domain)",
@@ -350,8 +350,8 @@
         "page": "https://commons.wikimedia.org/wiki/File:Sedna_Dwarf_Planet_(Artist%E2%80%99s_Interpretation).jpg"
     },
     "m_perseverance": {
-        "credit": "semeion.photo Credit: NASA/JPL-Caltech/ASU/Simeon Schmau\u00df",
-        "page": "https://commons.wikimedia.org/wiki/File:NASA%27s_Ingenuity_helicopter_on_Mars_by_Perseverance_Mastcam-Z,_Sol_768_(53475637956).jpg"
+        "credit": "NASA (Public domain)",
+        "page": "https://commons.wikimedia.org/wiki/File:PIA24836_Perseverance%27s_Selfie_at_Rochette.jpg"
     },
     "m_bluemarble": {
         "credit": "NASA images by Reto St\u00f6ckli, based on data from NASA and NOA",
@@ -438,16 +438,16 @@
         "page": "https://commons.wikimedia.org/wiki/File:Voyager_spacecraft.jpg"
     },
     "m_rosetta": {
-        "credit": "ESA/Rosetta/NAVCAM, CC BY-SA IGO 3.0",
-        "page": "https://commons.wikimedia.org/wiki/File:Comet_67P_on_19_September_2014_NavCam_mosaic.jpg"
+        "credit": "User:IanShazell (Public domain)",
+        "page": "https://commons.wikimedia.org/wiki/File:Rosetta.jpg"
     },
     "m_changE": {
         "credit": "Institute of High Energy Physics, Chinese Academy of Science",
         "page": "https://commons.wikimedia.org/wiki/File:Yutu_rover.jpg"
     },
     "m_vostok": {
-        "credit": "Post of the Soviet Union (E. D. Aniskin).",
-        "page": "https://commons.wikimedia.org/wiki/File:The_Soviet_Union_1964_CPA_3014_stamp_(Space_Exploration._Gagarin_and_Vostok_1).jpg"
+        "credit": "HPH (CC BY-SA 3.0)",
+        "page": "https://commons.wikimedia.org/wiki/File:Vostok_spacecraft.jpg"
     },
     "m2_mimas": {
         "credit": "NASA / JPL-Caltech / Space Science Institute",
@@ -550,16 +550,16 @@
         "page": "https://commons.wikimedia.org/wiki/File:NASA_Mars_Rover.jpg"
     },
     "m2_magellan": {
-        "credit": "NASA/JPL",
-        "page": "https://commons.wikimedia.org/wiki/File:PIA00257_Venus_(Computer_Simulated_Global_View_Centered_at_0_Degrees_East_Longitude).jpg"
+        "credit": "NASA (Public domain)",
+        "page": "https://commons.wikimedia.org/wiki/File:Magellan_-_artist_depiction.jpg"
     },
     "m2_messenger": {
-        "credit": "NASA/Johns Hopkins University Applied Physics Laboratory/Car",
-        "page": "https://commons.wikimedia.org/wiki/File:Mercury_in_color_-_Prockter07_centered.jpg"
+        "credit": "NASA (Public domain)",
+        "page": "https://commons.wikimedia.org/wiki/File:MESSENGER.jpg"
     },
     "m2_galileo": {
-        "credit": "NASA / JPL / University of Arizona",
-        "page": "https://commons.wikimedia.org/wiki/File:Io_highest_resolution_true_color.jpg"
+        "credit": "NASA (Public domain)",
+        "page": "https://commons.wikimedia.org/wiki/File:Artwork_Galileo-Io-Jupiter.JPG"
     },
     "m2_odyssey": {
         "credit": "NASA/JPL/Corby Waste",
@@ -618,16 +618,16 @@
         "page": "https://commons.wikimedia.org/wiki/File:Science_Fiction_Starship.jpg"
     },
     "m2_dragon": {
-        "credit": "SpaceX Photos",
-        "page": "https://commons.wikimedia.org/wiki/File:Dragon_2_hover_test_(24159153709).jpg"
+        "credit": "NASA/SpaceX (Public domain)",
+        "page": "https://commons.wikimedia.org/wiki/File:SpaceX_Crew_Dragon_(More_cropped).jpg"
     },
     "m2_gemini": {
-        "credit": "NASA/Davis Paul Meltzer",
-        "page": "https://commons.wikimedia.org/wiki/File:NASA_spacecraft_comparison.jpg"
+        "credit": "NASA (Public domain)",
+        "page": "https://commons.wikimedia.org/wiki/File:Gemini_6_Views_Gemini_7.jpg"
     },
     "m2_mercury": {
-        "credit": "NASA/Davis Paul Meltzer",
-        "page": "https://commons.wikimedia.org/wiki/File:NASA_spacecraft_comparison.jpg"
+        "credit": "Gary Todd from Xinzheng, China (CC0)",
+        "page": "https://commons.wikimedia.org/wiki/File:John_Glenn%27s_Mercury_Capsule_Friendship_7;_2-20-1962_(10437058365).jpg"
     },
     "m2_sputnik": {
         "credit": "U.S. Air Force photo",
