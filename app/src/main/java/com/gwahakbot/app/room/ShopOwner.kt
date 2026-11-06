@@ -1,4 +1,4 @@
-package com.gwahakbot.app.room
+﻿package com.gwahakbot.app.room
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -17,6 +17,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -83,6 +84,7 @@ fun ShopOwnerHeader(line: OwnerLine, overlayId: String?, onTapOwner: () -> Unit)
             .background(MaterialTheme.colorScheme.surfaceVariant),
     ) {
         Box(Modifier.align(Alignment.Center).size(260.dp)) {
+          Box(Modifier.size(260.dp).graphicsLayer(scaleX = 1.4f, scaleY = 1.4f, translationY = 18f)) {
             val (sky, view) = when (LocalTime.now().hour) {
                 in 6..16 -> Color(0xFF9ED8F5) to "☀️  ☁️"
                 in 17..18 -> Color(0xFFF7B267) to "🌇"
@@ -91,8 +93,9 @@ fun ShopOwnerHeader(line: OwnerLine, overlayId: String?, onTapOwner: () -> Unit)
             Box(
                 Modifier.offset(80.dp, 50.dp).size(100.dp, 64.dp).background(sky),
                 contentAlignment = Alignment.Center,
-            ) { Text(view, fontSize = 18.sp) }
+            ) { com.gwahakbot.app.ui.EmojiText(view, fontSize = 30.sp) }
             DecorImage("shop_bg_window_cut_v2", Modifier.align(Alignment.Center), 260.dp, "shop")
+          }
             if (overlayId != null) {
                 DecorImage(overlayId, Modifier.align(Alignment.TopEnd).padding(6.dp), 110.dp, "holiday")
             }
