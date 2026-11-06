@@ -178,6 +178,7 @@ fun RoomScene(
         )
 
         // 놀이 공간: 바닥 공, 가운데 화분, 곰인형 (임시 이모지 장식)
+        GroundShadow(Modifier.align(Alignment.BottomStart).padding(start = 90.dp, bottom = 5.dp), 30.dp, 10.dp)
         DecorImage(
             id = "room_ball",
             modifier = Modifier.align(Alignment.BottomStart).padding(start = 92.dp, bottom = 10.dp),
@@ -196,6 +197,7 @@ fun RoomScene(
             }
         }
         if (visitor != null) {
+            GroundShadow(Modifier.align(Alignment.BottomCenter).padding(bottom = 0.dp), 84.dp, 16.dp)
             MascotAvatar(
                 mascotId = visitor.id,
                 nameKo = visitor.name,
@@ -230,6 +232,7 @@ fun RoomScene(
                 )
             }
         }
+        GroundShadow(Modifier.align(Alignment.BottomEnd).padding(end = BACK_SIDE_PAD + 6.dp, bottom = BACK_ROW_Y - 6.dp), 40.dp, 12.dp)
         DecorImage(
             id = "room_plant",
             modifier = Modifier.align(Alignment.BottomEnd).padding(end = BACK_SIDE_PAD + 4.dp, bottom = BACK_ROW_Y),
@@ -237,6 +240,7 @@ fun RoomScene(
             alignment = Alignment.BottomCenter,
             trim = true,
         )
+        GroundShadow(Modifier.align(Alignment.BottomEnd).padding(end = 94.dp, bottom = 3.dp), 36.dp, 11.dp)
         DecorImage(
             id = "room_teddy",
             modifier = Modifier.align(Alignment.BottomEnd).padding(end = 96.dp, bottom = 8.dp),
@@ -296,18 +300,7 @@ private fun FurnitureSlot(
             val r = bmp.width.toFloat() / bmp.height
             (if (r >= 1f) FURNITURE_SIZE else FURNITURE_SIZE * r) * 0.9f
         } else FURNITURE_SIZE * 0.8f
-        Box(
-            Modifier.align(Alignment.BottomCenter).offset(y = 5.dp)
-                .size(width = shadowW, height = 14.dp)
-                .drawBehind {
-                    drawOval(Color(0x1F000000))
-                    drawOval(
-                        Color(0x30000000),
-                        topLeft = androidx.compose.ui.geometry.Offset(size.width * 0.14f, size.height * 0.18f),
-                        size = androidx.compose.ui.geometry.Size(size.width * 0.72f, size.height * 0.64f),
-                    )
-                }
-        )
+        GroundShadow(Modifier.align(Alignment.BottomCenter).offset(y = 6.dp), shadowW * 1.08f, 22.dp)
         Column(
             Modifier.align(Alignment.BottomCenter),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -342,4 +335,21 @@ private fun furnKey(f: Furniture): String = when (f) {
     Furniture.STUDY -> "study"
     Furniture.SHELF -> "shelf"
     Furniture.LAB_TABLE -> "lab"
+}
+
+
+// 바닥 접지 그림자: 물건이 바닥에 닿는 자리에 깐다. 가운데가 진하고 가장자리가 연한 두 겹 타원.
+// 자리의 밑변(= 물건 바닥 선)에 걸쳐서, 다리가 그림자 위에 서 있는 것처럼 보이게 한다.
+@Composable
+private fun GroundShadow(modifier: Modifier, width: androidx.compose.ui.unit.Dp, height: androidx.compose.ui.unit.Dp = 14.dp) {
+    Box(
+        modifier.size(width = width, height = height).drawBehind {
+            drawOval(Color(0x22000000))
+            drawOval(
+                Color(0x3A000000),
+                topLeft = androidx.compose.ui.geometry.Offset(size.width * 0.12f, size.height * 0.16f),
+                size = androidx.compose.ui.geometry.Size(size.width * 0.76f, size.height * 0.68f),
+            )
+        }
+    )
 }
