@@ -1,6 +1,10 @@
 package com.gwahakbot.app.ui
 
 import androidx.compose.foundation.Image
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
@@ -23,6 +27,12 @@ import androidx.compose.ui.unit.sp
 // 글자 맨 앞의 이모지 하나를 우리 그림 아이콘으로 바꿔 보여 준다.
 // 아이콘이 아직 없는 이모지는 그대로 글자로 보인다(없는 그림 때문에 앱이 멈추지 않게).
 // 맨 앞에 "res:이름 " 을 쓰면 그 이름의 그림을 직접 쓴다.
+// 그림이 필요 없는 색 도형 이모지는 색 칩으로 그린다.
+private val EMOJI_CHIP = mapOf(
+    "🟣" to Color(0xFF9B59B6), "⬛" to Color(0xFF2B2B33), "🟫" to Color(0xFF8B5A2B),
+    "🩵" to Color(0xFF9BD8F5), "🍦" to Color(0xFFFFE4C4), "🍓" to Color(0xFFFF8FA8),
+)
+
 private val EMOJI_ICON = mapOf(
     "🥛" to "ic_u8_001",
     "📏" to "ic_u8_002",
@@ -244,6 +254,19 @@ fun EmojiText(
     val context = LocalContext.current
     val space = text.indexOf(' ')
     val head = if (space > 0) text.substring(0, space) else text
+    val chipColor = EMOJI_CHIP[head]
+    if (chipColor != null) {
+        val chipRest = if (space > 0) text.substring(space + 1).trimStart() else ""
+        val chipSize = (if (fontSize == TextUnit.Unspecified) (if (style.fontSize == TextUnit.Unspecified) 16.sp else style.fontSize) else fontSize).value.dp * 1.1f
+        Row(modifier, verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(chipSize).clip(RoundedCornerShape(chipSize * 0.28f)).background(chipColor))
+            if (chipRest.isNotEmpty()) {
+                Spacer(Modifier.width(4.dp))
+                Text(chipRest, color = color, fontSize = fontSize, fontWeight = fontWeight, style = style)
+            }
+        }
+        return
+    }
     val resName = if (head.startsWith("res:")) head.removePrefix("res:") else EMOJI_ICON[head]
     val resId = remember(resName) {
         if (resName == null) 0 else context.resources.getIdentifier(resName, "drawable", context.packageName)
