@@ -216,18 +216,41 @@ fun QuizScreen(
                     )
                     Spacer(Modifier.height(8.dp))
                 }
-                Text(
-                    current.question.question,
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold
-                )
-                if (canRead) {
-                    Spacer(Modifier.height(12.dp))
-                    ReadAloudButton(onClick = { speak(readAloudText(current)) })
-                }
-                Spacer(Modifier.height(16.dp))
+                // 그림과 준비물 '눌러 보기'를 먼저, 그 아래에 문제를 크고 눈에 띄게 둔다.
                 QuestionImage(current.question.id)
                 PrepItemsPanel(current.question.id)
+                Spacer(Modifier.height(14.dp))
+                val darkTheme = isSystemInDarkTheme()
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(18.dp))
+                        .background(if (darkTheme) Color(0xFF1B2B45) else Color(0xFFEAF2FF))
+                        .border(3.dp, if (darkTheme) Color(0xFF5B8DEF) else Color(0xFF1E63C6), RoundedCornerShape(18.dp))
+                        .padding(16.dp)
+                ) {
+                    Text(
+                        "문제",
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = if (darkTheme) Color(0xFF9DB9F5) else Color(0xFF1E63C6)
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        current.question.question,
+                        fontSize = 24.sp,
+                        lineHeight = 34.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = if (darkTheme) Color.White else Color(0xFF0F1F3D)
+                    )
+                    if (canRead) {
+                        Spacer(Modifier.height(12.dp))
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            ReadAloudButton("문제만 읽기") { speak(readAloudText(current, withChoices = false)) }
+                            ReadAloudButton("보기까지 읽기") { speak(readAloudText(current, withChoices = true)) }
+                        }
+                    }
+                }
                 Spacer(Modifier.height(16.dp))
 
                 current.choices.forEachIndexed { i, text ->
@@ -325,11 +348,11 @@ private fun RowScope.ActionButton(text: String, color: Color, icon: Int, onClick
 
 // 소리 내어 읽기 버튼 (스피커 아이콘)
 @Composable
-private fun ReadAloudButton(onClick: () -> Unit) {
+private fun ReadAloudButton(label: String = "읽어 주기", onClick: () -> Unit) {
     OutlinedButton(onClick = onClick) {
         IconChip(R.drawable.ic_btn_speaker, 30.dp)
         Spacer(Modifier.width(8.dp))
-        Text("읽어 주기")
+        Text(label)
     }
 }
 
@@ -399,7 +422,7 @@ private fun ResultPanel(
                             .background(Color.White)
                             .padding(horizontal = 12.dp, vertical = 8.dp)
                     ) {
-                        Text(line, style = MaterialTheme.typography.bodyLarge, color = dark)
+                        Text(line, fontSize = 18.sp, lineHeight = 26.sp, color = dark)
                     }
                 }
             }
@@ -407,19 +430,20 @@ private fun ResultPanel(
         Spacer(Modifier.height(10.dp))
         Column(
             modifier = Modifier
-                .heightIn(max = 160.dp)
+                .heightIn(max = 260.dp)
                 .verticalScroll(rememberScrollState())
         ) {
             if (!right) {
                 Text(
                     "정답: $answerText",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
+                    fontSize = 22.sp,
+                    lineHeight = 30.sp,
+                    fontWeight = FontWeight.ExtraBold,
                     color = dark
                 )
-                Spacer(Modifier.height(4.dp))
+                Spacer(Modifier.height(6.dp))
             }
-            Text(explanation, style = MaterialTheme.typography.bodyLarge, color = dark)
+            Text(explanation, fontSize = 20.sp, lineHeight = 30.sp, fontWeight = FontWeight.Medium, color = dark)
         }
         Spacer(Modifier.height(8.dp))
         TextButton(onClick = { reportOpen = true }, enabled = !reported) {
@@ -607,7 +631,8 @@ private fun ChoiceRow(
 }
 
 // 문제와 보기를 소리 내어 읽을 글: "문제. ... 보기. 1번 ... 2번 ..."
-private fun readAloudText(q: ShuffledQuestion): String {
+private fun readAloudText(q: ShuffledQuestion, withChoices: Boolean = true): String {
+    if (!withChoices) return q.question.question
     val options = q.choices.mapIndexed { i, c -> "${i + 1}번. $c" }.joinToString(" ")
     return "${q.question.question} 보기. $options"
 }
