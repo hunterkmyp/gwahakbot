@@ -61,7 +61,7 @@ object Dex {
     @Synchronized
     fun load(context: Context, key: String): DexFile = cache.getOrPut(key) {
         try {
-            context.assets.open("data/dex/$key.json").use { json.decodeFromString<DexFile>(it.readBytes().decodeToString()) }
+            context.assets.open("data/dex/$key.json").use { json.decodeFromString<DexFile>(it.readBytes().decodeToString().trimStart('﻿')) }
         } catch (e: Exception) {
             DexFile()
         }
