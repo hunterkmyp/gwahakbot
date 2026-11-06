@@ -36,7 +36,7 @@ data class EchoPlace(val label: String, val hard: Boolean, val far: Boolean)
 val ECHO_PLACES = listOf(
     EchoPlace("⛰️ 멀리 있는 산", true, true),
     EchoPlace("🧱 가까운 벽", true, false),
-    EchoPlace("🛏️ 푹신한 이불", false, true),
+    EchoPlace("🛏️ 이불", false, true),
 )
 
 /** 소리가 단단한 면에 부딪혀 되돌아오고, 어느 정도 멀어야 따로 들려서 메아리가 된다. */
