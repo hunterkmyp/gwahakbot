@@ -178,9 +178,13 @@ fun CollectionScreen(
                     }
                 }
                 Spacer(Modifier.height(6.dp))
+                // 대사는 설명 글자(흰색)와 구분되도록 따뜻한 강조색 + 굵게 보여 준다.
+                val speechColor = if (androidx.compose.foundation.isSystemInDarkTheme()) Color(0xFFFFD54F) else Color(0xFF9A4A00)
                 Text(
                     line ?: "나를 눌러 봐요!",
                     style = MaterialTheme.typography.bodyLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = speechColor,
                     textAlign = TextAlign.Center
                 )
             }
@@ -203,9 +207,16 @@ fun CollectionScreen(
                             else MaterialTheme.colorScheme.surfaceVariant
                         )
                         .clickable {
-                            selectedId = c.id
-                            expressionIndex = 0
-                            line = history.pick(c.id, "greeting", lines(c.id, "greeting"))
+                            if (c.id == selectedId) {
+                                // 이미 고른 친구를 다시 누르면 위쪽 큰 마스코트처럼 포즈가 바뀐다.
+                                expressionIndex = (expressionIndex + 1) % expressionOrder.size
+                                line = history.pick(c.id, "touch", lines(c.id, "touch"))
+                            } else {
+                                // 다른 친구를 고르면 기본 포즈가 아니라 반가운 포즈로 인사한다.
+                                selectedId = c.id
+                                expressionIndex = 1
+                                line = history.pick(c.id, "greeting", lines(c.id, "greeting"))
+                            }
                         }
                         .padding(10.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
