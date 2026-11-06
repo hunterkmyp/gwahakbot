@@ -24,6 +24,13 @@ import androidx.compose.ui.unit.sp
 // 아이콘이 아직 없는 이모지는 그대로 글자로 보인다(없는 그림 때문에 앱이 멈추지 않게).
 // 맨 앞에 "res:이름 " 을 쓰면 그 이름의 그림을 직접 쓴다.
 private val EMOJI_ICON = mapOf(
+    "🌬️" to "ic_u5_053",
+    "🌬" to "ic_u5_053",
+    "📷" to "ic_btn_photo",
+    "★" to "ic_stat_star",
+    "✓" to "ic_mark_correct",
+    "✗" to "ic_mark_wrong",
+    "✕" to "ic_mark_wrong",
     "🌌" to "ic_u7_001",
     "🪐" to "ic_u7_002",
     "🚀" to "ic_u7_003",
