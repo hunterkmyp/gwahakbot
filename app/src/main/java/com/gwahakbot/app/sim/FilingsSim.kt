@@ -75,5 +75,5 @@ fun FilingsSim() {
     }
     Text(if (runs == 0) "버튼을 눌러 철가루를 뿌려요." else if (t < 1f) "철가루가 움직여요…" else filingsText(), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
     Spacer(Modifier.height(8.dp))
-    Button(onClick = { runs += 1 }) { Text(if (runs == 0) "🧲 철가루 뿌리기" else "다시 해보기") }
+    Button(onClick = { runs += 1 }) { com.gwahakbot.app.ui.EmojiText(if (runs == 0) "🧲 철가루 뿌리기" else "다시 해보기") }
 }

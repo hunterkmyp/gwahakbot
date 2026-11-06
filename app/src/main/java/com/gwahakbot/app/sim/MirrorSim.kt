@@ -73,8 +73,8 @@ private fun MirrorWriting() {
                         Spacer(Modifier.height(10.dp))
                         // 나의 오른손(내 몸 기준으로 오른쪽)에 손이 올라가 있다.
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text("🙂", fontSize = 30.sp)
-                            Text("✋", fontSize = 30.sp)
+                            com.gwahakbot.app.ui.EmojiText("🙂", fontSize = 30.sp)
+                            com.gwahakbot.app.ui.EmojiText("✋", fontSize = 30.sp)
                         }
                         Text("오른손", fontSize = 13.sp, color = Color(0xFF334155))
                     }

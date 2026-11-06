@@ -78,7 +78,7 @@ fun PrepItemsPanel(questionId: String) {
             items.chunked(3).forEach { rowItems ->
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     rowItems.forEach { item ->
-                        AssistChip(onClick = { picked = item }, label = { Text(item.emoji + " " + item.name) })
+                        AssistChip(onClick = { picked = item }, label = { com.gwahakbot.app.ui.EmojiText(item.emoji + " " + item.name) })
                     }
                 }
             }
@@ -89,7 +89,7 @@ fun PrepItemsPanel(questionId: String) {
         AlertDialog(
             onDismissRequest = { picked = null },
             confirmButton = { TextButton(onClick = { picked = null }) { Text("알았어요") } },
-            title = { Text(item.emoji + " " + item.name, fontWeight = FontWeight.Bold) },
+            title = { com.gwahakbot.app.ui.EmojiText(item.emoji + " " + item.name, fontWeight = FontWeight.Bold) },
             text = {
                 Column {
                     Text(item.text, style = MaterialTheme.typography.bodyLarge)

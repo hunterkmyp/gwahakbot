@@ -79,7 +79,7 @@ fun StateSim() {
     if (change.isNotEmpty()) Text("방금 일어난 변화: $change", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
     Spacer(Modifier.height(8.dp))
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        Button(enabled = s < 2, onClick = { change = stateChangeName(s, s + 1); s += 1 }) { Text("🔥 가열") }
-        Button(enabled = s > 0, onClick = { change = stateChangeName(s, s - 1); s -= 1 }) { Text("❄️ 냉각") }
+        Button(enabled = s < 2, onClick = { change = stateChangeName(s, s + 1); s += 1 }) { com.gwahakbot.app.ui.EmojiText("🔥 가열") }
+        Button(enabled = s > 0, onClick = { change = stateChangeName(s, s - 1); s -= 1 }) { com.gwahakbot.app.ui.EmojiText("❄️ 냉각") }
     }
 }

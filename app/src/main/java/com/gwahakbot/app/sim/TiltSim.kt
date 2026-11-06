@@ -83,5 +83,5 @@ fun TiltSim(tilted: Boolean) {
     Text(SEASON_NAMES[season] + if (runs == 0) "" else " 위치", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
     Text(if (runs == 0) "버튼을 눌러 지구를 한 바퀴 돌려요." else tiltText(tilted, season), style = MaterialTheme.typography.bodyLarge)
     Spacer(Modifier.height(8.dp))
-    Button(onClick = { runs += 1 }) { Text(if (runs == 0) "🌍 공전시키기" else "한 바퀴 더") }
+    Button(onClick = { runs += 1 }) { com.gwahakbot.app.ui.EmojiText(if (runs == 0) "🌍 공전시키기" else "한 바퀴 더") }
 }

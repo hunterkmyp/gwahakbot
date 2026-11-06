@@ -92,5 +92,5 @@ fun EchoSim() {
     }
     Text(if (runs == 0) "버튼을 눌러 소리쳐 봐요." else if (t < 1f) "소리가 퍼져 나가요…" else echoText(p), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
     Spacer(Modifier.height(8.dp))
-    Button(onClick = { runs += 1 }) { Text(if (runs == 0) "📣 야호!" else "다시 외치기") }
+    Button(onClick = { runs += 1 }) { com.gwahakbot.app.ui.EmojiText(if (runs == 0) "📣 야호!" else "다시 외치기") }
 }

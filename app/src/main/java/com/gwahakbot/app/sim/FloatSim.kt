@@ -77,7 +77,7 @@ fun FloatSim(preselect: String?) {
                 .background(Color(0xFF8CCBF2))
         )
         if (item != null) {
-            Text(item.icon, fontSize = 36.sp, modifier = Modifier.align(Alignment.TopCenter).offset(y = y))
+            com.gwahakbot.app.ui.EmojiText(item.icon, fontSize = 36.sp, modifier = Modifier.align(Alignment.TopCenter).offset(y = y))
         } else {
             Text("물건을 골라요", modifier = Modifier.align(Alignment.TopCenter).offset(y = 8.dp), style = MaterialTheme.typography.bodyMedium, color = Color(0xFF0F172A))
         }

@@ -71,8 +71,8 @@ fun BreathSim(pulse: Boolean = false) {
     Text(if (pulse) "가만히 있을 때와 제자리 뛰기를 한 뒤, 심장이 뛰는 횟수(맥박)를 12초 동안 세어 봐요." else "가만히 있을 때와 제자리 뛰기를 한 뒤, 숨 쉬는 횟수를 12초 동안 세어 봐요.", style = MaterialTheme.typography.bodyLarge)
     Spacer(Modifier.height(6.dp))
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        FilterChip(selected = !active, onClick = { active = false; running = 0; time = 0f }, label = { Text("😌 가만히 쉬기") })
-        FilterChip(selected = active, onClick = { active = true; running = 0; time = 0f }, label = { Text("🏃 제자리 뛰기 후") })
+        FilterChip(selected = !active, onClick = { active = false; running = 0; time = 0f }, label = { com.gwahakbot.app.ui.EmojiText("😌 가만히 쉬기") })
+        FilterChip(selected = active, onClick = { active = true; running = 0; time = 0f }, label = { com.gwahakbot.app.ui.EmojiText("🏃 제자리 뛰기 후") })
     }
     Spacer(Modifier.height(6.dp))
     Canvas(Modifier.fillMaxWidth().height(130.dp)) {

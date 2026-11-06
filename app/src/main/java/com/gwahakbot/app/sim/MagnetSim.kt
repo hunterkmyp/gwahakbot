@@ -60,9 +60,9 @@ fun MagnetSim(preselect: String?) {
             .clip(RoundedCornerShape(16.dp))
             .background(Color(0xFFF1F5F9))
     ) {
-        Text("🧲", fontSize = 48.sp, modifier = Modifier.align(Alignment.TopCenter).offset(y = magnetY))
+        com.gwahakbot.app.ui.EmojiText("🧲", fontSize = 48.sp, modifier = Modifier.align(Alignment.TopCenter).offset(y = magnetY))
         if (item != null) {
-            Text(item.icon, fontSize = 40.sp, modifier = Modifier.align(Alignment.BottomCenter).offset(y = itemY))
+            com.gwahakbot.app.ui.EmojiText(item.icon, fontSize = 40.sp, modifier = Modifier.align(Alignment.BottomCenter).offset(y = itemY))
         } else {
             Text("물건을 골라요", modifier = Modifier.align(Alignment.BottomCenter), style = MaterialTheme.typography.bodyMedium, color = Color(0xFF0F172A))
         }

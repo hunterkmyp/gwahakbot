@@ -274,7 +274,7 @@ private fun ExperimentRow(label: String, tint: Color, done: Boolean, onClick: ()
             androidx.compose.foundation.layout.Box(
                 Modifier.size(44.dp).clip(androidx.compose.foundation.shape.CircleShape).background(tint.copy(alpha = 0.18f)),
                 contentAlignment = Alignment.Center
-            ) { val expRes = expIconRes(label); if (expRes != 0) IconChip(expRes, 36.dp) else Text(mark.ifEmpty { "🔬" }, fontSize = 22.sp) }
+            ) { val expRes = expIconRes(label); if (expRes != 0) IconChip(expRes, 36.dp) else com.gwahakbot.app.ui.EmojiText(mark.ifEmpty { "🔬" }, fontSize = 22.sp) }
             Spacer(Modifier.width(12.dp))
             Text(name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
             androidx.compose.foundation.Image(
