@@ -228,15 +228,8 @@ private fun HomeShell(repo: GameDataRepository, store: ProfileStore) {
     LaunchedEffect(Unit) { AttendanceStore.checkIn(context) }
 
     // 복습 알림: 정한 시간으로 예약하고(시간을 바꾸면 다시 예약), Android 13 이상에서는 알림 권한을 한 번 물어본다.
-    val reminder by store.reminderTime.collectAsState(initial = null)
-    LaunchedEffect(reminder) { scheduleReminder(context, reminder) }
-    val notificationAsked by store.notificationAsked.collectAsState(initial = true)
-    val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
-    LaunchedEffect(notificationAsked) {
-        if (!notificationAsked && Build.VERSION.SDK_INT >= 33 && !notificationsAllowed(context)) {
-            store.markNotificationAsked()
-            permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-        }
+    LaunchedEffect(Unit) {
+        androidx.work.WorkManager.getInstance(context).cancelUniqueWork("daily_review_reminder")
     }
     // 탭 바를 숨기는 동안에는 시스템 내비게이션 바가 화면 아래 버튼을 가리지 않도록 여백을 준다.
     val hideBar = tab == 0 && learnBusy
@@ -389,7 +382,6 @@ private fun ProfileTab(repo: GameDataRepository, store: ProfileStore) {
         studyDays = studyDays,
         stamps = stamps,
         cookies = cookies,
-        reminderTime = reminder ?: "19:00",
         message = message,
         pendingImportSummary = pending?.let { summarize(it) },
         onChangeGrade = { code ->
@@ -398,10 +390,10 @@ private fun ProfileTab(repo: GameDataRepository, store: ProfileStore) {
                 message = "학년을 바꿨어요. 학습 탭에서 이어서 해요!"
             }
         },
-        onReminderTimeChange = { time ->
+        onNicknameChange = { name ->
             scope.launch {
-                store.setReminderTime(time)
-                message = "알림 시간을 $time(으)로 바꿨어요."
+                store.setNickname(name)
+                message = if (name.isBlank()) "이름을 비웠어요." else "이름을 ${name}(으)로 바꿨어요."
             }
         },
         onExport = { exportLauncher.launch("gwahakbot_기록_" + LocalDate.now() + ".json") },
@@ -521,18 +513,7 @@ private fun LearnTab(repo: GameDataRepository, store: ProfileStore, onBusyChange
     var review by remember { mutableStateOf<ReviewState>(ReviewState.None) }
     var reviewChecked by remember { mutableStateOf(false) }
     // 데이터가 준비되면 한 번만: 오늘 복습할 문제가 있고 오늘 '쉬어 가기'를 누르지 않았다면 복습 안내를 먼저 보여 준다.
-    LaunchedEffect(mapData) {
-        val d = mapData ?: return@LaunchedEffect
-        if (reviewChecked) return@LaunchedEffect
-        reviewChecked = true
-        val today = LocalDate.now()
-        if (store.reviewSkippedOn.first() == today.toString()) return@LaunchedEffect
-        val ids = progress.dueReviewIds(today, d.questions.keys)
-        if (ids.isNotEmpty()) {
-            val line = d.history.pick(REVIEW_MASCOT, "review_start", d.dialogue[REVIEW_MASCOT]?.get("review_start").orEmpty())
-            review = ReviewState.Intro(ids, line)
-        }
-    }
+    // (복습 안내는 쓰지 않는다: 앱을 열 때 복습 화면을 먼저 띄우지 않는다.)
 
     // 문제·복습·완료 화면 중에는 탭 바를 숨기라고 알린다.
     val busy = review !is ReviewState.None || clear != null || openStage != null || practiceRun != null

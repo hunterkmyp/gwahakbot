@@ -55,28 +55,13 @@ fun HomeScreen(
             Text("과학 탐험", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
             StatRow(studyDays, cookies)
         }
-        Spacer(Modifier.height(12.dp))
-        // 학년이 8개(유치~성인)라 한 줄에 다 못 들어간다. 옆으로 밀어서 고르게 한다.
-        Row(
-            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(6.dp)
-        ) {
-            grades.forEach { g ->
-                val sel = g.code == currentGrade
-                Surface(
-                    modifier = Modifier.clickable { onGradeClick(g.code) },
-                    shape = RoundedCornerShape(12.dp),
-                    color = if (sel) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant,
-                    contentColor = if (sel) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
-                ) {
-                    Text(
-                        g.name, modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp), maxLines = 1,
-                        textAlign = TextAlign.Center, fontWeight = FontWeight.Bold,
-                        style = MaterialTheme.typography.labelLarge, overflow = TextOverflow.Ellipsis
-                    )
-                }
-            }
-        }
+        // 학년은 프로필 탭에서만 바꾼다. 지금 학년 이름만 작게 보여 준다.
+        Spacer(Modifier.height(2.dp))
+        Text(
+            grades.firstOrNull { it.code == currentGrade }?.name.orEmpty(),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
         Spacer(Modifier.height(12.dp))
         if (rank != null) {
             WeeklyRankCard(rank)

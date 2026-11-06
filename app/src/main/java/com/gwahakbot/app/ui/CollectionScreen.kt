@@ -161,6 +161,22 @@ fun CollectionScreen(
                 Spacer(Modifier.height(4.dp))
                 Text(selected.nameKo, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 Text(selected.field, style = MaterialTheme.typography.bodySmall)
+                selected.personality?.let { p ->
+                    Spacer(Modifier.height(8.dp))
+                    if (p.traits.isNotEmpty()) {
+                        Text(
+                            p.traits.joinToString("  ·  "),
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.primary,
+                            textAlign = TextAlign.Center
+                        )
+                    }
+                    if (p.summary.isNotBlank()) {
+                        Spacer(Modifier.height(4.dp))
+                        Text(p.summary, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
+                    }
+                }
                 Spacer(Modifier.height(6.dp))
                 Text(
                     line ?: "나를 눌러 봐요!",

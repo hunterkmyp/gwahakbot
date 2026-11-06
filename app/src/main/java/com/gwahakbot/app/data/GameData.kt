@@ -98,7 +98,15 @@ data class Character(
     @SerialName("name_en") val nameEn: String,
     val field: String,
     val expressions: Map<String, String>,
-    val speech: Speech = Speech()
+    val speech: Speech = Speech(),
+    val personality: Personality? = null
+)
+
+// 도감 친구들 설명에 쓰는 성격(키워드 몇 개와 한두 문장 소개).
+@Serializable
+data class Personality(
+    val traits: List<String> = emptyList(),
+    val summary: String = ""
 )
 
 @Serializable

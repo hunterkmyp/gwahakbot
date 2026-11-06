@@ -19,6 +19,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -45,11 +46,10 @@ fun ProfileScreen(
     studyDays: Int,
     stamps: Set<String> = emptySet(),
     cookies: Int,
-    reminderTime: String,
     message: String?,
     pendingImportSummary: String?,
     onChangeGrade: (String) -> Unit,
-    onReminderTimeChange: (String) -> Unit,
+    onNicknameChange: (String) -> Unit,
     onExport: () -> Unit,
     onImport: () -> Unit,
     onImportConfirm: () -> Unit,
@@ -58,7 +58,7 @@ fun ProfileScreen(
 ) {
     var gradeDialog by remember { mutableStateOf(false) }
     var pendingGrade by remember { mutableStateOf<GradeInfo?>(null) }
-    var timeDialog by remember { mutableStateOf(false) }
+    var nameDialog by remember { mutableStateOf(false) }
     val currentName = grades.firstOrNull { it.code == currentCode }?.name ?: ""
 
     Column(
@@ -83,6 +83,7 @@ fun ProfileScreen(
                 fontWeight = FontWeight.Bold
             )
             Text(currentName, style = MaterialTheme.typography.bodyLarge)
+            TextButton(onClick = { nameDialog = true }) { Text("이름 바꾸기") }
             Spacer(Modifier.height(6.dp))
             StatRow(studyDays, cookies)
         }
@@ -96,10 +97,6 @@ fun ProfileScreen(
         SectionTitle("공부 설정")
         OutlinedButton(onClick = { gradeDialog = true }, modifier = Modifier.fillMaxWidth()) {
             Text("학년 바꾸기 (지금: $currentName)")
-        }
-        Spacer(Modifier.height(8.dp))
-        OutlinedButton(onClick = { timeDialog = true }, modifier = Modifier.fillMaxWidth()) {
-            Text("복습 알림 시간: $reminderTime")
         }
 
         Spacer(Modifier.height(20.dp))
@@ -173,7 +170,7 @@ fun ProfileScreen(
             onDismissRequest = { gradeDialog = false },
             title = { Text("어느 학년으로 바꿀까요?") },
             text = {
-                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     grades.forEach { g ->
                         OutlinedButton(
                             onClick = {
@@ -208,27 +205,39 @@ fun ProfileScreen(
             dismissButton = { TextButton(onClick = { pendingGrade = null }) { Text("그만둘래요") } }
         )
     }
-    if (timeDialog) {
-        val options = listOf("16:00", "17:00", "18:00", "19:00", "20:00")
+    if (nameDialog) {
+        var text by remember { mutableStateOf(nickname) }
+        val ideas = listOf("호기심 탐험가", "실험왕", "과학 박사", "별똥별", "번개 연구원", "꼬마 과학자")
         AlertDialog(
-            onDismissRequest = { timeDialog = false },
-            title = { Text("복습 알림 시간") },
+            onDismissRequest = { nameDialog = false },
+            title = { Text("이름을 바꿔요") },
             text = {
-                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text("복습할 문제가 있는 날에만 알려 줘요. 밤 9시부터 아침 8시까지는 알리지 않아요.")
-                    options.forEach { t ->
-                        OutlinedButton(
-                            onClick = {
-                                timeDialog = false
-                                onReminderTimeChange(t)
-                            },
-                            modifier = Modifier.fillMaxWidth()
-                        ) { Text(if (t == reminderTime) "$t (지금)" else t) }
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedTextField(
+                        value = text,
+                        onValueChange = { if (it.length <= 12) text = it },
+                        singleLine = true,
+                        label = { Text("이름 (12자까지)") }
+                    )
+                    Text("이런 이름은 어때요?", style = MaterialTheme.typography.bodySmall)
+                    ideas.chunked(2).forEach { pair ->
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            pair.forEach { n ->
+                                OutlinedButton(onClick = { text = n }, modifier = Modifier.weight(1f)) {
+                                    Text(n, maxLines = 1, style = MaterialTheme.typography.labelMedium)
+                                }
+                            }
+                        }
                     }
                 }
             },
-            confirmButton = {},
-            dismissButton = { TextButton(onClick = { timeDialog = false }) { Text("닫기") } }
+            confirmButton = {
+                TextButton(onClick = {
+                    nameDialog = false
+                    onNicknameChange(text.trim())
+                }) { Text("저장") }
+            },
+            dismissButton = { TextButton(onClick = { nameDialog = false }) { Text("닫기") } }
         )
     }
     if (pendingImportSummary != null) {

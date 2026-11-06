@@ -44,6 +44,10 @@ class ProfileStore(private val context: Context) {
         context.profileDataStore.edit { it[Keys.gradeCode] = code }
     }
 
+    suspend fun setNickname(name: String) {
+        context.profileDataStore.edit { it[Keys.nickname] = name }
+    }
+
     suspend fun setReminderTime(time: String) {
         context.profileDataStore.edit { it[Keys.reminderTime] = time }
     }

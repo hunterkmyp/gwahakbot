@@ -33,6 +33,38 @@
       "stage_size": 8,
       "choices": 4,
       "read_aloud": false
+    },
+    {
+      "code": "M13",
+      "name": "중학교 1~3학년",
+      "file": "questions/M13.json",
+      "stage_size": 7,
+      "choices": 4,
+      "read_aloud": false
+    },
+    {
+      "code": "H1",
+      "name": "고등 1학년",
+      "file": "questions/H1.json",
+      "stage_size": 7,
+      "choices": 4,
+      "read_aloud": false
+    },
+    {
+      "code": "H23",
+      "name": "고등 2~3학년",
+      "file": "questions/H23.json",
+      "stage_size": 7,
+      "choices": 4,
+      "read_aloud": false
+    },
+    {
+      "code": "AD",
+      "name": "성인",
+      "file": "questions/AD.json",
+      "stage_size": 7,
+      "choices": 4,
+      "read_aloud": false
     }
   ],
   "grade_rules": {
