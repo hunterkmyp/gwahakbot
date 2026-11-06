@@ -1,6 +1,7 @@
 package com.gwahakbot.app.sim
 
 import androidx.compose.foundation.Canvas
+import com.gwahakbot.app.ui.EmojiText
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -56,9 +57,9 @@ fun CombustionSim() {
     Text("불이 타려면 무엇이 필요할까요? 세 가지를 켜고 꺼 보며 \"불 붙이기\"를 눌러 봐요.", style = MaterialTheme.typography.bodyLarge)
     Spacer(Modifier.height(6.dp))
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        FilterChip(selected = fuel, onClick = { fuel = !fuel; shown = false }, label = { Text("🕯️ 탈 물질") })
-        FilterChip(selected = oxygen, onClick = { oxygen = !oxygen; shown = false }, label = { Text("💨 산소") })
-        FilterChip(selected = heat, onClick = { heat = !heat; shown = false }, label = { Text("🌡️ 높은 온도") })
+        FilterChip(selected = fuel, onClick = { fuel = !fuel; shown = false }, label = { EmojiText("🕯️ 탈 물질") })
+        FilterChip(selected = oxygen, onClick = { oxygen = !oxygen; shown = false }, label = { EmojiText("💨 산소") })
+        FilterChip(selected = heat, onClick = { heat = !heat; shown = false }, label = { EmojiText("🌶 높은 온도") })
     }
     Spacer(Modifier.height(6.dp))
     Canvas(Modifier.fillMaxWidth().height(150.dp)) {
@@ -77,5 +78,5 @@ fun CombustionSim() {
     Text(if (!shown) "버튼을 눌러 불을 붙여 봐요." else burnText(fuel, oxygen, heat), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
     if (shown && !burning) { val h = extinguishHint(fuel, oxygen, heat); if (h.isNotEmpty()) Text(h, style = MaterialTheme.typography.bodyMedium) }
     Spacer(Modifier.height(8.dp))
-    Button(onClick = { shown = true }) { Text("🔥 불 붙이기") }
+    Button(onClick = { shown = true }) { EmojiText("🔥 불 붙이기") }
 }

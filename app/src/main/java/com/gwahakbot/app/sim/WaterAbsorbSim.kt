@@ -1,6 +1,7 @@
 package com.gwahakbot.app.sim
 
 import androidx.compose.foundation.Canvas
+import com.gwahakbot.app.ui.EmojiText
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -96,5 +97,5 @@ fun WaterAbsorbSim(left: String, right: String) {
     }
     Text(if (runs == 0) "버튼을 눌러 물방울을 떨어뜨려요." else if (t < 1f) "물방울이 움직여요…" else absorbText(left, right), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
     Spacer(Modifier.height(8.dp))
-    Button(onClick = { runs += 1 }) { Text(if (runs == 0) "💧 물 떨어뜨리기" else "다시 해보기") }
+    Button(onClick = { runs += 1 }) { EmojiText(if (runs == 0) "💧 물 떨어뜨리기" else "다시 해보기") }
 }

@@ -1,6 +1,7 @@
 package com.gwahakbot.app.sim
 
 import androidx.compose.foundation.Canvas
+import com.gwahakbot.app.ui.EmojiText
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -97,5 +98,5 @@ fun ThermometerSim(from: Int, to: Int) {
         style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold
     )
     Spacer(Modifier.height(8.dp))
-    Button(onClick = { runs += 1 }) { Text(if (runs == 0) "☀️ 햇볕에 두기" else "다시 해보기") }
+    Button(onClick = { runs += 1 }) { EmojiText(if (runs == 0) "☀️ 햇볕에 두기" else "다시 해보기") }
 }

@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -35,11 +36,12 @@ import com.gwahakbot.app.data.stageKey
 
 // 학습 탭의 단원 지도: 세로로 이어지는 길. 단원마다 마스코트 머리말, 그 아래 스테이지 동그라미가
 // 지그재그로 이어진다. 잠김(회색)·열림(강조)·완료(체크).
-private val zigzagOffsets = listOf(0.dp, 48.dp, 96.dp, 48.dp)
+private val zigzagOffsets = listOf(0.dp, (-56).dp, 0.dp, 56.dp)   // 가운데 기준 좌우로 굽이치는 길
 
 @Composable
 fun StageMapScreen(
     gradeName: String,
+    hearts: String = "",
     cookies: Int,
     studyDays: Int,
     rank: RankView?,
@@ -47,13 +49,18 @@ fun StageMapScreen(
     characters: Map<String, Character>,
     statuses: Map<String, StageStatus>,
     onStageClick: (chapterId: String, stageIndex: Int) -> Unit,
-    onPracticeClick: (chapterId: String) -> Unit
+    onPracticeClick: (chapterId: String) -> Unit,
+    onBack: (() -> Unit)? = null
 ) {
+    if (onBack != null) androidx.activity.compose.BackHandler(onBack = onBack)
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 24.dp)
     ) {
         item(key = "title") {
+            if (onBack != null) {
+                androidx.compose.material3.TextButton(onClick = onBack) { EmojiText("← 마스코트 고르기") }
+            }
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically
@@ -63,11 +70,11 @@ fun StageMapScreen(
                     style = MaterialTheme.typography.headlineSmall,
                     modifier = Modifier.weight(1f)
                 )
-                Text(
-                    "📅 ${studyDays}일  🍪 $cookies",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold
-                )
+                StatRow(studyDays, cookies)
+            }
+            if (hearts.isNotEmpty()) {
+                Spacer(Modifier.height(6.dp))
+                StatPill(com.gwahakbot.app.R.drawable.ic_stat_heart, hearts.dropWhile { !it.isLetterOrDigit() })
             }
             Spacer(Modifier.height(12.dp))
             if (rank != null) {
@@ -92,16 +99,16 @@ fun StageMapScreen(
                 key = { index, _ -> stageKey(chapter.id, index) }
             ) { index, _ ->
                 val status = statuses[stageKey(chapter.id, index)] ?: StageStatus.LOCKED
-                StageCircle(
-                    number = index + 1,
-                    status = status,
-                    modifier = Modifier.padding(
-                        start = zigzagOffsets[index % zigzagOffsets.size],
-                        top = 6.dp,
-                        bottom = 6.dp
-                    ),
-                    onClick = { onStageClick(chapter.id, index) }
-                )
+                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    StageCircle(
+                        number = index + 1,
+                        status = status,
+                        modifier = Modifier
+                            .offset(x = zigzagOffsets[index % zigzagOffsets.size])
+                            .padding(top = 6.dp, bottom = 6.dp),
+                        onClick = { onStageClick(chapter.id, index) }
+                    )
+                }
             }
             // 스테이지를 하나라도 끝낸 단원에는 '더 풀기'(연습 문제)가 열린다. 본 경로를 막지 않는다.
             val anyDone = chapter.stages.indices.any { statuses[stageKey(chapter.id, it)] == StageStatus.DONE }
@@ -109,8 +116,8 @@ fun StageMapScreen(
                 item(key = "${chapter.id}_practice") {
                     OutlinedButton(
                         onClick = { onPracticeClick(chapter.id) },
-                        modifier = Modifier.padding(top = 8.dp)
-                    ) { Text("🎯 더 풀기 (연습 문제 5개)") }
+                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+                    ) { Text("더 풀기 · 연습 문제 5개", fontWeight = FontWeight.Bold) }
                 }
             }
             item(key = "${chapter.id}_gap") { Spacer(Modifier.height(28.dp)) }
@@ -125,7 +132,7 @@ private fun ChapterHeader(chapter: Chapter, mascot: Character?, doneCount: Int) 
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
             .background(MaterialTheme.colorScheme.secondaryContainer)
-            .padding(12.dp),
+            .padding(14.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         MascotAvatar(
@@ -148,6 +155,8 @@ private fun ChapterHeader(chapter: Chapter, mascot: Character?, doneCount: Int) 
     }
 }
 
+// 스테이지 버튼: 아래에 진한 그림자 띠를 깐 '눌리는 버튼' 모양(듀오링고식 입체감).
+// 완료=초록+체크, 열림=파랑+번호(조금 크게), 잠김=회색+자물쇠 그림.
 @Composable
 private fun StageCircle(
     number: Int,
@@ -156,39 +165,48 @@ private fun StageCircle(
     onClick: () -> Unit
 ) {
     val colors = MaterialTheme.colorScheme
-    val background = when (status) {
-        StageStatus.DONE -> colors.primary
-        StageStatus.OPEN -> colors.tertiary
+    val face = when (status) {
+        StageStatus.DONE -> androidx.compose.ui.graphics.Color(0xFF2FBF71)
+        StageStatus.OPEN -> colors.primary
         StageStatus.LOCKED -> colors.surfaceVariant
     }
-    val textColor = when (status) {
-        StageStatus.DONE -> colors.onPrimary
-        StageStatus.OPEN -> colors.onTertiary
-        StageStatus.LOCKED -> colors.onSurfaceVariant
+    val rim = when (status) {
+        StageStatus.DONE -> androidx.compose.ui.graphics.Color(0xFF1E8A50)
+        StageStatus.OPEN -> androidx.compose.ui.graphics.Color(0xFF0A4FB3)
+        StageStatus.LOCKED -> colors.outline
     }
     val label = when (status) {
         StageStatus.DONE -> "완료"
         StageStatus.OPEN -> "열림"
         StageStatus.LOCKED -> "잠김"
     }
+    val d = if (status == StageStatus.OPEN) 70.dp else 60.dp
     Box(
         modifier = modifier
-            .size(if (status == StageStatus.OPEN) 64.dp else 56.dp)
-            .clip(CircleShape)
-            .background(background)
+            .size(width = d, height = d + 6.dp)
             .clickable(enabled = status != StageStatus.LOCKED, onClick = onClick)
-            .semantics { contentDescription = "스테이지 $number, $label" },
-        contentAlignment = Alignment.Center
+            .semantics { contentDescription = "스테이지 $number, $label" }
     ) {
-        Text(
-            text = when (status) {
-                StageStatus.DONE -> "✓"
-                StageStatus.OPEN -> number.toString()
-                StageStatus.LOCKED -> "🔒"
-            },
-            color = textColor,
-            fontWeight = FontWeight.Bold,
-            style = MaterialTheme.typography.titleMedium
-        )
+        Box(Modifier.align(Alignment.BottomCenter).size(d).clip(CircleShape).background(rim))
+        Box(
+            Modifier.align(Alignment.TopCenter).size(d).clip(CircleShape).background(face),
+            contentAlignment = Alignment.Center
+        ) {
+            when (status) {
+                StageStatus.DONE -> Text(
+                    "✓", color = androidx.compose.ui.graphics.Color.White,
+                    fontWeight = FontWeight.Bold, style = MaterialTheme.typography.headlineSmall
+                )
+                StageStatus.OPEN -> Text(
+                    number.toString(), color = androidx.compose.ui.graphics.Color.White,
+                    fontWeight = FontWeight.Bold, style = MaterialTheme.typography.headlineSmall
+                )
+                StageStatus.LOCKED -> androidx.compose.foundation.Image(
+                    painter = androidx.compose.ui.res.painterResource(com.gwahakbot.app.R.drawable.ic_icon_lock),
+                    contentDescription = null,
+                    modifier = Modifier.size(d * 0.5f)
+                )
+            }
+        }
     }
 }

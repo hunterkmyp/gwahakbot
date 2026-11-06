@@ -31,6 +31,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import com.gwahakbot.app.sim.LabProgress
+import com.gwahakbot.app.ui.ChoiceCard
 import com.gwahakbot.app.data.ProgressRepository
 import com.gwahakbot.app.data.db.GwahakDatabase
 import androidx.compose.runtime.collectAsState
@@ -155,14 +156,17 @@ fun SpaceQuizDialog(onDismiss: () -> Unit) {
                                     i == picked -> Color(0xFFFFCDD2)
                                     else -> MaterialTheme.colorScheme.surfaceVariant
                                 }
-                                Box(
-                                    Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(bg)
-                                        .clickable(enabled = !done) {
+                                ChoiceCard(
+                                    title = text,
+                                    checked = done && i == rq.answer,
+                                    warn = done && i == picked && i != rq.answer,
+                                    onClick = {
+                                        if (!done) {
                                             picked = i
                                             if (i == rq.answer) score += 1
                                         }
-                                        .padding(14.dp)
-                                ) { Text(text, style = MaterialTheme.typography.bodyLarge) }
+                                    }
+                                )
                                 Spacer(Modifier.height(8.dp))
                             }
                             if (picked != null) {

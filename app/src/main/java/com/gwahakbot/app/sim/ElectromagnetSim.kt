@@ -1,6 +1,7 @@
 package com.gwahakbot.app.sim
 
 import androidx.compose.foundation.Canvas
+import com.gwahakbot.app.ui.EmojiText
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -73,6 +74,6 @@ fun ElectromagnetSim() {
     Text(if (on) electromagnetText(coils, batt, true) else if (clips == 0) "스위치를 켜면 자석이 돼요." else "", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
     Spacer(Modifier.height(8.dp))
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        Button(onClick = { on = !on }) { Text(if (on) "스위치 끄기" else "⚡ 스위치 켜기") }
+        Button(onClick = { on = !on }) { EmojiText(if (on) "스위치 끄기" else "⚡ 스위치 켜기") }
     }
 }

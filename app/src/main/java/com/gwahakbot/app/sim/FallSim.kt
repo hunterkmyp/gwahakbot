@@ -1,6 +1,7 @@
 package com.gwahakbot.app.sim
 
 import androidx.compose.foundation.Canvas
+import com.gwahakbot.app.ui.EmojiText
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -62,8 +63,8 @@ fun FallSim(bounce: Boolean) {
     Text(if (bounce) "공기가 많은 공과 적은 공을 같은 높이에서 떨어뜨려 봐요." else "같은 종이를 펼친 것과 구긴 것, 같은 높이에서 떨어뜨리면 어떻게 될까요?", style = MaterialTheme.typography.bodyLarge)
     Spacer(Modifier.height(6.dp))
     if (!bounce) Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        FilterChip(selected = !crumpled, onClick = { crumpled = false; runs = 0; t = 0f }, label = { Text("📄 펼친 종이") })
-        FilterChip(selected = crumpled, onClick = { crumpled = true; runs = 0; t = 0f }, label = { Text("🧻 구긴 종이") })
+        FilterChip(selected = !crumpled, onClick = { crumpled = false; runs = 0; t = 0f }, label = { EmojiText("📄 펼친 종이") })
+        FilterChip(selected = crumpled, onClick = { crumpled = true; runs = 0; t = 0f }, label = { EmojiText("🧻 구긴 종이") })
     }
     Canvas(Modifier.fillMaxWidth().height(170.dp)) {
         val top = 10.dp.toPx(); val floor = size.height - 14.dp.toPx()
@@ -87,9 +88,9 @@ fun FallSim(bounce: Boolean) {
     }
     Text(if (runs == 0) "버튼을 눌러 떨어뜨려요." else if (t < 1f) "떨어지는 중…" else fallText(bounce), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
     if (bounce) Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        FilterChip(selected = moreAir, onClick = { moreAir = true; runs = 0; t = 0f }, label = { Text("🏀 공기 많이") })
-        FilterChip(selected = !moreAir, onClick = { moreAir = false; runs = 0; t = 0f }, label = { Text("🏀 공기 적게") })
+        FilterChip(selected = moreAir, onClick = { moreAir = true; runs = 0; t = 0f }, label = { EmojiText("🏀 공기 많이") })
+        FilterChip(selected = !moreAir, onClick = { moreAir = false; runs = 0; t = 0f }, label = { EmojiText("🏀 공기 적게") })
     }
     Spacer(Modifier.height(8.dp))
-    Button(onClick = { runs += 1 }) { Text(if (runs == 0) "⬇️ 떨어뜨리기" else "다시 떨어뜨리기") }
+    Button(onClick = { runs += 1 }) { EmojiText(if (runs == 0) "⬇️ 떨어뜨리기" else "다시 떨어뜨리기") }
 }

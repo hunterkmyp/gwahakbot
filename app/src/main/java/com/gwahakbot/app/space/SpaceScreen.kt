@@ -1,5 +1,7 @@
 package com.gwahakbot.app.space
 
+import com.gwahakbot.app.ui.IconText
+
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
@@ -15,6 +17,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -86,21 +89,93 @@ private fun rememberCredit(key: String): String {
 /** 우주 도감: 태양계·별과 은하·우주 탐사 카드(NASA 사진)와 별자리 카드(그림). */
 @Composable
 fun SpaceScreen() {
-    var cat by remember { mutableStateOf("전체") }
-    var openCard by remember { mutableStateOf<SpaceCard?>(null) }
-    var openStar by remember { mutableStateOf<ConstellationCard?>(null) }
+    var g1 by remember { mutableStateOf<String?>(null) }
     var showQuiz by remember { mutableStateOf(false) }
+    val top = g1
+    if (top != null) {
+        SpaceBrowse(top) { g1 = null }
+        return
+    }
     Column(Modifier.fillMaxSize()) {
-        Button(onClick = { showQuiz = true }, modifier = Modifier.fillMaxWidth()) { Text("🧩 우주 퀴즈 (별자리·은하수·블랙홀·오로라)") }
-        Spacer(Modifier.height(8.dp))
-        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            SPACE_CATEGORIES.forEach { c ->
-                FilterChip(selected = cat == c, onClick = { cat = c }, label = { Text(c) })
+        Button(
+            onClick = { showQuiz = true },
+            modifier = Modifier.fillMaxWidth().height(52.dp),
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp),
+        ) {
+            com.gwahakbot.app.ui.IconChip(com.gwahakbot.app.R.drawable.ic_icon_idea, 28.dp)
+            Spacer(Modifier.width(8.dp))
+            Text("우주 퀴즈 풀기", fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
+        }
+        Spacer(Modifier.height(10.dp))
+        val tops = listOf("태양계", "별과 은하", "우주 탐사", "별자리")
+        LazyVerticalGrid(
+            columns = GridCells.Fixed(2),
+            modifier = Modifier.weight(1f),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            items(tops, key = { it }) { t ->
+                val n = if (t == "별자리") CONSTELLATIONS.size else SPACE_CARDS.count { it.category == t }
+                val first = if (t == "별자리") null else SPACE_CARDS.firstOrNull { it.category == t }
+                Column(Modifier.clip(RoundedCornerShape(14.dp)).background(SPACE_BG).clickable { g1 = t }) {
+                    if (first != null) SpacePhoto(first.key, first.emoji, Modifier.fillMaxWidth().aspectRatio(4f / 3f), 2)
+                    else ConstellationDrawing(CONSTELLATIONS[0], Modifier.fillMaxWidth().aspectRatio(4f / 3f))
+                    Text("$t · ${n}가지", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 15.sp, modifier = Modifier.padding(10.dp))
+                }
             }
         }
-        Spacer(Modifier.height(8.dp))
-        val cards = if (cat == "전체") SPACE_CARDS else SPACE_CARDS.filter { it.category == cat }
-        val stars = if (cat == "전체" || cat == "별자리") CONSTELLATIONS else emptyList()
+    }
+    if (showQuiz) SpaceQuizDialog(onDismiss = { showQuiz = false })
+}
+
+private fun cardSub(c: SpaceCard): String = when (c.key) {
+    "sun", "flare", "eclipse" -> "태양과 태양 현상"
+    "mercury", "venus", "earth", "mars", "jupiter", "saturn", "uranus", "neptune", "redspot" -> "행성"
+    "moon", "pluto", "comet" -> "달·왜소행성·혜성"
+    "milkyway", "andromeda", "deepfield" -> "은하"
+    "orionneb", "pillars", "crab" -> "성운"
+    "blackhole" -> "블랙홀"
+    "iss", "spacewalk", "apollo11", "earthrise" -> "우주인과 정거장"
+    "curiosity", "hubble", "webb" -> "탐사선·망원경"
+    "launch", "aurora" -> "로켓·지구 하늘"
+    else -> SPACE_SUB_EXTRA[c.key] ?: SPACE_SUB_MORE[c.key] ?: SPACE_SUB_MORE2[c.key] ?: SPACE_SUB_MORE3[c.key] ?: SPACE_SUB_MORE4[c.key] ?: "그 밖의 것"
+}
+
+private fun starSub(s: ConstellationCard): String = when (s.key) {
+    "leo", "virgo", "bootes", "cancer", "corona" -> "봄 별자리"
+    "cygnus", "lyra", "aquila", "scorpius", "sagittarius", "hercules" -> "여름 별자리"
+    "pegasus", "andromeda" -> "가을 별자리"
+    "orion" -> "겨울 별자리"
+    "bigdipper", "cassiopeia" -> "북쪽 하늘 별자리"
+    else -> "그 밖의 별자리"
+}
+
+@Composable
+private fun SpaceBrowse(top: String, onBack: () -> Unit) {
+    var openCard by remember { mutableStateOf<SpaceCard?>(null) }
+    var openStar by remember { mutableStateOf<ConstellationCard?>(null) }
+    var sub by remember(top) { mutableStateOf("전체") }
+    androidx.activity.compose.BackHandler(onBack = onBack)
+    val allCards = if (top == "별자리") emptyList() else SPACE_CARDS.filter { it.category == top }
+    val allStars = if (top == "별자리") CONSTELLATIONS else emptyList()
+    val subs = (allCards.map { cardSub(it) } + allStars.map { starSub(it) }).distinct()
+    Column(Modifier.fillMaxSize()) {
+        androidx.compose.material3.TextButton(onClick = onBack) { Text("← 우주 도감 목록") }
+        Text("$top ${allCards.size + allStars.size}", fontWeight = FontWeight.Bold, fontSize = 18.sp)
+        Spacer(Modifier.height(6.dp))
+        if (subs.size > 1) {
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                (listOf("전체") + subs).forEach { c ->
+                    val n = if (c == "전체") allCards.size + allStars.size
+                    else allCards.count { cardSub(it) == c } + allStars.count { starSub(it) == c }
+                    FilterChip(selected = sub == c, onClick = { sub = c }, label = { Text("$c $n") })
+                }
+            }
+            Spacer(Modifier.height(8.dp))
+        }
+        val cards = if (sub == "전체") allCards else allCards.filter { cardSub(it) == sub }
+        val stars = if (sub == "전체") allStars else allStars.filter { starSub(it) == sub }
+        val cat = if (top == "별자리") "별자리" else "x"
         LazyVerticalGrid(
             columns = GridCells.Fixed(2),
             modifier = Modifier.weight(1f),
@@ -120,12 +195,11 @@ fun SpaceScreen() {
                     Modifier.clip(RoundedCornerShape(14.dp)).background(SPACE_BG).clickable { openStar = s }
                 ) {
                     ConstellationDrawing(s, Modifier.fillMaxWidth().aspectRatio(4f / 3f))
-                    Text("⭐ " + s.title, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 14.sp, modifier = Modifier.padding(8.dp))
+                    IconText("[star] " + s.title, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 14.sp, modifier = Modifier.padding(8.dp))
                 }
             }
         }
     }
-    if (showQuiz) SpaceQuizDialog(onDismiss = { showQuiz = false })
     openCard?.let { c ->
         SpaceDialog(c.title, c.facts, { openCard = null }) {
             SpacePhoto(c.key, c.emoji, Modifier.fillMaxWidth().aspectRatio(4f / 3f).clip(RoundedCornerShape(14.dp)), 1)
@@ -165,7 +239,11 @@ private fun SpacePhoto(key: String, emoji: String, modifier: Modifier, sample: I
 
 @Composable
 private fun ConstellationDrawing(s: ConstellationCard, modifier: Modifier) {
-    Canvas(modifier.background(SPACE_BG)) {
+    // assets/space/const_<key>.jpg 그림이 있으면 별 모양 뒤에 깔아 준다. 없으면 별만 그린다.
+    val art = rememberSpaceImage("const_${s.key}", 2)
+    Box(modifier.background(SPACE_BG)) {
+    if (art != null) Image(art, contentDescription = null, contentScale = ContentScale.Crop, alpha = 0.6f, modifier = Modifier.fillMaxSize())
+    Canvas(Modifier.fillMaxSize()) {
         val pad = 22.dp.toPx()
         val w = size.width - 2 * pad
         val h = size.height - 2 * pad
@@ -176,13 +254,26 @@ private fun ConstellationDrawing(s: ConstellationCard, modifier: Modifier) {
             drawCircle(Color(0xFFFFF59D), 4.dp.toPx(), p(i))
         }
     }
+    }
 }
 
 @Composable
 private fun SpaceDialog(title: String, facts: List<String>, onDismiss: () -> Unit, media: @Composable () -> Unit) {
-    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+    // 다이얼로그 창 안에서는 하단 내비게이션 바 여백이 0으로 들어와 "닫기" 버튼이 가려질 수 있다.
+    // 액티비티 창의 실제 내비게이션 바 높이를 읽어 그 위에 0.5cm(약 19dp)를 더 띄운다.
+    val context = LocalContext.current
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val navBottom = remember(context) {
+        val activity = context as? android.app.Activity
+        val px = activity?.window?.decorView?.let { decor ->
+            androidx.core.view.ViewCompat.getRootWindowInsets(decor)
+                ?.getInsets(androidx.core.view.WindowInsetsCompat.Type.navigationBars())?.bottom
+        } ?: 0
+        if (px > 0) (px / density.density).dp else 48.dp
+    }
+    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = true)) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-            Column(Modifier.fillMaxSize().systemBarsPadding().padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 40.dp)) {
+            Column(Modifier.fillMaxSize().systemBarsPadding().padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = navBottom + 19.dp)) {
                 Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
                     Text(title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
                     Spacer(Modifier.height(12.dp))

@@ -1,6 +1,7 @@
 package com.gwahakbot.app.sim
 
 import androidx.compose.foundation.BorderStroke
+import com.gwahakbot.app.ui.EmojiText
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -48,7 +49,7 @@ fun ConductorSim(preselect: String?) {
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text("🔋", fontSize = 34.sp)
+        EmojiText("🔋", fontSize = 34.sp)
         Box(
             Modifier
                 .weight(1f)
@@ -82,7 +83,7 @@ fun ConductorSim(preselect: String?) {
                 .background(if (lit) Color(0xFFFFF176) else Color(0xFFE5E7EB)),
             contentAlignment = Alignment.Center
         ) {
-            Text(if (lit) "💡" else "○", fontSize = 28.sp)
+            EmojiText(if (lit) "💡" else "○", fontSize = 28.sp)
         }
     }
     Spacer(Modifier.height(12.dp))
@@ -114,11 +115,7 @@ fun ConductorSim(preselect: String?) {
                     ),
                     contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 4.dp, vertical = 6.dp)
                 ) {
-                    Text(
-                        item.icon + " " + item.label,
-                        textAlign = TextAlign.Center,
-                        style = MaterialTheme.typography.labelMedium
-                    )
+                    ItemLabel(item)
                 }
             }
             // 줄을 맞추기 위한 빈칸

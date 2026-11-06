@@ -1,6 +1,7 @@
 package com.gwahakbot.app.sim
 
 import androidx.compose.foundation.Canvas
+import com.gwahakbot.app.ui.EmojiText
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -48,7 +49,7 @@ val DISSOLVE_ITEMS: List<DissolveItem> = listOf(
     DissolveItem("쌀", "쌀", "🍚", false, DissolvePlace.BOTTOM, Color(0xFFFFFDE7)),
     DissolveItem("톱밥", "톱밥", "🪵", false, DissolvePlace.SURFACE, Color(0xFFBCAAA4)),
     DissolveItem("식용유", "식용유", "🫒", false, DissolvePlace.LAYER, Color(0xFFFFEE58)),
-    DissolveItem("철가루", "철가루", "⚙️", false, DissolvePlace.BOTTOM, Color(0xFF455A64)),
+    DissolveItem("철가루", "철가루", "⛓", false, DissolvePlace.BOTTOM, Color(0xFF455A64)),
 )
 
 /** 설탕·소금처럼 녹는 물질이 다 녹는 데 걸리는 시간(실험 속 초). 따뜻할수록, 가루일수록 빨리 녹는다. */
@@ -86,8 +87,8 @@ fun DissolveSim(preselect: String?) {
         ConductorItem(item.label, item.key, item.dissolves, item.icon),
     ) { picked -> item = DISSOLVE_ITEMS.first { it.key == picked.key }; runs = 0; t = 0f }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        FilterChip(selected = !warm, onClick = { warm = false; runs = 0; t = 0f }, label = { Text("🧊 찬물") })
-        FilterChip(selected = warm, onClick = { warm = true; runs = 0; t = 0f }, label = { Text("♨️ 따뜻한 물") })
+        FilterChip(selected = !warm, onClick = { warm = false; runs = 0; t = 0f }, label = { EmojiText("🧊 찬물") })
+        FilterChip(selected = warm, onClick = { warm = true; runs = 0; t = 0f }, label = { EmojiText("♨️ 따뜻한 물") })
     }
     if (item.dissolves) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

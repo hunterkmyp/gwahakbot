@@ -34,9 +34,11 @@ fun scoreStage(
     val items = mutableListOf<CookieItem>()
 
     val firstCorrectAmount = earn["first_correct"] ?: 0
-    val seenCorrect = LinkedHashSet<String>()
+    // "처음 맞힌 문제" = 이번 스테이지에서 문제마다 처음 고른 답이 맞은 것만. 틀렸다가 다시 맞힌 문제는 세지 않는다
+    // (결과 화면의 정답 개수와 같은 기준). 예전에 이미 쿠키를 받은 문제도 다시 주지 않는다.
+    val seenQuestions = LinkedHashSet<String>()
     for (a in attempts) {
-        if (a.correct && a.questionId !in alreadyFirstCorrect && seenCorrect.add(a.questionId)) {
+        if (seenQuestions.add(a.questionId) && a.correct && a.questionId !in alreadyFirstCorrect) {
             items += CookieItem("first_correct", a.questionId, firstCorrectAmount)
         }
     }

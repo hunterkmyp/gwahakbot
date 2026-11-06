@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.MaterialTheme
@@ -68,7 +69,9 @@ fun PrepItemsPanel(questionId: String) {
     var open by remember(questionId) { mutableStateOf(false) }
     var picked by remember(questionId) { mutableStateOf<PrepItem?>(null) }
     TextButton(onClick = { open = !open }) {
-        Text(if (open) "🧰 준비물 접기" else "🧰 준비물 눌러 보기 (${items.size})")
+        IconChip(com.gwahakbot.app.R.drawable.ic_icon_hint_box, 24.dp)
+        Spacer(Modifier.width(8.dp))
+        Text(if (open) "준비물 접기" else "준비물 눌러 보기 (${items.size})", fontWeight = FontWeight.Bold)
     }
     if (open) {
         Column(verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
@@ -92,7 +95,7 @@ fun PrepItemsPanel(questionId: String) {
                     Text(item.text, style = MaterialTheme.typography.bodyLarge)
                     if (item.tag.isNotEmpty()) {
                         Spacer(Modifier.height(8.dp))
-                        Text("👩‍🏫 " + item.tag, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
+                        Text("선생님 한마디: " + item.tag, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
                     }
                 }
             },

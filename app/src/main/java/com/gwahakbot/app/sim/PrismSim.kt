@@ -1,6 +1,7 @@
 package com.gwahakbot.app.sim
 
 import androidx.compose.foundation.Canvas
+import com.gwahakbot.app.ui.EmojiText
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -59,8 +60,8 @@ fun PrismSim() {
     Text("햇빛은 하얗게 보이지만 여러 색이 섞여 있어요. 어떻게 나뉠까요?", style = MaterialTheme.typography.bodyLarge)
     Spacer(Modifier.height(6.dp))
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        FilterChip(selected = !rainbow, onClick = { rainbow = false; runs = 0; t = 0f }, label = { Text("🔺 프리즘") })
-        FilterChip(selected = rainbow, onClick = { rainbow = true; runs = 0; t = 0f }, label = { Text("🌈 무지개") })
+        FilterChip(selected = !rainbow, onClick = { rainbow = false; runs = 0; t = 0f }, label = { EmojiText("🔺 프리즘") })
+        FilterChip(selected = rainbow, onClick = { rainbow = true; runs = 0; t = 0f }, label = { EmojiText("🌈 무지개") })
     }
     Spacer(Modifier.height(6.dp))
     Canvas(Modifier.fillMaxWidth().height(170.dp)) {
@@ -90,5 +91,5 @@ fun PrismSim() {
     Text(if (runs == 0) "버튼을 눌러 봐요." else if (t < 1f) "빛이 나뉘어요…" else prismText(rainbow), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
     if (runs > 0 && t >= 1f && !rainbow) Text(RAINBOW_NAMES.joinToString(" · "), style = MaterialTheme.typography.bodyMedium)
     Spacer(Modifier.height(8.dp))
-    Button(onClick = { runs += 1 }) { Text(if (runs == 0) "☀️ 햇빛 비추기" else "다시 해보기") }
+    Button(onClick = { runs += 1 }) { EmojiText(if (runs == 0) "☀️ 햇빛 비추기" else "다시 해보기") }
 }

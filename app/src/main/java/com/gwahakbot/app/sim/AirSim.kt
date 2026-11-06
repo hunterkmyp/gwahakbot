@@ -1,6 +1,7 @@
 package com.gwahakbot.app.sim
 
 import androidx.compose.foundation.Canvas
+import com.gwahakbot.app.ui.EmojiText
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Row
@@ -70,18 +71,18 @@ fun AirSim(mode0: String) {
     fun reset() { runs = 0; t = 0f }
     Text("공기와 기체는 어떻게 움직일까요?", style = MaterialTheme.typography.bodyLarge)
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
-        FilterChip(selected = mode == "syringe", onClick = { mode = "syringe"; reset() }, label = { Text("💉 주사기") })
-        FilterChip(selected = mode == "bottle", onClick = { mode = "bottle"; reset() }, label = { Text("🎈 병+풍선") })
-        FilterChip(selected = mode == "soda", onClick = { mode = "soda"; reset() }, label = { Text("🧪 식초+소다") })
-        FilterChip(selected = mode == "yeast", onClick = { mode = "yeast"; reset() }, label = { Text("🍞 이스트") })
+        FilterChip(selected = mode == "syringe", onClick = { mode = "syringe"; reset() }, label = { EmojiText("💉 주사기") })
+        FilterChip(selected = mode == "bottle", onClick = { mode = "bottle"; reset() }, label = { EmojiText("🎈 병+풍선") })
+        FilterChip(selected = mode == "soda", onClick = { mode = "soda"; reset() }, label = { EmojiText("🧪 식초+소다") })
+        FilterChip(selected = mode == "yeast", onClick = { mode = "yeast"; reset() }, label = { EmojiText("🍞 이스트") })
     }
     if (mode == "syringe") Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         FilterChip(selected = air, onClick = { air = true; reset() }, label = { Text("공기 채움") })
         FilterChip(selected = !air, onClick = { air = false; reset() }, label = { Text("물 채움") })
     }
     if (mode == "bottle") Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        FilterChip(selected = warm, onClick = { warm = true; reset() }, label = { Text("♨️ 따뜻한 물에") })
-        FilterChip(selected = !warm, onClick = { warm = false; reset() }, label = { Text("🧊 차가운 물에") })
+        FilterChip(selected = warm, onClick = { warm = true; reset() }, label = { EmojiText("♨️ 따뜻한 물에") })
+        FilterChip(selected = !warm, onClick = { warm = false; reset() }, label = { EmojiText("🧊 차가운 물에") })
     }
     Spacer(Modifier.height(6.dp))
     Canvas(Modifier.fillMaxWidth().height(150.dp)) {
@@ -121,5 +122,5 @@ fun AirSim(mode0: String) {
     }
     Text(if (runs == 0) "버튼을 눌러 봐요." else if (t < 1f) "…" else airText(mode), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
     Spacer(Modifier.height(8.dp))
-    Button(onClick = { runs += 1 }) { Text(when (mode) { "syringe" -> "👆 피스톤 누르기"; "bottle" -> "🌡️ 담가 보기"; "yeast" -> "⏳ 기다리기"; else -> "⚗️ 섞어 보기" }) }
+    Button(onClick = { runs += 1 }) { EmojiText(when (mode) { "syringe" -> "👆 피스톤 누르기"; "bottle" -> "🌡️ 담가 보기"; "yeast" -> "⏳ 기다리기"; else -> "⚗️ 섞어 보기" }) }
 }

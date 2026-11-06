@@ -1,6 +1,7 @@
 package com.gwahakbot.app.sim
 
 import androidx.compose.foundation.Canvas
+import com.gwahakbot.app.ui.EmojiText
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -61,9 +62,9 @@ fun GerminationCondSim() {
     Text("강낭콩을 컵에 심었어요. 조건을 바꿔 가며 싹이 트는지 봐요.", style = MaterialTheme.typography.bodyLarge)
     Spacer(Modifier.height(6.dp))
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        FilterChip(selected = water, onClick = { water = !water; runs = 0; t = 0f }, label = { Text(if (water) "💧 물 있음" else "🏜️ 물 없음") })
-        FilterChip(selected = warm, onClick = { warm = !warm; runs = 0; t = 0f }, label = { Text(if (warm) "☀️ 따뜻함" else "🧊 너무 추움") })
-        FilterChip(selected = air, onClick = { air = !air; runs = 0; t = 0f }, label = { Text(if (air) "🌬️ 공기 있음" else "🚫 공기 막음") })
+        FilterChip(selected = water, onClick = { water = !water; runs = 0; t = 0f }, label = { EmojiText(if (water) "💧 물 있음" else "🏜️ 물 없음") })
+        FilterChip(selected = warm, onClick = { warm = !warm; runs = 0; t = 0f }, label = { EmojiText(if (warm) "☀️ 따뜻함" else "🧊 너무 추움") })
+        FilterChip(selected = air, onClick = { air = !air; runs = 0; t = 0f }, label = { EmojiText(if (air) "🌬️ 공기 있음" else "🚫 공기 막음") })
     }
     Spacer(Modifier.height(6.dp))
     Canvas(Modifier.fillMaxWidth().height(170.dp)) {
@@ -91,5 +92,5 @@ fun GerminationCondSim() {
         style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold
     )
     Spacer(Modifier.height(8.dp))
-    Button(onClick = { runs += 1 }) { Text(if (runs == 0) "⏳ 며칠 기다리기" else "다시 기다리기") }
+    Button(onClick = { runs += 1 }) { EmojiText(if (runs == 0) "⏳ 며칠 기다리기" else "다시 기다리기") }
 }

@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -62,6 +63,8 @@ fun ReviewIntroScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
+        IconChip(com.gwahakbot.app.R.drawable.ic_icon_replay, 72.dp)
+        Spacer(Modifier.height(8.dp))
         Text("복습 시간!", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
         Spacer(Modifier.height(4.dp))
         Text("전에 헷갈렸던 문제 ${count}개를 다시 만나요", style = MaterialTheme.typography.bodyMedium)
@@ -74,9 +77,14 @@ fun ReviewIntroScreen(
             SpeechBubble(line)
         }
         Spacer(Modifier.height(28.dp))
-        Button(onClick = onStart, modifier = Modifier.fillMaxWidth()) { Text("복습 시작") }
+        Button(
+            onClick = onStart,
+            modifier = Modifier.fillMaxWidth().height(56.dp),
+            shape = RoundedCornerShape(16.dp),
+            colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = Color(0xFF2FBF71), contentColor = Color.White)
+        ) { Text("복습 시작", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold) }
         Spacer(Modifier.height(8.dp))
-        OutlinedButton(onClick = onSkip, modifier = Modifier.fillMaxWidth()) { Text("쉬어 가기") }
+        OutlinedButton(onClick = onSkip, modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(16.dp)) { Text("쉬어 가기") }
         Spacer(Modifier.height(6.dp))
         Text(
             "쉬어도 괜찮아요. 오늘은 다시 묻지 않을게요.",
@@ -103,6 +111,8 @@ fun ReviewDoneScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
+        IconChip(com.gwahakbot.app.R.drawable.ic_icon_trophy, 72.dp)
+        Spacer(Modifier.height(8.dp))
         Text("복습 끝!", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
         Spacer(Modifier.height(20.dp))
         MascotAvatar(mascotId = mascotId, nameKo = mascotName, size = 120.dp, expression = "happy")
@@ -125,12 +135,16 @@ fun ReviewDoneScreen(
                 .background(Color(0xFFFFF1CC))
                 .padding(16.dp)
         ) {
-            Text(
-                "🍪 쿠키 +${result.cookies}",
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold,
-                color = dark
-            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                IconChip(com.gwahakbot.app.R.drawable.ic_stat_cookie, 36.dp)
+                Spacer(Modifier.width(10.dp))
+                Text(
+                    "쿠키 +${result.cookies}",
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = dark
+                )
+            }
             result.extra.forEach { item ->
                 val label = when (item.reason) {
                     "attendance" -> "오늘 출석"
@@ -155,6 +169,11 @@ fun ReviewDoneScreen(
             )
         }
         Spacer(Modifier.height(24.dp))
-        Button(onClick = onDone, modifier = Modifier.fillMaxWidth()) { Text("지도로 가기") }
+        Button(
+            onClick = onDone,
+            modifier = Modifier.fillMaxWidth().height(56.dp),
+            shape = RoundedCornerShape(16.dp),
+            colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = Color(0xFF2FBF71), contentColor = Color.White)
+        ) { Text("지도로 가기", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold) }
     }
 }

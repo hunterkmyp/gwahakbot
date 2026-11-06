@@ -1,22 +1,26 @@
 package com.gwahakbot.app.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -26,15 +30,33 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.gwahakbot.app.data.Character
 import com.gwahakbot.app.data.DialogueHistory
 
-// 도감 탭: 마스코트 10명. 카드를 누르면 위에 크게 나오고 인사 대사가, 큰 그림을 누를 때마다
+// 도감 탭: 먼저 큰 분류(친구들·실사·우주)를 고르고, 분류를 고르면 그 안의 목록이 나온다.
+// 친구들: 마스코트 10명. 카드를 누르면 위에 크게 나오고 인사 대사가, 큰 그림을 누를 때마다
 // 표정이 바뀌며 touch 대사가 나온다(최근 10개 안에 같은 대사는 다시 나오지 않는다).
 private val expressionOrder = listOf("default", "happy", "cheer", "surprised", "sad")
+
+// 분류 번호: 0 친구들, 1 실사, 2 우주. null이면 분류 고르기 화면.
+// icon이 있으면 그림 아이콘을, 없으면 제목 앞 이모지를 쓴다.
+private data class CollectionCategory(
+    val index: Int, val title: String, val desc: String, val color: Color, val icon: Int? = null
+)
+
+private val COLLECTION_CATEGORIES = listOf(
+    CollectionCategory(0, "친구들", "마스코트 10명을 만나 봐요", Color(0xFFD9558B), com.gwahakbot.app.R.drawable.ic_dex_friends),
+    CollectionCategory(4, "동물", "포유류·새·물고기… 종류별로 찾아봐요", Color(0xFFB8641E), com.gwahakbot.app.R.drawable.ic_dex_animal),
+    CollectionCategory(3, "곤충", "나비·딱정벌레·벌… 갈래별로 찾아봐요", Color(0xFF2E8B57), com.gwahakbot.app.R.drawable.ic_dex_insect),
+    CollectionCategory(5, "식물", "꽃·나무·채소·과일", Color(0xFF3C9A3C), com.gwahakbot.app.R.drawable.ic_dex_plant),
+    CollectionCategory(6, "광물", "암석과 보석", Color(0xFF7A6A58), com.gwahakbot.app.R.drawable.ic_dex_mineral),
+    CollectionCategory(2, "우주", "별과 행성, 우주 이야기", Color(0xFF3B3F9E), com.gwahakbot.app.R.drawable.ic_subject_space),
+    CollectionCategory(7, "자연·생활", "날씨·빛·소리·전기·세균", Color(0xFF1E63C6), com.gwahakbot.app.R.drawable.ic_dex_nature),
+)
 
 @Composable
 fun CollectionScreen(
@@ -42,26 +64,78 @@ fun CollectionScreen(
     dialogue: Map<String, Map<String, List<String>>>,
     history: DialogueHistory
 ) {
-    var showSpace by remember { mutableStateOf(false) }
+    // null: 분류 고르기 화면. 분류를 고르면 그 분류의 목록을 보여 준다.
+    var tab by remember { mutableStateOf<Int?>(null) }
     var selectedId by remember { mutableStateOf(characters.firstOrNull()?.id) }
     var expressionIndex by remember { mutableStateOf(0) }
     var line by remember { mutableStateOf<String?>(null) }
     val selected = characters.firstOrNull { it.id == selectedId }
 
+    // 분류 안에서 뒤로가기를 누르면 분류 고르기 화면으로 돌아간다(학습 탭으로 가지 않는다).
+    BackHandler(enabled = tab != null) { tab = null }
+
     fun lines(id: String, category: String) = dialogue[id]?.get(category).orEmpty()
 
-    Column(modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 16.dp)) {
-        Text("도감", style = MaterialTheme.typography.headlineSmall)
+    val pickerScroll = androidx.compose.foundation.rememberScrollState()
+    Column(modifier = Modifier.fillMaxSize().then(if (tab == null) Modifier.verticalScroll(pickerScroll) else Modifier).padding(horizontal = 16.dp, vertical = 16.dp)) {
+        Text("도감", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
         Spacer(Modifier.height(8.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            FilterChip(selected = !showSpace, onClick = { showSpace = false }, label = { Text("🧸 친구들") })
-            FilterChip(selected = showSpace, onClick = { showSpace = true }, label = { Text("🔭 우주") })
-        }
-        Spacer(Modifier.height(8.dp))
-        if (showSpace) {
-            com.gwahakbot.app.space.SpaceScreen()
+
+        val current = tab
+        if (current == null) {
+            // 1단계: 큰 분류 고르기
+            Text("어떤 도감을 볼까요?", style = MaterialTheme.typography.bodyLarge)
+            Spacer(Modifier.height(4.dp))
+            COLLECTION_CATEGORIES.forEach { c ->
+                Button(
+                    onClick = { tab = c.index },
+                    modifier = Modifier.fillMaxWidth().height(84.dp),
+                    shape = RoundedCornerShape(20.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = c.color, contentColor = Color.White),
+                ) {
+                    androidx.compose.foundation.layout.Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        c.icon?.let {
+                            IconChip(it, 68.dp)
+                            Spacer(Modifier.width(16.dp))
+                        }
+                        Column(horizontalAlignment = Alignment.Start, modifier = Modifier.weight(1f)) {
+                            Text(c.title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+                            Text(c.desc, style = MaterialTheme.typography.bodyLarge)
+                        }
+                    }
+                }
+                Spacer(Modifier.height(10.dp))
+            }
             return@Column
         }
+
+        // 2단계: 고른 분류의 목록
+        androidx.compose.material3.TextButton(onClick = { tab = null }) {
+            IconChip(com.gwahakbot.app.R.drawable.ic_nav_back, 24.dp)
+            Spacer(Modifier.width(6.dp))
+            Text("분류 다시 고르기", fontWeight = FontWeight.Bold)
+        }
+        Spacer(Modifier.height(8.dp))
+        when (current) {
+            1 -> {
+                RealPhotoScreen()
+                return@Column
+            }
+            2 -> {
+                com.gwahakbot.app.space.SpaceScreen()
+                return@Column
+            }
+            3 -> { DexScreen("insect"); return@Column }
+            4 -> { DexScreen("animal"); return@Column }
+            5 -> { DexScreen("plant"); return@Column }
+            6 -> { DexScreen("mineral"); return@Column }
+            7 -> { DexScreen("nature"); return@Column }
+        }
+
+        // 친구들 목록
         if (selected != null) {
             Column(
                 modifier = Modifier

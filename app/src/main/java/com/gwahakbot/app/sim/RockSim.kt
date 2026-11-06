@@ -1,6 +1,7 @@
 package com.gwahakbot.app.sim
 
 import androidx.compose.foundation.Canvas
+import com.gwahakbot.app.ui.EmojiText
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -54,7 +55,7 @@ fun RockSim(preselect: String?) {
     }
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         ROCKS.drop(4).forEach { r -> FilterChip(selected = key == r.key, onClick = { key = r.key }, label = { Text(r.label) }) }
-        FilterChip(selected = zoom, onClick = { zoom = !zoom }, label = { Text("🔍 돋보기") })
+        FilterChip(selected = zoom, onClick = { zoom = !zoom }, label = { EmojiText("🔍 돋보기") })
     }
     Spacer(Modifier.height(6.dp))
     Canvas(Modifier.fillMaxWidth().height(150.dp)) {
@@ -103,5 +104,5 @@ fun RockSim(preselect: String?) {
         }
     }
     Spacer(Modifier.height(4.dp))
-    Text((if (zoom) "🔍 확대해서 본 모습. " else "") + rockExplain(rock), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+    EmojiText((if (zoom) "🔍 확대해서 본 모습. " else "") + rockExplain(rock), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
 }

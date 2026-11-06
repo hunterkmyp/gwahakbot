@@ -26,8 +26,8 @@ import androidx.compose.ui.unit.sp
 // 그것도 없으면 색 동그라미 + 이름 첫 글자를 보여 준다. 그림 파일만 넣으면 코드 수정 없이 바뀐다.
 // 표정: default, happy, cheer, sad, surprised
 private val placeholderColors = mapOf(
-    "photy" to Color(0xFFFFC83D),
-    "elec" to Color(0xFF3B82F6),
+    "photy" to Color(0xFFE5604F),
+    "elec" to Color(0xFFF5D03A),
     "celly" to Color(0xFFF8B4C8),
     "vault" to Color(0xFF8B5CF6),
     "boyle" to Color(0xFFFF7F6B),

@@ -1,6 +1,7 @@
 package com.gwahakbot.app.sim
 
 import androidx.compose.foundation.Canvas
+import com.gwahakbot.app.ui.EmojiText
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -76,12 +77,12 @@ fun DewSim() {
     Text("풀잎 위에서 밤새 무슨 일이 생길까요? 날씨와 계절을 골라 봐요.", style = MaterialTheme.typography.bodyLarge)
     Spacer(Modifier.height(6.dp))
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        FilterChip(selected = clear, onClick = { clear = true; runs = 0; t = 0f }, label = { Text("🌙 맑고 바람 약한 밤") })
-        FilterChip(selected = !clear, onClick = { clear = false; runs = 0; t = 0f }, label = { Text("☁️ 흐리거나 바람 센 밤") })
+        FilterChip(selected = clear, onClick = { clear = true; runs = 0; t = 0f }, label = { EmojiText("🌙 맑고 바람 약한 밤") })
+        FilterChip(selected = !clear, onClick = { clear = false; runs = 0; t = 0f }, label = { EmojiText("🌃 흐리거나 바람 센 밤") })
     }
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        FilterChip(selected = !winter, onClick = { winter = false; runs = 0; t = 0f }, label = { Text("🌿 봄·가을") })
-        FilterChip(selected = winter, onClick = { winter = true; runs = 0; t = 0f }, label = { Text("❄️ 추운 겨울") })
+        FilterChip(selected = !winter, onClick = { winter = false; runs = 0; t = 0f }, label = { EmojiText("🌿 봄·가을") })
+        FilterChip(selected = winter, onClick = { winter = true; runs = 0; t = 0f }, label = { EmojiText("❄️ 추운 겨울") })
     }
     Spacer(Modifier.height(6.dp))
     Canvas(Modifier.fillMaxWidth().height(170.dp)) {
@@ -112,5 +113,5 @@ fun DewSim() {
         style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold
     )
     Spacer(Modifier.height(8.dp))
-    Button(onClick = { runs += 1 }) { Text(if (runs == 0) "🌙 밤 보내기" else "다시 해보기") }
+    Button(onClick = { runs += 1 }) { EmojiText(if (runs == 0) "🌙 밤 보내기" else "다시 해보기") }
 }

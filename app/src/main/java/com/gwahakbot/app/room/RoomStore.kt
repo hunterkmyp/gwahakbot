@@ -60,7 +60,7 @@ object RoomStore {
 
     /** 가구 위에 올려 둔 소품 id 목록(놓은 순서대로). */
     fun placed(context: Context, slot: Furniture): List<String> =
-        prefs(context).getString(PLACED_PREFIX + slot.name, "").orEmpty().split(",").filter { it.isNotBlank() }
+        prefs(context).getString(PLACED_PREFIX + slot.name, "").orEmpty().split(",").filter { it.isNotBlank() }.take(MAX_PER_SLOT)
 
     /** 가구 위에 소품을 올린다. 가구마다 MAX_PER_SLOT개까지. 올렸으면 true. */
     fun placeItem(context: Context, slot: Furniture, id: String): Boolean {
@@ -74,6 +74,14 @@ object RoomStore {
     fun unplaceItem(context: Context, slot: Furniture, id: String) {
         val now = placed(context, slot).filter { it != id }
         prefs(context).edit().putString(PLACED_PREFIX + slot.name, now.joinToString(",")).apply()
+    }
+
+    /** 고른 벽지 id(무료, 언제든 바꿈). 없으면 기본 하늘색 벽. */
+    fun wallpaper(context: Context): String =
+        prefs(context).getString("wallpaper", DEFAULT_WALLPAPER) ?: DEFAULT_WALLPAPER
+
+    fun setWallpaper(context: Context, id: String) {
+        prefs(context).edit().putString("wallpaper", id).apply()
     }
 
     /** 고른 배경 소품 id. 없으면 null(기본 벽). */

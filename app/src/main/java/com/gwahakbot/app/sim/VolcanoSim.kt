@@ -1,6 +1,7 @@
 package com.gwahakbot.app.sim
 
 import androidx.compose.foundation.Canvas
+import com.gwahakbot.app.ui.EmojiText
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -129,8 +130,8 @@ fun VolcanoSim() {
     Text(volcanoText(shakes, erupted && et > 0f, cool), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
     Spacer(Modifier.height(8.dp))
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        if (!erupted) Button(onClick = { shakes += 1; shakeKey += 1 }) { Text("⬆️ 마그마 밀어 올리기") }
-        else if (et >= 1f && cool == 0f) Button(onClick = { coolKey += 1 }) { Text("❄️ 식히기") }
+        if (!erupted) Button(onClick = { shakes += 1; shakeKey += 1 }) { EmojiText("🌋 마그마 밀어 올리기") }
+        else if (et >= 1f && cool == 0f) Button(onClick = { coolKey += 1 }) { EmojiText("❄️ 식히기") }
         Button(onClick = { shakes = 0; et = 0f; cool = 0f; shakeKey = 0; coolKey = 0; shakeT = 1f }) { Text("처음으로") }
     }
 }
@@ -180,8 +181,8 @@ fun VolcanoModelSim() {
     )
     Spacer(Modifier.height(8.dp))
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        if (step == 0) Button(onClick = { step = 1 }) { Text("🥄 베이킹소다 넣기") }
-        if (step == 1) Button(onClick = { step = 2 }) { Text("🧴 식초 붓기") }
+        if (step == 0) Button(onClick = { step = 1 }) { EmojiText("🥄 베이킹소다 넣기") }
+        if (step == 1) Button(onClick = { step = 2 }) { EmojiText("🧴 식초 붓기") }
         if (step == 2) Button(onClick = { step = 0; t = 0f }) { Text("다시 해보기") }
     }
 }

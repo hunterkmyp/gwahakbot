@@ -1,6 +1,7 @@
 package com.gwahakbot.app.sim
 
 import androidx.compose.animation.animateColorAsState
+import com.gwahakbot.app.ui.EmojiText
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -138,5 +139,5 @@ fun IndicatorSim(initialKind: IndicatorKind, preselect: String?) {
         style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold
     )
     Spacer(Modifier.height(8.dp))
-    Button(onClick = { added = !added }) { Text(if (!added) "💧 떨어뜨리기" else "처음으로") }
+    Button(onClick = { added = !added }) { EmojiText(if (!added) "💧 떨어뜨리기" else "처음으로") }
 }

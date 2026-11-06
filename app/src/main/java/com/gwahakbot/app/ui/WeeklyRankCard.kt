@@ -47,7 +47,11 @@ fun WeeklyRankCard(rank: RankView, modifier: Modifier = Modifier) {
             .clickable(enabled = place != null) { open = !open }
             .padding(14.dp)
     ) {
-        Text(rank.label, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+        Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+            IconChip(com.gwahakbot.app.R.drawable.ic_icon_trophy, 28.dp)
+            androidx.compose.foundation.layout.Spacer(Modifier.padding(start = 8.dp))
+            Text(rank.label, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+        }
         Spacer(Modifier.height(4.dp))
         if (place == null) {
             Text(rank.zeroMessage, style = MaterialTheme.typography.bodyLarge)
@@ -59,7 +63,7 @@ fun WeeklyRankCard(rank: RankView, modifier: Modifier = Modifier) {
             )
             val gap = result.gapToAbove ?: 0
             Text(
-                if (place == 1) "지금 1등이에요! 🎉" else "바로 위 친구까지 🍪 ${gap}개",
+                if (place == 1) "지금 1등이에요!" else "바로 위 친구까지 쿠키 ${gap}개",
                 style = MaterialTheme.typography.bodyMedium
             )
         }
@@ -80,7 +84,7 @@ fun WeeklyRankCard(rank: RankView, modifier: Modifier = Modifier) {
                         modifier = Modifier.weight(1f)
                     )
                     Text(
-                        "🍪 ${row.score}",
+                        "쿠키 ${row.score}개",
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = if (me) FontWeight.Bold else FontWeight.Normal
                     )

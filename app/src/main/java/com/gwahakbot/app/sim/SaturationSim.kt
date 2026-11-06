@@ -1,6 +1,7 @@
 package com.gwahakbot.app.sim
 
 import androidx.compose.foundation.Canvas
+import com.gwahakbot.app.ui.EmojiText
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -44,12 +45,12 @@ fun SaturationSim() {
     Text("물 100 mL에 ${if (sugar) "설탕" else "소금"}을 한 스푼씩 넣고 저어 봐요. 계속 녹을까요?", style = MaterialTheme.typography.bodyLarge)
     Spacer(Modifier.height(6.dp))
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        FilterChip(selected = !sugar, onClick = { sugar = false; spoons = 0 }, label = { Text("🧂 소금") })
-        FilterChip(selected = sugar, onClick = { sugar = true; spoons = 0 }, label = { Text("🍬 설탕") })
+        FilterChip(selected = !sugar, onClick = { sugar = false; spoons = 0 }, label = { EmojiText("🧂 소금") })
+        FilterChip(selected = sugar, onClick = { sugar = true; spoons = 0 }, label = { EmojiText("🍬 설탕") })
     }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        FilterChip(selected = !warm, onClick = { warm = false; spoons = 0 }, label = { Text("🧊 찬물") })
-        FilterChip(selected = warm, onClick = { warm = true; spoons = 0 }, label = { Text("♨️ 따뜻한 물") })
+        FilterChip(selected = !warm, onClick = { warm = false; spoons = 0 }, label = { EmojiText("🧊 찬물") })
+        FilterChip(selected = warm, onClick = { warm = true; spoons = 0 }, label = { EmojiText("♨️ 따뜻한 물") })
     }
     Spacer(Modifier.height(6.dp))
     Canvas(Modifier.fillMaxWidth().height(170.dp)) {
@@ -76,7 +77,7 @@ fun SaturationSim() {
     )
     Spacer(Modifier.height(8.dp))
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Button(onClick = { if (spoons < limit + 4) spoons += 1 }) { Text("🥄 한 스푼 넣기") }
+        Button(onClick = { if (spoons < limit + 4) spoons += 1 }) { EmojiText("🥄 한 스푼 넣기") }
         Button(onClick = { spoons = 0 }) { Text("처음으로") }
     }
 }

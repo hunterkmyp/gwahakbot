@@ -31,20 +31,51 @@ fun pickVisitor(topic: RoomTopic, lastVisitorId: String?, pick: (List<RoomMascot
     return pick(ROOM_MASCOTS.filter { it.id != owner.id })
 }
 
-enum class Furniture { DESK, SHELF, LAB_TABLE }
+/** 방의 가구. STUDY(벽 가운데 공부 책상)는 책상용 소품을 올린다. */
+enum class Furniture { DESK, SHELF, LAB_TABLE, STUDY }
+
+/** 이 가구 위에 올릴 수 있는 소품의 자리. 공부 책상은 책상 소품을 같이 쓴다. */
+val Furniture.decorSlot: Furniture
+    get() = if (this == Furniture.STUDY) Furniture.DESK else this
 
 /** 가구 스킨. 가격은 쿠키. 기본 모습은 무료로 처음부터 있다. */
-data class Skin(val id: String, val furniture: Furniture, val name: String, val price: Int)
+data class Skin(
+    val id: String,
+    val furniture: Furniture,
+    val name: String,
+    val price: Int,
+    val rarity: Rarity = Rarity.COMMON,
+    val sale: Sale = Sale.Always,
+) {
+    /** 월별 한정 스킨은 assets/room/skins/skin_<id>.webp, 기본 스킨은 assets/room/items/furn_<id>.webp. */
+    val imageFolder: String get() = if (sale is Sale.Month) "skins" else "items"
+    val imageId: String get() = if (sale is Sale.Month) "skin_$id" else "furn_$id"
+}
 
-/** 1차 스킨: 가구마다 2개. 첫 번째 10쿠키, 두 번째 25쿠키. (이름과 가격은 검토 후 바뀔 수 있다.) */
-val ROOM_SKINS: List<Skin> = listOf(
-    Skin("desk_wood", Furniture.DESK, "나무 책상", 10),
-    Skin("desk_space", Furniture.DESK, "우주 책상", 25),
-    Skin("shelf_white", Furniture.SHELF, "하얀 선반", 10),
-    Skin("shelf_forest", Furniture.SHELF, "숲속 선반", 25),
-    Skin("lab_blue", Furniture.LAB_TABLE, "파란 실험대", 10),
-    Skin("lab_rainbow", Furniture.LAB_TABLE, "무지개 실험대", 25),
+/** 월별 한정 유니크 스킨 36개(12개월 x 가구 3). 그 달 한 달 동안 1000쿠키로 판다. */
+private val MONTH_THEMES = listOf(
+    "별빛 밤하늘", "눈꽃 겨울", "새싹 봄", "벚꽃 분홍", "초록 덩굴", "푸른 물결",
+    "무지개 장마", "해바라기 여름", "한가위 보름달", "단풍 가을", "따뜻한 차 향기", "크리스마스",
 )
+
+val MONTHLY_SKINS: List<Skin> = (1..12).flatMap { m ->
+    val key = "m" + m.toString().padStart(2, '0')
+    listOf(
+        Skin("desk_$key", Furniture.DESK, MONTH_THEMES[m - 1] + " 책상", Rarity.UNIQUE.price, Rarity.UNIQUE, Sale.Month(m)),
+        Skin("shelf_$key", Furniture.SHELF, MONTH_THEMES[m - 1] + " 선반", Rarity.UNIQUE.price, Rarity.UNIQUE, Sale.Month(m)),
+        Skin("lab_$key", Furniture.LAB_TABLE, MONTH_THEMES[m - 1] + " 실험대", Rarity.UNIQUE.price, Rarity.UNIQUE, Sale.Month(m)),
+    )
+}
+
+/** 1차 스킨: 가구마다 2개. 첫 번째 100쿠키(일반), 두 번째 300쿠키(레어). (2026-10-31 사용자 결정) */
+val ROOM_SKINS: List<Skin> = listOf(
+    Skin("desk_wood", Furniture.DESK, "나무 책상", 100),
+    Skin("desk_space", Furniture.DESK, "우주 책상", 300, Rarity.RARE),
+    Skin("shelf_white", Furniture.SHELF, "하얀 선반", 100),
+    Skin("shelf_forest", Furniture.SHELF, "숲속 선반", 300, Rarity.RARE),
+    Skin("lab_blue", Furniture.LAB_TABLE, "파란 실험대", 100),
+    Skin("lab_rainbow", Furniture.LAB_TABLE, "무지개 실험대", 300, Rarity.RARE),
+) + MONTHLY_SKINS
 
 /** 방문 말풍선 복습 문장. 마스코트마다 2개씩, 아이 눈높이로. */
 val VISIT_LINES: Map<String, List<String>> = mapOf(

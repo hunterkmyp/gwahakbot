@@ -1,6 +1,7 @@
 package com.gwahakbot.app.sim
 
 import androidx.compose.foundation.Canvas
+import com.gwahakbot.app.ui.EmojiText
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -44,7 +45,7 @@ fun SunPaperSim(mode: SunMode) {
         style = MaterialTheme.typography.bodyLarge
     )
     Spacer(Modifier.height(8.dp))
-    Text("☀️ 햇볕을 쬔 시간: ${minutes.toInt()}분", style = MaterialTheme.typography.titleMedium)
+    EmojiText("☀️ 햇볕을 쬔 시간: ${minutes.toInt()}분", style = MaterialTheme.typography.titleMedium)
     Slider(value = minutes, onValueChange = { minutes = it }, valueRange = 0f..30f)
     Spacer(Modifier.height(8.dp))
 

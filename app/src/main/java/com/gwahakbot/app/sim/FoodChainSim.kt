@@ -1,6 +1,7 @@
 package com.gwahakbot.app.sim
 
 import androidx.compose.foundation.Canvas
+import com.gwahakbot.app.ui.EmojiText
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -58,7 +59,7 @@ fun FoodChainSim() {
     Spacer(Modifier.height(6.dp))
     Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
         FOOD_CHAIN.forEachIndexed { i, n ->
-            FilterChip(selected = sel == i, onClick = { sel = i; gone = -1 }, label = { Text(if (gone == i) "❌" else n.substringBefore(' ')) })
+            FilterChip(selected = sel == i, onClick = { sel = i; gone = -1 }, label = { EmojiText(if (gone == i) "❌" else n.substringBefore(' ')) })
             if (i < FOOD_CHAIN.lastIndex) Text("→")
         }
     }

@@ -1,5 +1,9 @@
 package com.gwahakbot.app.ui
 
+import androidx.compose.runtime.LaunchedEffect
+
+import com.gwahakbot.app.SoundManager
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -11,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -41,6 +46,8 @@ fun StageClearScreen(
     onDone: () -> Unit,
     practice: Boolean = false
 ) {
+    LaunchedEffect(Unit) { SoundManager.play(SoundManager.Sfx.CLEAR) }
+
     BackHandler(onBack = onDone)
     Column(
         modifier = Modifier
@@ -50,8 +57,10 @@ fun StageClearScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
+        IconChip(com.gwahakbot.app.R.drawable.ic_icon_trophy, 80.dp)
+        Spacer(Modifier.height(8.dp))
         Text(
-            if (practice) "연습 완료!" else if (result.chapterCleared) "단원 완료! 🎉" else if (result.firstCompletion) "스테이지 완료!" else "다시 풀기 완료!",
+            if (practice) "연습 완료!" else if (result.chapterCleared) "단원 완료!" else if (result.firstCompletion) "스테이지 완료!" else "다시 풀기 완료!",
             style = MaterialTheme.typography.headlineMedium,
             fontWeight = FontWeight.Bold
         )
@@ -59,7 +68,7 @@ fun StageClearScreen(
         Text(chapterTitle, style = MaterialTheme.typography.bodyMedium)
         Spacer(Modifier.height(20.dp))
 
-        MascotAvatar(mascotId = mascotId, nameKo = mascotName, size = 120.dp, expression = "happy")
+        MascotAvatar(mascotId = mascotId, nameKo = mascotName, size = 120.dp, expression = "celebrate")
         Spacer(Modifier.height(8.dp))
         Text(mascotName, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
         if (line != null) {
@@ -84,7 +93,12 @@ fun StageClearScreen(
         CookieBox(result)
 
         Spacer(Modifier.height(24.dp))
-        Button(onClick = onDone, modifier = Modifier.fillMaxWidth()) { Text("지도로 가기") }
+        Button(
+            onClick = onDone,
+            modifier = Modifier.fillMaxWidth().height(56.dp),
+            shape = RoundedCornerShape(16.dp),
+            colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = Color(0xFF2FBF71), contentColor = Color.White)
+        ) { Text("지도로 가기", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold) }
     }
 }
 
@@ -98,12 +112,16 @@ private fun CookieBox(result: StageResult) {
             .background(Color(0xFFFFF1CC))
             .padding(16.dp)
     ) {
-        Text(
-            "🍪 쿠키 +${award.total}",
-            style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.Bold,
-            color = dark
-        )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            IconChip(com.gwahakbot.app.R.drawable.ic_stat_cookie, 36.dp)
+            androidx.compose.foundation.layout.Spacer(Modifier.width(10.dp))
+            Text(
+                "쿠키 +${award.total}",
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+                color = dark
+            )
+        }
         if (award.items.isEmpty()) {
             Spacer(Modifier.height(6.dp))
             Text(

@@ -1,5 +1,9 @@
 package com.gwahakbot.app.ui
 
+import androidx.compose.runtime.DisposableEffect
+
+import com.gwahakbot.app.SoundManager
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -37,6 +41,11 @@ fun OnboardingScreen(
     grades: List<GradeInfo>,
     onFinished: (gradeCode: String, nickname: String, reminderTime: String) -> Unit
 ) {
+    DisposableEffect(Unit) {
+        SoundManager.playBgm(SoundManager.Bgm.ONBOARDING)
+        onDispose { SoundManager.playBgm(SoundManager.Bgm.MAIN) }
+    }
+
     var selectedGrade by remember { mutableStateOf<String?>(null) }
     var nickname by remember { mutableStateOf("") }
     var reminder by remember { mutableStateOf("19:00") }
@@ -47,31 +56,21 @@ fun OnboardingScreen(
             .verticalScroll(rememberScrollState())
             .padding(24.dp)
     ) {
-        Text("과학봇에 오신 걸 환영해요", style = MaterialTheme.typography.headlineSmall)
+        IconChip(com.gwahakbot.app.R.drawable.ic_icon_idea, 72.dp)
+        Spacer(Modifier.height(12.dp))
+        Text("실험콩에 오신 걸 환영해요", style = MaterialTheme.typography.headlineSmall, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
         Spacer(Modifier.height(24.dp))
 
         Text("공부할 학년을 골라 주세요", style = MaterialTheme.typography.titleMedium)
         Spacer(Modifier.height(8.dp))
         grades.forEach { grade ->
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .selectable(
-                        selected = selectedGrade == grade.code,
-                        onClick = { selectedGrade = grade.code }
-                    )
-                    .padding(vertical = 8.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                RadioButton(selected = selectedGrade == grade.code, onClick = null)
-                Spacer(Modifier.width(8.dp))
-                Column {
-                    Text(grade.name)
-                    if (grade.ages.isNotEmpty()) {
-                        Text(grade.ages, style = MaterialTheme.typography.bodySmall)
-                    }
-                }
-            }
+            ChoiceCard(
+                title = grade.name,
+                subtitle = grade.ages.ifEmpty { null },
+                checked = selectedGrade == grade.code,
+                modifier = Modifier.padding(vertical = 4.dp),
+                onClick = { selectedGrade = grade.code }
+            )
         }
 
         Spacer(Modifier.height(24.dp))
@@ -100,9 +99,11 @@ fun OnboardingScreen(
         Button(
             onClick = { selectedGrade?.let { onFinished(it, nickname.trim(), reminder) } },
             enabled = selectedGrade != null,
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth().height(56.dp),
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp),
+            colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = androidx.compose.ui.graphics.Color(0xFF2FBF71), contentColor = androidx.compose.ui.graphics.Color.White)
         ) {
-            Text("시작하기")
+            Text("시작하기", style = MaterialTheme.typography.labelLarge)
         }
     }
 }

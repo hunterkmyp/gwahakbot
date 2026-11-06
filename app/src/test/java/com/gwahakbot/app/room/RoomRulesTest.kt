@@ -33,7 +33,8 @@ class RoomRulesTest {
     @Test
     fun everyFurnitureHasTwoSkins() {
         Furniture.values().forEach { f ->
-            assertEquals(2, ROOM_SKINS.count { it.furniture == f })
+            assertEquals(2, ROOM_SKINS.count { it.furniture == f && it.sale == Sale.Always })
+            assertEquals(12, ROOM_SKINS.count { it.furniture == f && it.sale is Sale.Month })
         }
     }
 
@@ -78,9 +79,9 @@ class RoomRulesTest {
 
     @Test
     fun pricesFollowRarityAndFirstStageIsCommon() {
-        assertEquals(30, Rarity.COMMON.price)   // 2일치 학습 보상
-        assertEquals(100, Rarity.RARE.price)    // 7일치 학습 보상
-        assertEquals(500, Rarity.UNIQUE.price)  // 한정(유니크)
+        assertEquals(100, Rarity.COMMON.price)   // 2026-10-31 사용자 결정
+        assertEquals(300, Rarity.RARE.price)
+        assertEquals(1000, Rarity.UNIQUE.price)  // 한정(유니크)
         DECOR_ITEMS.forEach { assertEquals(it.rarity.price, it.price) }
         DECOR_ITEMS.filter { it.firstStage }.forEach { assertEquals(Rarity.COMMON, it.rarity) }
     }
@@ -97,14 +98,19 @@ class RoomRulesTest {
     fun limitedItemCounts() {
         val monthly = DECOR_ITEMS.count { it.sale is Sale.Month }
         val special = DECOR_ITEMS.count { it.sale is Sale.Day }
-        assertEquals(12, monthly)
+        // 월별 한정: 방 소품 12개 + 유니크 마스코트 소품 12개
+        assertEquals(24, monthly)
         assertEquals(3, special)
     }
 
     @Test
-    fun everyMonthHasOneLimitedItem() {
+    fun everyMonthHasOneRoomAndOneMascotLimitedItem() {
         val months = DECOR_ITEMS.mapNotNull { (it.sale as? Sale.Month)?.month }.toSet()
         assertEquals((1..12).toSet(), months)
+        for (k in listOf(DecorKind.ROOM, DecorKind.MASCOT)) {
+            val perMonth = DECOR_ITEMS.filter { it.kind == k }.mapNotNull { (it.sale as? Sale.Month)?.month }
+            assertEquals((1..12).toList(), perMonth.sorted())
+        }
     }
 
     @Test
@@ -156,8 +162,8 @@ class RoomRulesTest {
 
     @Test
     fun shopBuyRulesForDecor() {
-        assertEquals(BuyResult.NotEnoughCookies, buyItem("room_moon_lamp", 30, emptySet(), 29))
-        assertEquals(BuyResult.Bought, buyItem("room_moon_lamp", 30, emptySet(), 30))
+        assertEquals(BuyResult.NotEnoughCookies, buyItem("room_moon_lamp", 100, emptySet(), 99))
+        assertEquals(BuyResult.Bought, buyItem("room_moon_lamp", 100, emptySet(), 100))
         assertEquals(BuyResult.AlreadyOwned, buyItem("room_moon_lamp", 30, setOf("room_moon_lamp"), 500))
     }
 
@@ -175,9 +181,43 @@ class RoomRulesTest {
 
     @Test
     fun buyRules() {
-        val skin = ROOM_SKINS[0] // 나무 책상, 10쿠키
-        assertEquals(BuyResult.NotEnoughCookies, buySkin(skin, emptySet(), 9))
-        assertEquals(BuyResult.Bought, buySkin(skin, emptySet(), 10))
+        val skin = ROOM_SKINS[0] // 나무 책상, 100쿠키
+        assertEquals(100, skin.price)
+        assertEquals(BuyResult.NotEnoughCookies, buySkin(skin, emptySet(), 99))
+        assertEquals(BuyResult.Bought, buySkin(skin, emptySet(), 100))
         assertEquals(BuyResult.AlreadyOwned, buySkin(skin, setOf(skin.id), 100))
+    }
+
+    @Test
+    fun monthlySkinsCostUniqueAndSellOnlyInTheirMonth() {
+        val skins = ROOM_SKINS.filter { it.sale is Sale.Month }
+        assertEquals(36, skins.size)
+        skins.forEach { assertEquals(1000, it.price) }
+        val oct = skins.first { it.id == "desk_m10" }
+        assertTrue(isOnSale(oct.sale, java.time.LocalDate.of(2026, 10, 15)))
+        assertTrue(!isOnSale(oct.sale, java.time.LocalDate.of(2026, 11, 1)))
+    }
+
+    @Test
+    fun rareRotationWeeks() {
+        val start = java.time.LocalDate.of(2026, 11, 1)
+        assertEquals(0L, rotationWeek(start))
+        assertEquals(0L, rotationWeek(start.plusDays(6)))
+        assertEquals(1L, rotationWeek(start.plusDays(7)))
+        assertEquals(7, daysUntilRotation(start))
+        assertEquals(1, daysUntilRotation(start.plusDays(6)))
+        val order = listOf("a", "b", "c", "d", "e", "f", "g")
+        assertEquals(listOf("a", "b", "c"), weeklyPicks(order, 3, 0))
+        assertEquals(listOf("g"), weeklyPicks(order, 3, 2))
+        assertEquals(listOf("a", "b", "c"), weeklyPicks(order, 3, 3)) // 한 바퀴 돌면 처음으로
+    }
+
+    @Test
+    fun holidayOverlayPicksNearestInMonth() {
+        assertEquals(null, holidayOverlayId(java.time.LocalDate.of(2026, 11, 1)))
+        assertEquals("ov_christmas", holidayOverlayId(java.time.LocalDate.of(2026, 12, 3)))
+        assertEquals("ov_armedforces", holidayOverlayId(java.time.LocalDate.of(2026, 10, 1)))
+        assertEquals("ov_halloween", holidayOverlayId(java.time.LocalDate.of(2026, 10, 30)))
+        assertEquals("ov_chuseok", holidayOverlayId(java.time.LocalDate.of(2026, 9, 20)))
     }
 }

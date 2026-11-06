@@ -31,7 +31,7 @@ fun ItemGrid(items: List<ConductorItem>, chosen: ConductorItem?, onPick: (Conduc
                     ),
                     contentPadding = PaddingValues(horizontal = 4.dp, vertical = 6.dp)
                 ) {
-                    Text(item.icon + " " + item.label, textAlign = TextAlign.Center, style = MaterialTheme.typography.labelMedium)
+                    ItemLabel(item)
                 }
             }
             repeat(3 - rowItems.size) { Spacer(Modifier.weight(1f)) }

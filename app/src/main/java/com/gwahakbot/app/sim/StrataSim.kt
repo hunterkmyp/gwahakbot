@@ -1,6 +1,7 @@
 package com.gwahakbot.app.sim
 
 import androidx.compose.foundation.Canvas
+import com.gwahakbot.app.ui.EmojiText
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -120,8 +121,8 @@ fun StrataSim(fossilFocus: Boolean) {
         SEDIMENTS.forEachIndexed { idx, s -> Button(enabled = canAdd, onClick = { layers.add(idx) }) { Text(s.label) } }
     }
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        Button(enabled = layers.isNotEmpty() && pressKey == 0, onClick = { val top = layers.size - 1; if (top !in fossilAt) fossilAt.add(top) }) { Text("🐚 생물 묻기") }
-        Button(enabled = layers.size >= 2 && pressKey == 0, onClick = { pressKey += 1 }) { Text("⬇️ 눌러 굳히기") }
+        Button(enabled = layers.isNotEmpty() && pressKey == 0, onClick = { val top = layers.size - 1; if (top !in fossilAt) fossilAt.add(top) }) { EmojiText("🐚 생물 묻기") }
+        Button(enabled = layers.size >= 2 && pressKey == 0, onClick = { pressKey += 1 }) { EmojiText("⬇️ 눌러 굳히기") }
         Button(onClick = { layers.clear(); fossilAt.clear(); press = 0f; pressKey = 0; hardened = false }) { Text("처음으로") }
     }
 }

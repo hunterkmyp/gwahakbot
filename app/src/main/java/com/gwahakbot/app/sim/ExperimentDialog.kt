@@ -1,5 +1,7 @@
 package com.gwahakbot.app.sim
 
+import com.gwahakbot.app.ui.IconText
+
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -48,17 +50,17 @@ fun ExperimentDialog(spec: SimSpec, onDismiss: () -> Unit) {
     }
     Dialog(
         onDismissRequest = close,
-        properties = DialogProperties(usePlatformDefaultWidth = false)
+        properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)
     ) {
         Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
                     .systemBarsPadding()
-                    .padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 40.dp)
+                    .padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 76.dp)
             ) {
-                Text(
-                    "🔬 " + titleOf(spec),
+                IconText(
+                    "[exp] " + titleOf(spec),
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold
                 )
@@ -79,7 +81,7 @@ fun ExperimentDialog(spec: SimSpec, onDismiss: () -> Unit) {
                             colors = CardDefaults.cardColors(containerColor = Color(0xFFFFE0B2)),
                         ) {
                             Text(
-                                "👩‍🏫 " + warn,
+                                "선생님 당부: " + warn,
                                 modifier = Modifier.padding(12.dp),
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.Bold,
@@ -94,10 +96,11 @@ fun ExperimentDialog(spec: SimSpec, onDismiss: () -> Unit) {
                         Text(prediction.question, style = MaterialTheme.typography.bodyLarge)
                         Spacer(Modifier.height(12.dp))
                         order.forEach { i ->
-                            OutlinedButton(
+                            com.gwahakbot.app.ui.ChoiceCard(
+                                title = prediction.options[i],
+                                modifier = Modifier.padding(vertical = 4.dp),
                                 onClick = { picked = i; simStartedAt = System.currentTimeMillis() },
-                                modifier = Modifier.fillMaxWidth(),
-                            ) { Text(prediction.options[i]) }
+                            )
                         }
                         Spacer(Modifier.height(4.dp))
                         TextButton(onClick = { picked = -1; simStartedAt = System.currentTimeMillis() }) { Text("예상 건너뛰고 바로 해보기") }
@@ -105,8 +108,8 @@ fun ExperimentDialog(spec: SimSpec, onDismiss: () -> Unit) {
                         val p = picked ?: -1
                         if (p >= 0) {
                             Text(
-                                if (p == prediction.correctIndex) "🎉 내 예상: ${prediction.options[p]} → 맞았어요! 실험으로 확인해 봐요."
-                                else "🤔 내 예상: ${prediction.options[p]} → 실험으로 확인해 봐요!",
+                                if (p == prediction.correctIndex) "내 예상: ${prediction.options[p]} → 맞았어요! 실험으로 확인해 봐요."
+                                else "내 예상: ${prediction.options[p]} → 실험으로 확인해 봐요!",
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.Bold,
                             )
@@ -180,7 +183,7 @@ fun ExperimentDialog(spec: SimSpec, onDismiss: () -> Unit) {
                         Spacer(Modifier.height(16.dp))
                         Card(modifier = Modifier.fillMaxWidth()) {
                             Column(Modifier.padding(14.dp)) {
-                                Text("🧑‍🏫 선생님 노트: ${prediction.noteTitle}", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                                Text("선생님 노트: ${prediction.noteTitle}", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                                 Spacer(Modifier.height(6.dp))
                                 Text(prediction.note, style = MaterialTheme.typography.bodyMedium)
                             }
@@ -188,7 +191,12 @@ fun ExperimentDialog(spec: SimSpec, onDismiss: () -> Unit) {
                     }
                 }
                 Spacer(Modifier.height(12.dp))
-                Button(onClick = close, modifier = Modifier.fillMaxWidth()) { Text("문제로 돌아가기") }
+                Button(
+                    onClick = close,
+                    modifier = Modifier.fillMaxWidth().height(56.dp),
+                    shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp),
+                    colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = Color(0xFF2FBF71), contentColor = Color.White),
+                ) { Text("문제로 돌아가기", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold) }
             }
         }
     }

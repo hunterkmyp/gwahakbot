@@ -8,11 +8,11 @@ package com.gwahakbot.app.room
 
 enum class DecorKind { ROOM, MASCOT }
 
-/** 등급과 가격. 일반 2일치(30), 레어 7일치(100), 유니크(한정 판매, 500). */
+/** 등급과 가격(2026-10-31 사용자 결정). 일반 100, 레어 300, 유니크 1000(한정 판매). */
 enum class Rarity(val label: String, val price: Int) {
-    COMMON("일반", 30),
-    RARE("레어", 100),
-    UNIQUE("유니크", 500),
+    COMMON("일반", 100),
+    RARE("레어", 300),
+    UNIQUE("유니크", 1000),
 }
 
 /**
@@ -34,12 +34,13 @@ data class Decor(
 }
 
 /** 가구 위 한 칸에 올릴 수 있는 소품 수(제미나이 제안). */
-const val MAX_PER_SLOT = 3
+const val MAX_PER_SLOT = 1
 
 fun placeName(slot: Furniture?): String = when (slot) {
     Furniture.DESK -> "책상"
     Furniture.SHELF -> "선반"
     Furniture.LAB_TABLE -> "실험대"
+    Furniture.STUDY -> "책상"
     null -> "배경"
 }
 
@@ -56,8 +57,14 @@ private fun room(
     sale: Sale = Sale.Always,
 ) = Decor(id, DecorKind.ROOM, name, placeName(slot), rarity, slot, firstStage, sale)
 
-private fun mascot(id: String, name: String, place: String, rarity: Rarity, firstStage: Boolean = false) =
-    Decor(id, DecorKind.MASCOT, name, place, rarity, null, firstStage)
+private fun mascot(
+    id: String,
+    name: String,
+    place: String,
+    rarity: Rarity,
+    firstStage: Boolean = false,
+    sale: Sale = Sale.Always,
+) = Decor(id, DecorKind.MASCOT, name, place, rarity, null, firstStage, sale)
 
 val DECOR_ITEMS: List<Decor> = listOf(
     // ── 방 소품 (상시 판매) ──
@@ -92,7 +99,24 @@ val DECOR_ITEMS: List<Decor> = listOf(
     room("room_leaf_curtain", "나뭇잎 무늬 커튼", null, C),
     room("room_star_ceiling", "별빛 천장 조명", null, R),
 
-    // ── 한정 판매 (유니크 500쿠키). 월별: 그 달 한 달 동안만 판매 ──
+    // ── 방 소품 2차 15개 (2026-11-01 그림 완료) ──
+    room("room_pencil_cup", "연필 꽂이 컵", Furniture.DESK, C),
+    room("room_magnifier", "돋보기", Furniture.DESK, C),
+    room("room_compass", "나침반", Furniture.DESK, C),
+    room("room_lava_lamp", "용암 무드등", Furniture.DESK, R),
+    room("room_pendulum", "진자 장난감", Furniture.DESK, R),
+    room("room_book_stack", "과학책 쌓기", Furniture.SHELF, C),
+    room("room_crystal_jar", "광물 병", Furniture.SHELF, C),
+    room("room_plant_hanger", "식물 행잉 화분", Furniture.SHELF, R),
+    room("room_dino_egg", "공룡 알 장식", Furniture.SHELF, R),
+    room("room_paper_plane", "종이비행기", Furniture.SHELF, C),
+    room("room_wind_chime", "바람 종", Furniture.SHELF, C),
+    room("room_test_tube_rack", "시험관 꽂이", Furniture.LAB_TABLE, C),
+    room("room_beaker_bubble", "비커 방울", Furniture.LAB_TABLE, C),
+    room("room_solar_panel", "미니 태양광 패널", Furniture.LAB_TABLE, R),
+    room("room_snail_terrarium", "달팽이 테라리움", Furniture.LAB_TABLE, R),
+
+    // ── 한정 판매 (유니크 1000쿠키). 월별: 그 달 한 달 동안만 판매 ──
     room("lim_01", "새해 별자리 지구본", Furniture.DESK, U, sale = Sale.Month(1)),
     room("lim_02", "보글보글 핫팩 머그컵", Furniture.DESK, U, sale = Sale.Month(2)),
     room("lim_03", "몽글몽글 돋아난 새싹 화분", Furniture.SHELF, U, sale = Sale.Month(3)),
@@ -105,7 +129,7 @@ val DECOR_ITEMS: List<Decor> = listOf(
     room("lim_10", "빨갛게 익은 도토리 바구니", Furniture.SHELF, U, sale = Sale.Month(10)),
     room("lim_11", "폭신한 목도리 눈사람 인형", Furniture.SHELF, U, sale = Sale.Month(11)),
     room("lim_12", "반짝이는 크리스마스 트리 모형", Furniture.SHELF, U, sale = Sale.Month(12)),
-    // ── 특별한 날 한정 (그날 하루만 판매, 유니크 500쿠키) ──
+    // ── 특별한 날 한정 (그날 하루만 판매, 유니크 1000쿠키) ──
     room("day_0815", "무궁화 한 송이 장식", Furniture.SHELF, U, sale = Sale.Day(8, 15)),
     room("day_1001", "멋진 파일럿 헬멧 장식", Furniture.SHELF, U, sale = Sale.Day(10, 1)),
     room("day_1031", "싱긋 호박 주머니 전등", Furniture.DESK, U, sale = Sale.Day(10, 31)),
@@ -141,4 +165,18 @@ val DECOR_ITEMS: List<Decor> = listOf(
     mascot("mascot_ice_crown", "얼음 결정 왕관", "머리", R),
     mascot("mascot_flame_hat", "작은 불꽃 모자", "머리", R),
     mascot("mascot_fossil_necklace", "화석 목걸이", "목", C),
+
+    // ── 유니크 마스코트 소품 12개 (월별 한정, 1000쿠키, 머리·목만). 그림 파일 이름이 id ──
+    mascot("mascot_uniq_01_sunrise_cap", "해돋이 금빛 모자", "머리", U, sale = Sale.Month(1)),
+    mascot("mascot_uniq_02_snow_band", "눈꽃 머리띠", "머리", U, sale = Sale.Month(2)),
+    mascot("mascot_uniq_03_sprout_wreath", "새싹 화관", "머리", U, sale = Sale.Month(3)),
+    mascot("mascot_uniq_04_blossom_necklace", "벚꽃 목걸이", "목", U, sale = Sale.Month(4)),
+    mascot("mascot_uniq_05_rose_wreath", "장미 머리핀 화관", "머리", U, sale = Sale.Month(5)),
+    mascot("mascot_uniq_06_water_drop", "물방울 펜던트 목걸이", "목", U, sale = Sale.Month(6)),
+    mascot("mascot_uniq_07_firefly_cap", "반딧불 별 모자", "머리", U, sale = Sale.Month(7)),
+    mascot("mascot_uniq_08_sunflower_crown", "해바라기 왕관", "머리", U, sale = Sale.Month(8)),
+    mascot("mascot_uniq_09_moon_necklace", "하얀 달 목걸이", "목", U, sale = Sale.Month(9)),
+    mascot("mascot_uniq_10_maple_crown", "단풍 잎 왕관", "머리", U, sale = Sale.Month(10)),
+    mascot("mascot_uniq_11_knit_hat", "폭신 털모자", "머리", U, sale = Sale.Month(11)),
+    mascot("mascot_uniq_12_santa_bell_hat", "산타 방울 모자", "머리", U, sale = Sale.Month(12)),
 )

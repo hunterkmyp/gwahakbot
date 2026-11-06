@@ -1,9 +1,9 @@
 package com.gwahakbot.app.data
 
+import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.io.File
 
 // 단위 시험 8: 스테이지 쿠키 계산(처음 맞힌 문제, 스테이지 완료, 단원 완료) 확인.
 class StageScoringTest {
@@ -26,12 +26,13 @@ class StageScoringTest {
         assertEquals(8, award.total)
     }
 
+    // 결과 화면의 정답 개수와 같은 기준: 처음 고른 답이 맞은 문제만 센다. 틀렸다가 다시 맞힌 문제는 쿠키가 없다.
     @Test
-    fun a_question_fixed_in_the_retry_still_counts_once() {
+    fun a_question_fixed_in_the_retry_gives_no_cookie() {
         val a = listOf(Attempt("a", false), Attempt("b", true), Attempt("a", true))
         val award = score(a)
-        assertEquals(2, award.countOf("first_correct"))
-        assertEquals(7, award.total)
+        assertEquals(1, award.countOf("first_correct"))
+        assertEquals(6, award.total)
     }
 
     @Test

@@ -1,5 +1,8 @@
 package com.gwahakbot.app.ui
 
+import com.gwahakbot.app.R
+import com.gwahakbot.app.SoundManager
+
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -9,6 +12,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -16,6 +20,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -40,6 +49,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.gwahakbot.app.data.Attempt
 import com.gwahakbot.app.data.DialogueHistory
@@ -93,6 +103,11 @@ fun QuizScreen(
 
     val speaker = remember { Speaker(context) }
     DisposableEffect(speaker) { onDispose { speaker.shutdown() } }
+    // 문제 풀이 중에는 배경음악을 틀지 않는다(집중 방해 방지). 나갈 때 배경음은 MainActivity가 다시 튼다.
+    DisposableEffect(stageKey) {
+        SoundManager.stopBgm()
+        onDispose { }
+    }
     LaunchedEffect(flow.position, cardDone) { speaker.stop() }
     BackHandler(onBack = onClose)
 
@@ -112,7 +127,8 @@ fun QuizScreen(
     val progress = phaseDone.toFloat() / flow.phaseTotal
     // 다시 풀기에서는 실험 카드를 또 보여 주지 않는다.
     val onCardPage = hasExperimentCard(current.question) && !cardDone && !flow.inRetry
-    val canRead = showReadAloud || current.question.readAloud
+    // 마스코트 목소리: 모든 학년에서 읽어 주기 버튼을 보여 준다.
+    val canRead = true
 
     fun speak(text: String) {
         if (!speaker.speak(text, voice.pitch, voice.speed)) {
@@ -146,18 +162,38 @@ fun QuizScreen(
             .padding(horizontal = 20.dp, vertical = 16.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            TextButton(onClick = onClose) { Text("✕") }
+            androidx.compose.material3.IconButton(onClick = onClose) {
+                androidx.compose.foundation.Image(
+                    painter = androidx.compose.ui.res.painterResource(com.gwahakbot.app.R.drawable.ic_nav_close),
+                    contentDescription = "닫기", modifier = Modifier.size(28.dp)
+                )
+            }
             LinearProgressIndicator(
                 progress = { progress },
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.weight(1f).height(14.dp).clip(RoundedCornerShape(50)),
+                color = Color(0xFF2FBF71),
+                trackColor = MaterialTheme.colorScheme.surfaceVariant,
+                strokeCap = androidx.compose.ui.graphics.StrokeCap.Round
             )
             Spacer(Modifier.width(12.dp))
             Text(
-                "${flow.phaseIndex + 1}/${flow.phaseTotal}",
+                "$phaseDone/${flow.phaseTotal}",
                 style = MaterialTheme.typography.bodyMedium
             )
         }
         Spacer(Modifier.height(16.dp))
+
+        // 실험·실사 버튼은 문제 본문 안이 아니라 본문 아래 고정 줄에 둔다.
+        // 정답 결과 시트가 올라오면 본문이 줄어들어 본문 안의 버튼이 가려지기 때문이다.
+        val simSpec = remember(current.question.id) { SimRegistry.specFor(current.question) }
+        val photoContext = androidx.compose.ui.platform.LocalContext.current
+        val spaceKey = remember(current.question.id) {
+            spaceCardKeyFor(current.question.id) ?: RealPhotos.spaceKeyFor(photoContext, current.question.id)
+        }
+        val realPhotos = remember(current.question.id) { RealPhotos.filesFor(photoContext, current.question.id) }
+        var showSim by remember(stageKey, flow.position) { mutableStateOf(false) }
+        var showReal by remember(stageKey, flow.position) { mutableStateOf(false) }
+        var showPhoto by remember(stageKey, flow.position) { mutableStateOf(false) }
 
         Column(
             modifier = Modifier
@@ -172,8 +208,8 @@ fun QuizScreen(
                 )
             } else {
                 if (flow.inRetry) {
-                    Text(
-                        "🔁 틀린 문제를 한 번 더 풀어 봐요",
+                    IconText(
+                        "[replay] 틀린 문제를 한 번 더 풀어 봐요",
                         style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.Bold,
                         color = wrongLine
@@ -187,37 +223,16 @@ fun QuizScreen(
                 )
                 if (canRead) {
                     Spacer(Modifier.height(12.dp))
-                    OutlinedButton(onClick = { speak(readAloudText(current)) }) { Text("🔊 읽어 주기") }
+                    ReadAloudButton(onClick = { speak(readAloudText(current)) })
                 }
                 Spacer(Modifier.height(16.dp))
                 QuestionImage(current.question.id)
                 PrepItemsPanel(current.question.id)
-                // 이 문제에 맞는 미니 실험이 있으면 "실험해 보기" 버튼을 보여 준다.
-                val simSpec = remember(current.question.id) { SimRegistry.specFor(current.question) }
-                if (simSpec != null) {
-                    var showSim by remember(stageKey, flow.position) { mutableStateOf(false) }
-                    Spacer(Modifier.height(8.dp))
-                    OutlinedButton(
-                        onClick = { showSim = true },
-                        modifier = Modifier.fillMaxWidth()
-                    ) { Text("🔬 실험해 보기") }
-                    if (showSim) ExperimentDialog(spec = simSpec, onDismiss = { showSim = false })
-                }
-                // 정답을 확인한 뒤에만 보여 준다 (사진 제목이 정답을 알려 주지 않도록).
-                val spaceKey = remember(current.question.id) { spaceCardKeyFor(current.question.id) }
-                if (spaceKey != null && checked) {
-                    var showPhoto by remember(stageKey, flow.position) { mutableStateOf(false) }
-                    Spacer(Modifier.height(8.dp))
-                    OutlinedButton(
-                        onClick = { showPhoto = true },
-                        modifier = Modifier.fillMaxWidth()
-                    ) { Text("🔭 실제 사진 보기") }
-                    if (showPhoto) SpaceCardDialog(key = spaceKey, onDismiss = { showPhoto = false })
-                }
                 Spacer(Modifier.height(16.dp))
 
                 current.choices.forEachIndexed { i, text ->
                     ChoiceRow(
+                        index = i,
                         text = text,
                         isSelected = selected == i,
                         checked = checked,
@@ -227,6 +242,19 @@ fun QuizScreen(
                     Spacer(Modifier.height(10.dp))
                 }
             }
+        }
+
+        // 본문 아래 고정 버튼 줄: 실험(항상), 실사·실제 사진(정답 확인 뒤). 색을 달리해 눈에 띄게 한다.
+        if (!onCardPage && (simSpec != null || (checked && (realPhotos.isNotEmpty() || spaceKey != null)))) {
+            Spacer(Modifier.height(8.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                if (simSpec != null) ActionButton("실험해 보기", Color(0xFF00897B), R.drawable.ic_btn_experiment) { showSim = true }
+                if (checked && realPhotos.isNotEmpty()) ActionButton("실사 보기", Color(0xFF1E63C6), R.drawable.ic_btn_photo) { showReal = true }
+                if (checked && spaceKey != null) ActionButton("실제 사진 보기", Color(0xFFD9541E), R.drawable.ic_subject_space) { showPhoto = true }
+            }
+            if (showSim && simSpec != null) ExperimentDialog(spec = simSpec, onDismiss = { showSim = false })
+            if (showReal) PhotoDialog("실제 사진", realPhotos) { showReal = false }
+            if (showPhoto && spaceKey != null) SpaceCardDialog(key = spaceKey, onDismiss = { showPhoto = false })
         }
 
         Spacer(Modifier.height(12.dp))
@@ -261,6 +289,7 @@ fun QuizScreen(
                         line = history.pick(mascotId, category, dialogue[category].orEmpty())
                         flow = flow.record(right)
                         checked = true
+                        SoundManager.play(if (right) SoundManager.Sfx.CORRECT else SoundManager.Sfx.WRONG)
                     }
                 },
                 enabled = onCardPage || selected != null,
@@ -269,6 +298,38 @@ fun QuizScreen(
                 Text(if (onCardPage) "문제 풀기" else "확인")
             }
         }
+    }
+}
+
+// 본문 아래 고정 버튼 줄의 큰 색 버튼 (가로 한 줄을 나눠 쓴다).
+@Composable
+private fun RowScope.ActionButton(text: String, color: Color, icon: Int, onClick: () -> Unit) {
+    Button(
+        onClick = onClick,
+        modifier = Modifier.weight(1f).height(60.dp),
+        shape = RoundedCornerShape(14.dp),
+        colors = ButtonDefaults.buttonColors(containerColor = color, contentColor = Color.White),
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 8.dp, vertical = 4.dp),
+    ) {
+        IconChip(icon, 38.dp)
+        Spacer(Modifier.width(6.dp))
+        Text(
+            text,
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.Start,
+            maxLines = 2,
+        )
+    }
+}
+
+// 소리 내어 읽기 버튼 (스피커 아이콘)
+@Composable
+private fun ReadAloudButton(onClick: () -> Unit) {
+    OutlinedButton(onClick = onClick) {
+        IconChip(R.drawable.ic_btn_speaker, 30.dp)
+        Spacer(Modifier.width(8.dp))
+        Text("읽어 주기")
     }
 }
 
@@ -298,12 +359,22 @@ private fun ResultPanel(
             .background(fill)
             .padding(16.dp)
     ) {
-        Text(
-            if (right) "정답이에요!" else "아쉬워요",
-            style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.Bold,
-            color = accent
-        )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            androidx.compose.foundation.Image(
+                painter = androidx.compose.ui.res.painterResource(
+                    if (right) com.gwahakbot.app.R.drawable.ic_mark_correct else com.gwahakbot.app.R.drawable.ic_mark_wrong
+                ),
+                contentDescription = null,
+                modifier = Modifier.size(34.dp)
+            )
+            Spacer(Modifier.width(8.dp))
+            Text(
+                if (right) "정답이에요!" else "아쉬워요",
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+                color = accent
+            )
+        }
         Spacer(Modifier.height(8.dp))
         Row(verticalAlignment = Alignment.Top) {
             MascotAvatar(
@@ -352,7 +423,7 @@ private fun ResultPanel(
         }
         Spacer(Modifier.height(8.dp))
         TextButton(onClick = { reportOpen = true }, enabled = !reported) {
-            Text(if (reported) "🚩 신고했어요" else "🚩 문제 신고", color = dark)
+            IconText(if (reported) "[report] 신고했어요" else "[report] 문제 신고", color = dark)
         }
         Button(
             onClick = onNext,
@@ -392,8 +463,16 @@ private fun ResultPanel(
 private fun ExperimentCardPage(q: Question, showRead: Boolean, onRead: () -> Unit) {
     val method = q.method ?: return
     Row(verticalAlignment = Alignment.CenterVertically) {
+        androidx.compose.foundation.Image(
+            painter = androidx.compose.ui.res.painterResource(
+                if (isLookOnly(q)) com.gwahakbot.app.R.drawable.ic_icon_search else com.gwahakbot.app.R.drawable.ic_btn_experiment
+            ),
+            contentDescription = null,
+            modifier = Modifier.size(32.dp)
+        )
+        Spacer(Modifier.width(8.dp))
         Text(
-            if (isLookOnly(q)) "👀 눈으로 보는 실험" else "🔬 실험 카드",
+            if (isLookOnly(q)) "눈으로 보는 실험" else "실험 카드",
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold
         )
@@ -418,7 +497,7 @@ private fun ExperimentCardPage(q: Question, showRead: Boolean, onRead: () -> Uni
     Text(q.question, style = MaterialTheme.typography.bodyLarge)
     if (showRead) {
         Spacer(Modifier.height(12.dp))
-        OutlinedButton(onClick = onRead) { Text("🔊 읽어 주기") }
+        ReadAloudButton(onClick = onRead)
     }
     Spacer(Modifier.height(12.dp))
     QuestionImage(q.id)
@@ -446,7 +525,7 @@ private fun ExperimentCardPage(q: Question, showRead: Boolean, onRead: () -> Uni
                 .background(safetyFill)
                 .padding(12.dp)
         ) {
-            Text("⚠ 안전", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = Color(0xFF202020))
+            IconText("[warn] 안전", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = Color(0xFF202020))
             Spacer(Modifier.height(2.dp))
             Text(method.safety, style = MaterialTheme.typography.bodyMedium, color = Color(0xFF202020))
         }
@@ -455,32 +534,75 @@ private fun ExperimentCardPage(q: Question, showRead: Boolean, onRead: () -> Uni
 
 @Composable
 private fun ChoiceRow(
+    index: Int,
     text: String,
     isSelected: Boolean,
     checked: Boolean,
     isCorrectChoice: Boolean,
     onClick: () -> Unit
 ) {
-    val colors = MaterialTheme.colorScheme
-    val (fill, line) = when {
-        checked && isCorrectChoice -> correctFill to correctLine
-        checked && isSelected -> wrongFill to wrongLine
-        isSelected -> colors.primaryContainer to colors.primary
-        else -> colors.surfaceVariant to colors.surfaceVariant
+    // 라이트·다크 모두에서 보이도록 칸 배경, 테두리, 글자색을 각각 정한다.
+    // (이전에는 선택 전 칸의 배경과 테두리가 같은 색이고, 다크 모드에서 연한 정답·오답 배경 위에
+    //  밝은 글자가 올라가 읽기 어려웠다.)
+    val dark = isSystemInDarkTheme()
+    val textMain = if (dark) Color(0xFFF3F4F6) else Color(0xFF1F2937)
+    val primary = MaterialTheme.colorScheme.primary
+    data class Look(val fill: Color, val line: Color, val width: Int, val text: Color, val badge: Color, val mark: String)
+    val look = when {
+        checked && isCorrectChoice -> Look(
+            if (dark) Color(0xFF12432A) else correctFill, correctLine, 3,
+            if (dark) Color.White else Color(0xFF0F3D1E), correctLine, "✓"
+        )
+        checked && isSelected -> Look(
+            if (dark) Color(0xFF4A1D1F) else wrongFill, wrongLine, 3,
+            if (dark) Color.White else Color(0xFF5A1414), wrongLine, "✗"
+        )
+        isSelected -> Look(
+            if (dark) Color(0xFF173A6B) else Color(0xFFE6F0FE), primary, 3,
+            if (dark) Color.White else Color(0xFF0A3F94), primary, (index + 1).toString()
+        )
+        else -> Look(
+            if (dark) Color(0xFF1F2B3D) else Color.White,
+            if (dark) Color(0xFF4A5B75) else Color(0xFFB8C2D1), 2,
+            textMain, if (dark) Color(0xFF3A4A60) else Color(0xFF8A96A8), (index + 1).toString()
+        )
     }
-    val shape = RoundedCornerShape(14.dp)
+    val dim = checked && !isCorrectChoice && !isSelected
+    val shape = RoundedCornerShape(16.dp)
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .heightIn(min = 64.dp)
+            .alpha(if (dim) 0.55f else 1f)
             .clip(shape)
-            .background(fill)
-            .border(2.dp, line, shape)
+            .background(look.fill)
+            .border(look.width.dp, look.line, shape)
             .clickable(enabled = !checked, onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 14.dp),
+            .padding(horizontal = 14.dp, vertical = 12.dp),
         horizontalArrangement = Arrangement.Start,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(text, style = MaterialTheme.typography.bodyLarge)
+        // 번호(또는 ✓, ✗) 동그라미
+        Box(
+            modifier = Modifier.size(34.dp).clip(CircleShape).background(look.badge),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                look.mark,
+                color = if (isSelected && !checked) MaterialTheme.colorScheme.onPrimary else Color.White,
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Bold
+            )
+        }
+        Spacer(Modifier.width(12.dp))
+        Text(
+            text,
+            color = look.text,
+            fontSize = 18.sp,
+            lineHeight = 26.sp,
+            fontWeight = if (isSelected || (checked && isCorrectChoice)) FontWeight.Bold else FontWeight.Medium,
+            modifier = Modifier.weight(1f)
+        )
     }
 }
 

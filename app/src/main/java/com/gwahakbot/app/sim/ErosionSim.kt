@@ -1,6 +1,7 @@
 package com.gwahakbot.app.sim
 
 import androidx.compose.foundation.Canvas
+import com.gwahakbot.app.ui.EmojiText
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -140,5 +141,5 @@ fun ErosionSim(askWhere: Boolean) {
         style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold
     )
     Spacer(Modifier.height(8.dp))
-    Button(enabled = runs == 0 || t >= 1f, onClick = { runs += 1 }) { Text("💧 물 흘려보내기") }
+    Button(enabled = runs == 0 || t >= 1f, onClick = { runs += 1 }) { EmojiText("💧 물 흘려보내기") }
 }

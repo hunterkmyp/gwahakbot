@@ -1,6 +1,7 @@
 package com.gwahakbot.app.sim
 
 import androidx.compose.foundation.Canvas
+import com.gwahakbot.app.ui.EmojiText
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -85,7 +86,7 @@ private fun LensFocus() {
         style = MaterialTheme.typography.titleMedium,
         fontWeight = FontWeight.Bold
     )
-    Text("⚠ 돋보기로 해를 직접 보거나 사람·동물에게 햇빛을 모으면 위험해요.", style = MaterialTheme.typography.bodyMedium)
+    EmojiText("⚠ 돋보기로 해를 직접 보거나 사람·동물에게 햇빛을 모으면 위험해요.", style = MaterialTheme.typography.bodyMedium)
     Spacer(Modifier.height(8.dp))
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         dists.forEachIndexed { i, (_, label) -> FilterChip(selected = pick == i, onClick = { pick = i }, label = { Text(label) }) }

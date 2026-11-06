@@ -1,6 +1,7 @@
 package com.gwahakbot.app.sim
 
 import androidx.compose.foundation.Canvas
+import com.gwahakbot.app.ui.EmojiText
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -50,5 +51,5 @@ fun MeltMassSim() {
     Text("무게: 100 g (변하지 않음)", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
     if (melted) Text(meltMassText(), style = MaterialTheme.typography.bodyLarge)
     Spacer(Modifier.height(8.dp))
-    Button(onClick = { melted = !melted }) { Text(if (melted) "다시 얼리기" else "🧊 녹이기") }
+    Button(onClick = { melted = !melted }) { EmojiText(if (melted) "다시 얼리기" else "🧊 녹이기") }
 }

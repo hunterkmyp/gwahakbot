@@ -9,10 +9,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Slider
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -23,11 +26,15 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.gwahakbot.app.SoundManager
 import com.gwahakbot.app.data.GradeInfo
+import java.time.LocalDate
+import java.time.YearMonth
 
 // 프로필 탭: 내 정보, 학년 바꾸기, 알림 시간, 기록 내보내기/불러오기, 문제 신고 내보내기.
 @Composable
@@ -36,6 +43,7 @@ fun ProfileScreen(
     grades: List<GradeInfo>,
     currentCode: String?,
     studyDays: Int,
+    stamps: Set<String> = emptySet(),
     cookies: Int,
     reminderTime: String,
     message: String?,
@@ -56,6 +64,7 @@ fun ProfileScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .statusBarsPadding()
             .verticalScroll(rememberScrollState())
             .padding(16.dp)
     ) {
@@ -75,10 +84,15 @@ fun ProfileScreen(
             )
             Text(currentName, style = MaterialTheme.typography.bodyLarge)
             Spacer(Modifier.height(6.dp))
-            Text("📅 공부한 날 ${studyDays}일   🍪 쿠키 $cookies", style = MaterialTheme.typography.bodyLarge)
+            StatRow(studyDays, cookies)
         }
 
         Spacer(Modifier.height(20.dp))
+        SectionTitle("출석")
+        val today = remember { LocalDate.now() }
+        var month by remember { mutableStateOf(YearMonth.from(today)) }
+        AttendanceCalendar(stamps = stamps, today = today, month = month, onMonthChange = { month = it })
+        Spacer(Modifier.height(12.dp))
         SectionTitle("공부 설정")
         OutlinedButton(onClick = { gradeDialog = true }, modifier = Modifier.fillMaxWidth()) {
             Text("학년 바꾸기 (지금: $currentName)")
@@ -87,6 +101,38 @@ fun ProfileScreen(
         OutlinedButton(onClick = { timeDialog = true }, modifier = Modifier.fillMaxWidth()) {
             Text("복습 알림 시간: $reminderTime")
         }
+
+        Spacer(Modifier.height(20.dp))
+        SectionTitle("소리 설정")
+        var sfxOn by remember { mutableStateOf(SoundManager.sfxOn) }
+        var bgmOn by remember { mutableStateOf(SoundManager.bgmOn) }
+        var bgmVolume by remember { mutableStateOf(SoundManager.volume) }
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Text("효과음", modifier = Modifier.weight(1f))
+            Switch(checked = sfxOn, onCheckedChange = {
+                sfxOn = it
+                SoundManager.sfxOn = it
+            })
+        }
+        Spacer(Modifier.height(4.dp))
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Text("배경음", modifier = Modifier.weight(1f))
+            Switch(checked = bgmOn, onCheckedChange = {
+                bgmOn = it
+                SoundManager.bgmOn = it
+            })
+        }
+        Spacer(Modifier.height(4.dp))
+        Text("배경음 크기", style = MaterialTheme.typography.bodyMedium)
+        Slider(
+            value = bgmVolume,
+            onValueChange = {
+                bgmVolume = it
+                SoundManager.volume = it
+            },
+            valueRange = 0f..1f,
+            modifier = Modifier.fillMaxWidth()
+        )
 
         Spacer(Modifier.height(20.dp))
         SectionTitle("기록 옮기기")
@@ -113,8 +159,13 @@ fun ProfileScreen(
             Spacer(Modifier.height(16.dp))
             Text(message, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
         }
+        Spacer(Modifier.height(20.dp))
+        SectionTitle("정보")
+        var photoCredits by remember { mutableStateOf(false) }
+        OutlinedButton(onClick = { photoCredits = true }, modifier = Modifier.fillMaxWidth()) { Text("사진 출처") }
+        if (photoCredits) PhotoAttributionDialog { photoCredits = false }
         Spacer(Modifier.height(24.dp))
-        Text("과학봇 0.1.0", style = MaterialTheme.typography.bodySmall)
+        Text("실험콩 0.1.0", style = MaterialTheme.typography.bodySmall)
     }
 
     if (gradeDialog) {
