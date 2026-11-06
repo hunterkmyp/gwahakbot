@@ -1,0 +1,1274 @@
+{
+  ".claude/settings.json": {
+    "mtime": 1793112834.201605,
+    "seen": 1793113516.4272604,
+    "ast_hash": "40c09c2ebb1a8286f7213d39c03c9894",
+    "semantic_hash": "40c09c2ebb1a8286f7213d39c03c9894"
+  },
+  "app/build.gradle.kts": {
+    "mtime": 1793110231.5650227,
+    "seen": 1793113516.4272604,
+    "ast_hash": "5f07d68fa872502f4e49b2d1690dad9e",
+    "semantic_hash": "5f07d68fa872502f4e49b2d1690dad9e"
+  },
+  "app/schemas/com.gwahakbot.app.data.db.GwahakDatabase/1.json": {
+    "mtime": 1793110231.566023,
+    "seen": 1793113516.4272604,
+    "ast_hash": "f8d6b33896218380b28b1b23e39e5d9c",
+    "semantic_hash": "f8d6b33896218380b28b1b23e39e5d9c"
+  },
+  "app/src/main/assets/data/app_config.json": {
+    "mtime": 1793110869.6453948,
+    "seen": 1793113516.4272604,
+    "ast_hash": "19172aba2789891d970d1cdc2a9d2781",
+    "semantic_hash": "19172aba2789891d970d1cdc2a9d2781"
+  },
+  "app/src/main/assets/data/characters.json": {
+    "mtime": 1793110869.656945,
+    "seen": 1793113516.4272604,
+    "ast_hash": "567e602f5cff66a4ed47884cea93633a",
+    "semantic_hash": "567e602f5cff66a4ed47884cea93633a"
+  },
+  "app/src/main/assets/data/curriculum_map.json": {
+    "mtime": 1793110869.6579852,
+    "seen": 1793113516.4272604,
+    "ast_hash": "85958bbc368d0d63e29c620d656e9fec",
+    "semantic_hash": "85958bbc368d0d63e29c620d656e9fec"
+  },
+  "app/src/main/assets/data/dialogue.json": {
+    "mtime": 1793110869.65935,
+    "seen": 1793113516.4272604,
+    "ast_hash": "5cde28da9604c65a378649b9d5acc968",
+    "semantic_hash": "5cde28da9604c65a378649b9d5acc968"
+  },
+  "app/src/main/assets/data/questions/E34.json": {
+    "mtime": 1793110869.6613522,
+    "seen": 1793113516.4272604,
+    "ast_hash": "5eb3fd0956349061fdd2f28d6e5da32b",
+    "semantic_hash": "5eb3fd0956349061fdd2f28d6e5da32b"
+  },
+  "app/src/main/assets/data/questions/E56.json": {
+    "mtime": 1793110869.6633532,
+    "seen": 1793113516.4272604,
+    "ast_hash": "09f6c925b0071b151132d591131fd08d",
+    "semantic_hash": "09f6c925b0071b151132d591131fd08d"
+  },
+  "app/src/main/assets/data/questions/K.json": {
+    "mtime": 1793110869.6643548,
+    "seen": 1793113516.4272604,
+    "ast_hash": "eecaaf5961adf36f2cfb20e96cb166af",
+    "semantic_hash": "eecaaf5961adf36f2cfb20e96cb166af"
+  },
+  "app/src/main/assets/data/questions/P12.json": {
+    "mtime": 1793110869.6653557,
+    "seen": 1793113516.4272604,
+    "ast_hash": "ded707632eea9a7fab345023d517898b",
+    "semantic_hash": "ded707632eea9a7fab345023d517898b"
+  },
+  "app/src/main/assets/question_items.json": {
+    "mtime": 1793110232.296023,
+    "seen": 1793113516.4272604,
+    "ast_hash": "15ccece123477b9191cdd83a94fe3faa",
+    "semantic_hash": "15ccece123477b9191cdd83a94fe3faa"
+  },
+  "app/src/main/assets/space/credits.json": {
+    "mtime": 1793111822.1624444,
+    "seen": 1793113516.4272604,
+    "ast_hash": "fb996b6e7b9bf531fe34da791481cee1",
+    "semantic_hash": "fb996b6e7b9bf531fe34da791481cee1"
+  },
+  "app/src/main/assets/space_quiz.json": {
+    "mtime": 1793110232.314022,
+    "seen": 1793113516.4272604,
+    "ast_hash": "a5822ea2b57da608823b074d2319803a",
+    "semantic_hash": "a5822ea2b57da608823b074d2319803a"
+  },
+  "app/src/main/java/com/gwahakbot/app/MainActivity.kt": {
+    "mtime": 1793110232.315025,
+    "seen": 1793113516.4272604,
+    "ast_hash": "a5633b1a95f73ca78c91a4f48e65401b",
+    "semantic_hash": "a5633b1a95f73ca78c91a4f48e65401b"
+  },
+  "app/src/main/java/com/gwahakbot/app/Reminder.kt": {
+    "mtime": 1793110232.3160257,
+    "seen": 1793113516.4272604,
+    "ast_hash": "24f784bca458a24c54998879c684a837",
+    "semantic_hash": "24f784bca458a24c54998879c684a837"
+  },
+  "app/src/main/java/com/gwahakbot/app/data/Backup.kt": {
+    "mtime": 1793110232.3160257,
+    "seen": 1793113516.4272604,
+    "ast_hash": "0323ebbe78fa3cb0732eadaa5249ea06",
+    "semantic_hash": "0323ebbe78fa3cb0732eadaa5249ea06"
+  },
+  "app/src/main/java/com/gwahakbot/app/data/DialogueHistory.kt": {
+    "mtime": 1793110232.3160257,
+    "seen": 1793113516.4272604,
+    "ast_hash": "dbce75ecfe46d9aafaf51a4fa04cd14b",
+    "semantic_hash": "dbce75ecfe46d9aafaf51a4fa04cd14b"
+  },
+  "app/src/main/java/com/gwahakbot/app/data/ExperimentCard.kt": {
+    "mtime": 1793110232.3170266,
+    "seen": 1793113516.4272604,
+    "ast_hash": "cb71f38b1c1b65c016cab8674a6abccc",
+    "semantic_hash": "cb71f38b1c1b65c016cab8674a6abccc"
+  },
+  "app/src/main/java/com/gwahakbot/app/data/FriendSeed.kt": {
+    "mtime": 1793110232.3170266,
+    "seen": 1793113516.4272604,
+    "ast_hash": "8f116af3c513c8245ad3c4136329b699",
+    "semantic_hash": "8f116af3c513c8245ad3c4136329b699"
+  },
+  "app/src/main/java/com/gwahakbot/app/data/GameData.kt": {
+    "mtime": 1793110232.3170266,
+    "seen": 1793113516.4272604,
+    "ast_hash": "ae9e2b6d4f4cf19d5cafa9bd7843a470",
+    "semantic_hash": "ae9e2b6d4f4cf19d5cafa9bd7843a470"
+  },
+  "app/src/main/java/com/gwahakbot/app/data/KnownQuestions.kt": {
+    "mtime": 1793110232.3170266,
+    "seen": 1793113516.4272604,
+    "ast_hash": "f1e2b92ea0ad175fee21f5aab0ec3c8a",
+    "semantic_hash": "f1e2b92ea0ad175fee21f5aab0ec3c8a"
+  },
+  "app/src/main/java/com/gwahakbot/app/data/PracticePick.kt": {
+    "mtime": 1793110232.318027,
+    "seen": 1793113516.4272604,
+    "ast_hash": "e07513a6c14f6feea2ba3e00520179c9",
+    "semantic_hash": "e07513a6c14f6feea2ba3e00520179c9"
+  },
+  "app/src/main/java/com/gwahakbot/app/data/ProfileStore.kt": {
+    "mtime": 1793110232.318027,
+    "seen": 1793113516.4272604,
+    "ast_hash": "4096bbf466ff8d474991ba8260409380",
+    "semantic_hash": "4096bbf466ff8d474991ba8260409380"
+  },
+  "app/src/main/java/com/gwahakbot/app/data/ProgressRepository.kt": {
+    "mtime": 1793110232.318027,
+    "seen": 1793113516.4272604,
+    "ast_hash": "98b9eb80fe3386e8dc35556672fd668d",
+    "semantic_hash": "98b9eb80fe3386e8dc35556672fd668d"
+  },
+  "app/src/main/java/com/gwahakbot/app/data/QuizLogic.kt": {
+    "mtime": 1793110232.3190286,
+    "seen": 1793113516.4272604,
+    "ast_hash": "17752a674eb4038ae905e6d85d22f570",
+    "semantic_hash": "17752a674eb4038ae905e6d85d22f570"
+  },
+  "app/src/main/java/com/gwahakbot/app/data/ReminderTime.kt": {
+    "mtime": 1793110232.3190286,
+    "seen": 1793113516.4272604,
+    "ast_hash": "7c0f784be6b2f1e96dc16191bd4f58f0",
+    "semantic_hash": "7c0f784be6b2f1e96dc16191bd4f58f0"
+  },
+  "app/src/main/java/com/gwahakbot/app/data/ReviewSchedule.kt": {
+    "mtime": 1793110232.3190286,
+    "seen": 1793113516.4272604,
+    "ast_hash": "4d89f88f369d3bec38127db2e3697d43",
+    "semantic_hash": "4d89f88f369d3bec38127db2e3697d43"
+  },
+  "app/src/main/java/com/gwahakbot/app/data/StageFlow.kt": {
+    "mtime": 1793110232.3190286,
+    "seen": 1793113516.4272604,
+    "ast_hash": "c897abc7b572911c0762c517e58a7ae4",
+    "semantic_hash": "c897abc7b572911c0762c517e58a7ae4"
+  },
+  "app/src/main/java/com/gwahakbot/app/data/StageMap.kt": {
+    "mtime": 1793110232.3200295,
+    "seen": 1793113516.4272604,
+    "ast_hash": "51319db81ea09b2ce39c87209c751277",
+    "semantic_hash": "51319db81ea09b2ce39c87209c751277"
+  },
+  "app/src/main/java/com/gwahakbot/app/data/StageScoring.kt": {
+    "mtime": 1793110232.3200295,
+    "seen": 1793113516.4272604,
+    "ast_hash": "111cde71521b9e45e4d4948f3676177e",
+    "semantic_hash": "111cde71521b9e45e4d4948f3676177e"
+  },
+  "app/src/main/java/com/gwahakbot/app/data/StudyDays.kt": {
+    "mtime": 1793110232.3200295,
+    "seen": 1793113516.4272604,
+    "ast_hash": "9758261d73ef948f9ecc40f05afccc9d",
+    "semantic_hash": "9758261d73ef948f9ecc40f05afccc9d"
+  },
+  "app/src/main/java/com/gwahakbot/app/data/WeeklyRanking.kt": {
+    "mtime": 1793110232.3210306,
+    "seen": 1793113516.4272604,
+    "ast_hash": "be1e833bebc59fca40f698eb2b1dd693",
+    "semantic_hash": "be1e833bebc59fca40f698eb2b1dd693"
+  },
+  "app/src/main/java/com/gwahakbot/app/data/db/Daos.kt": {
+    "mtime": 1793110232.3215353,
+    "seen": 1793113516.4272604,
+    "ast_hash": "6feccaeefc2f99b1a6229204901e8954",
+    "semantic_hash": "6feccaeefc2f99b1a6229204901e8954"
+  },
+  "app/src/main/java/com/gwahakbot/app/data/db/Entities.kt": {
+    "mtime": 1793110232.3215353,
+    "seen": 1793113516.4272604,
+    "ast_hash": "ede01b12d75be7289a8f9ed9c7a4edd3",
+    "semantic_hash": "ede01b12d75be7289a8f9ed9c7a4edd3"
+  },
+  "app/src/main/java/com/gwahakbot/app/data/db/GwahakDatabase.kt": {
+    "mtime": 1793110232.3215353,
+    "seen": 1793113516.4272604,
+    "ast_hash": "e29a0d67fd03877d4477abb073767198",
+    "semantic_hash": "e29a0d67fd03877d4477abb073767198"
+  },
+  "app/src/main/java/com/gwahakbot/app/room/RoomDecor.kt": {
+    "mtime": 1793110232.3225393,
+    "seen": 1793113516.4272604,
+    "ast_hash": "a97b0837295a29768e5728e859849f0c",
+    "semantic_hash": "a97b0837295a29768e5728e859849f0c"
+  },
+  "app/src/main/java/com/gwahakbot/app/room/RoomEvents.kt": {
+    "mtime": 1793110232.3225393,
+    "seen": 1793113516.4272604,
+    "ast_hash": "733065a1692fef6132f2551b287b7065",
+    "semantic_hash": "733065a1692fef6132f2551b287b7065"
+  },
+  "app/src/main/java/com/gwahakbot/app/room/RoomRules.kt": {
+    "mtime": 1793110232.3225393,
+    "seen": 1793113516.4272604,
+    "ast_hash": "031b9ae0aa08e98513288c5df08d9afd",
+    "semantic_hash": "031b9ae0aa08e98513288c5df08d9afd"
+  },
+  "app/src/main/java/com/gwahakbot/app/room/RoomScreen.kt": {
+    "mtime": 1793111087.363,
+    "seen": 1793113516.4272604,
+    "ast_hash": "eed2e7f15a6bc2558e0b5bde4211e493",
+    "semantic_hash": "eed2e7f15a6bc2558e0b5bde4211e493"
+  },
+  "app/src/main/java/com/gwahakbot/app/room/RoomStore.kt": {
+    "mtime": 1793110232.3235521,
+    "seen": 1793113516.4272604,
+    "ast_hash": "98ba8401e2b41e1ce7516e8cb772e965",
+    "semantic_hash": "98ba8401e2b41e1ce7516e8cb772e965"
+  },
+  "app/src/main/java/com/gwahakbot/app/room/RoomTopicMap.kt": {
+    "mtime": 1793110232.3235521,
+    "seen": 1793113516.4272604,
+    "ast_hash": "3fd74cade6340f7550f936c4c2126e4a",
+    "semantic_hash": "3fd74cade6340f7550f936c4c2126e4a"
+  },
+  "app/src/main/java/com/gwahakbot/app/room/ShopScreen.kt": {
+    "mtime": 1793110232.3245516,
+    "seen": 1793113516.4272604,
+    "ast_hash": "3f0592ba24b8e854e954c2215453e72a",
+    "semantic_hash": "3f0592ba24b8e854e954c2215453e72a"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/AirSim.kt": {
+    "mtime": 1793110232.3245516,
+    "seen": 1793113516.4272604,
+    "ast_hash": "b82865a82f3ee052878ef9c016190e41",
+    "semantic_hash": "b82865a82f3ee052878ef9c016190e41"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/BreathSim.kt": {
+    "mtime": 1793110232.325554,
+    "seen": 1793113516.4272604,
+    "ast_hash": "698d56cb711284550b11db88436f671b",
+    "semantic_hash": "698d56cb711284550b11db88436f671b"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/CandleSim.kt": {
+    "mtime": 1793110232.325554,
+    "seen": 1793113516.4272604,
+    "ast_hash": "71e09515c6fd3918b2f6bedfaa437396",
+    "semantic_hash": "71e09515c6fd3918b2f6bedfaa437396"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/CelerySim.kt": {
+    "mtime": 1793110232.325554,
+    "seen": 1793113516.4272604,
+    "ast_hash": "bdd6c1e9f08b6493d68ea35cdb2ea079",
+    "semantic_hash": "bdd6c1e9f08b6493d68ea35cdb2ea079"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/CircuitSim.kt": {
+    "mtime": 1793110232.326554,
+    "seen": 1793113516.4272604,
+    "ast_hash": "ef9f7863d7f77d6116ac9ddc6a9615cc",
+    "semantic_hash": "ef9f7863d7f77d6116ac9ddc6a9615cc"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/CloudSim.kt": {
+    "mtime": 1793110232.326554,
+    "seen": 1793113516.4272604,
+    "ast_hash": "9a46d0eb9e4403547fc93e100643be62",
+    "semantic_hash": "9a46d0eb9e4403547fc93e100643be62"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/CombustionSim.kt": {
+    "mtime": 1793110232.326554,
+    "seen": 1793113516.4272604,
+    "ast_hash": "4ba55adfee1d42514a821c8661892cd9",
+    "semantic_hash": "4ba55adfee1d42514a821c8661892cd9"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/CondensationSim.kt": {
+    "mtime": 1793110232.326554,
+    "seen": 1793113516.4272604,
+    "ast_hash": "03b392169c3917a18358768607d6793f",
+    "semantic_hash": "03b392169c3917a18358768607d6793f"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/ConductorSim.kt": {
+    "mtime": 1793110232.3275557,
+    "seen": 1793113516.4272604,
+    "ast_hash": "fa02a5a6cf084df5c415e215093b14b3",
+    "semantic_hash": "fa02a5a6cf084df5c415e215093b14b3"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/ConvectionSim.kt": {
+    "mtime": 1793110232.3275557,
+    "seen": 1793113516.4272604,
+    "ast_hash": "e2ca37f0a4ec28949c736ad10e2ccafa",
+    "semantic_hash": "e2ca37f0a4ec28949c736ad10e2ccafa"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/DewSim.kt": {
+    "mtime": 1793110232.3275557,
+    "seen": 1793113516.4272604,
+    "ast_hash": "2a4a3c52ae05ce2b090dd54c0e2e711d",
+    "semantic_hash": "2a4a3c52ae05ce2b090dd54c0e2e711d"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/DissolveSim.kt": {
+    "mtime": 1793110232.3285565,
+    "seen": 1793113516.4272604,
+    "ast_hash": "3de50d087c2c86b42330edc71d1ceebf",
+    "semantic_hash": "3de50d087c2c86b42330edc71d1ceebf"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/EchoSim.kt": {
+    "mtime": 1793110232.3285565,
+    "seen": 1793113516.4272604,
+    "ast_hash": "1112eab89e677371c699e8d84c675efb",
+    "semantic_hash": "1112eab89e677371c699e8d84c675efb"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/ElectromagnetSim.kt": {
+    "mtime": 1793110232.3285565,
+    "seen": 1793113516.4272604,
+    "ast_hash": "9e1ceaeb2c9ce03b99e02b75ae1c4e15",
+    "semantic_hash": "9e1ceaeb2c9ce03b99e02b75ae1c4e15"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/EnergySim.kt": {
+    "mtime": 1793110232.3285565,
+    "seen": 1793113516.4272604,
+    "ast_hash": "7b670eb6b82448b5abae51e607fd47f7",
+    "semantic_hash": "7b670eb6b82448b5abae51e607fd47f7"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/ErosionSim.kt": {
+    "mtime": 1793110232.3285565,
+    "seen": 1793113516.4272604,
+    "ast_hash": "e85d58e78e5a3c48a10c5a9ad2dbba75",
+    "semantic_hash": "e85d58e78e5a3c48a10c5a9ad2dbba75"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/EvaporationSim.kt": {
+    "mtime": 1793110232.3295572,
+    "seen": 1793113516.4272604,
+    "ast_hash": "9e7f07812caad0c40d89402d9d295792",
+    "semantic_hash": "9e7f07812caad0c40d89402d9d295792"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/ExperimentDialog.kt": {
+    "mtime": 1793110232.3295572,
+    "seen": 1793113516.4272604,
+    "ast_hash": "201bcb3b934da1352c63329f412beac8",
+    "semantic_hash": "201bcb3b934da1352c63329f412beac8"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/FallSim.kt": {
+    "mtime": 1793110232.3295572,
+    "seen": 1793113516.4272604,
+    "ast_hash": "f34ea294ae949b5f1b3c4dfb2b59f983",
+    "semantic_hash": "f34ea294ae949b5f1b3c4dfb2b59f983"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/FilingsSim.kt": {
+    "mtime": 1793110232.3295572,
+    "seen": 1793113516.4272604,
+    "ast_hash": "96e16800b20102c41aa90505fe725c5a",
+    "semantic_hash": "96e16800b20102c41aa90505fe725c5a"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/FloatSim.kt": {
+    "mtime": 1793110232.3295572,
+    "seen": 1793113516.4272604,
+    "ast_hash": "877f96c12dd88963ad4d5c4913597638",
+    "semantic_hash": "877f96c12dd88963ad4d5c4913597638"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/FoodChainSim.kt": {
+    "mtime": 1793110232.331061,
+    "seen": 1793113516.4272604,
+    "ast_hash": "61079cb4ed899fd1888d1f78f6e4403e",
+    "semantic_hash": "61079cb4ed899fd1888d1f78f6e4403e"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/FreezeSim.kt": {
+    "mtime": 1793110232.331061,
+    "seen": 1793113516.4272604,
+    "ast_hash": "d9bc6a7f5e236dbce5c2bc0068a7a417",
+    "semantic_hash": "d9bc6a7f5e236dbce5c2bc0068a7a417"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/FrictionSim.kt": {
+    "mtime": 1793110232.331061,
+    "seen": 1793113516.4272604,
+    "ast_hash": "75714ae053b163ae5b4dfa9c0f890488",
+    "semantic_hash": "75714ae053b163ae5b4dfa9c0f890488"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/GerminationCondSim.kt": {
+    "mtime": 1793110232.331061,
+    "seen": 1793113516.4272604,
+    "ast_hash": "c79aaf985b3fba8bdaff34af3f7b4655",
+    "semantic_hash": "c79aaf985b3fba8bdaff34af3f7b4655"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/GerminationSim.kt": {
+    "mtime": 1793110232.331061,
+    "seen": 1793113516.4272604,
+    "ast_hash": "dc80a8290dc64ff12f82b64f1b35152c",
+    "semantic_hash": "dc80a8290dc64ff12f82b64f1b35152c"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/HeatSim.kt": {
+    "mtime": 1793110232.331061,
+    "seen": 1793113516.4272604,
+    "ast_hash": "4ffd7037096d7209566bf879443c6894",
+    "semantic_hash": "4ffd7037096d7209566bf879443c6894"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/IceSim.kt": {
+    "mtime": 1793110232.33258,
+    "seen": 1793113516.4272604,
+    "ast_hash": "0bf0593f0d4dc98e005fb8e50cdc6b18",
+    "semantic_hash": "0bf0593f0d4dc98e005fb8e50cdc6b18"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/IndicatorSim.kt": {
+    "mtime": 1793110232.33258,
+    "seen": 1793113516.4272604,
+    "ast_hash": "838e48b01bff2e33e369961b2f0fd2f8",
+    "semantic_hash": "838e48b01bff2e33e369961b2f0fd2f8"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/ItemGrid.kt": {
+    "mtime": 1793110232.33258,
+    "seen": 1793113516.4272604,
+    "ast_hash": "a839eb94af198d6403848b88b3d22faa",
+    "semantic_hash": "a839eb94af198d6403848b88b3d22faa"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/LabProgress.kt": {
+    "mtime": 1793110232.3335953,
+    "seen": 1793113516.4272604,
+    "ast_hash": "5d32c9dfa7e932d371b87d816e28b1a4",
+    "semantic_hash": "5d32c9dfa7e932d371b87d816e28b1a4"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/LabScreen.kt": {
+    "mtime": 1793110232.3335953,
+    "seen": 1793113516.4272604,
+    "ast_hash": "fc9ee7ae0dceede52ae5ac60ac652639",
+    "semantic_hash": "fc9ee7ae0dceede52ae5ac60ac652639"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/LensSim.kt": {
+    "mtime": 1793110232.3335953,
+    "seen": 1793113516.4272604,
+    "ast_hash": "a45b94e05747e9c6ab60cf8b0a609d1c",
+    "semantic_hash": "a45b94e05747e9c6ab60cf8b0a609d1c"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/MagnetPoleSim.kt": {
+    "mtime": 1793110232.334596,
+    "seen": 1793113516.4272604,
+    "ast_hash": "e3ee8a52876cf2b35fc903cd6bfa591b",
+    "semantic_hash": "e3ee8a52876cf2b35fc903cd6bfa591b"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/MagnetSim.kt": {
+    "mtime": 1793110232.334596,
+    "seen": 1793113516.4272604,
+    "ast_hash": "28ac9263bcb650ed9831cf425946c22b",
+    "semantic_hash": "28ac9263bcb650ed9831cf425946c22b"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/MeltMassSim.kt": {
+    "mtime": 1793110232.334596,
+    "seen": 1793113516.4272604,
+    "ast_hash": "b0dce2d0b0f6eee0974e799baeb97cec",
+    "semantic_hash": "b0dce2d0b0f6eee0974e799baeb97cec"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/MirrorSim.kt": {
+    "mtime": 1793110232.334596,
+    "seen": 1793113516.4272604,
+    "ast_hash": "7bb677171d18c2643978749957bb502c",
+    "semantic_hash": "7bb677171d18c2643978749957bb502c"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/MoonSim.kt": {
+    "mtime": 1793110232.3355968,
+    "seen": 1793113516.4272604,
+    "ast_hash": "693c3fc8602c3eb6511154f283ae9902",
+    "semantic_hash": "693c3fc8602c3eb6511154f283ae9902"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/PhotosynthesisSim.kt": {
+    "mtime": 1793110232.3355968,
+    "seen": 1793113516.4272604,
+    "ast_hash": "59533e7230de6e86eefb4e00a92cfab1",
+    "semantic_hash": "59533e7230de6e86eefb4e00a92cfab1"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/Prediction.kt": {
+    "mtime": 1793110232.3355968,
+    "seen": 1793113516.4272604,
+    "ast_hash": "68ece6802c70a4d29c627dc06fefa7f8",
+    "semantic_hash": "68ece6802c70a4d29c627dc06fefa7f8"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/PrismSim.kt": {
+    "mtime": 1793110232.3365974,
+    "seen": 1793113516.4272604,
+    "ast_hash": "cf38d584bd01c8ed1a4171f8c3eabd23",
+    "semantic_hash": "cf38d584bd01c8ed1a4171f8c3eabd23"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/QuakeSim.kt": {
+    "mtime": 1793110232.3365974,
+    "seen": 1793113516.4272604,
+    "ast_hash": "d8d6b834f1c11edf2e382f1d0d1affa6",
+    "semantic_hash": "d8d6b834f1c11edf2e382f1d0d1affa6"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/RampSim.kt": {
+    "mtime": 1793110232.3365974,
+    "seen": 1793113516.4272604,
+    "ast_hash": "e9a598b0d8f5a7a6b5a9bb553137e8fb",
+    "semantic_hash": "e9a598b0d8f5a7a6b5a9bb553137e8fb"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/RockSim.kt": {
+    "mtime": 1793110232.3365974,
+    "seen": 1793113516.4272604,
+    "ast_hash": "a21bb46be7b19674720717bd4fd1a909",
+    "semantic_hash": "a21bb46be7b19674720717bd4fd1a909"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/RotationSim.kt": {
+    "mtime": 1793110232.3375983,
+    "seen": 1793113516.4272604,
+    "ast_hash": "cd0fb9f085140f7c93ad8acf542c937a",
+    "semantic_hash": "cd0fb9f085140f7c93ad8acf542c937a"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/SaturationSim.kt": {
+    "mtime": 1793110232.3375983,
+    "seen": 1793113516.4272604,
+    "ast_hash": "bd24df261d2d7f481d594fdcb533c979",
+    "semantic_hash": "bd24df261d2d7f481d594fdcb533c979"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/SeasonSim.kt": {
+    "mtime": 1793110232.3375983,
+    "seen": 1793113516.4272604,
+    "ast_hash": "d7c042e6c4c83d11bf1ea5108a697c8d",
+    "semantic_hash": "d7c042e6c4c83d11bf1ea5108a697c8d"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/SeesawSim.kt": {
+    "mtime": 1793110232.3375983,
+    "seen": 1793113516.4272604,
+    "ast_hash": "8dbca427b012525e3fbde61e355adbe2",
+    "semantic_hash": "8dbca427b012525e3fbde61e355adbe2"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/SeparationSim.kt": {
+    "mtime": 1793110232.338599,
+    "seen": 1793113516.4272604,
+    "ast_hash": "f7cbcd9572b6a8ab1fb9ed4a2021b0ee",
+    "semantic_hash": "f7cbcd9572b6a8ab1fb9ed4a2021b0ee"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/ShadowSim.kt": {
+    "mtime": 1793110232.338599,
+    "seen": 1793113516.4272604,
+    "ast_hash": "dd8716658cdeae4944f91447d5ee7481",
+    "semantic_hash": "dd8716658cdeae4944f91447d5ee7481"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/SimRegistry.kt": {
+    "mtime": 1793110232.338599,
+    "seen": 1793113516.4272604,
+    "ast_hash": "a86f0485111379a055694fd3ad9ac94e",
+    "semantic_hash": "a86f0485111379a055694fd3ad9ac94e"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/SoundSim.kt": {
+    "mtime": 1793110232.3395994,
+    "seen": 1793113516.4272604,
+    "ast_hash": "d65bc746bbbf04440516af610039403b",
+    "semantic_hash": "d65bc746bbbf04440516af610039403b"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/SpeedSim.kt": {
+    "mtime": 1793110232.3395994,
+    "seen": 1793113516.4272604,
+    "ast_hash": "29dc33a8be9d7bd0cc64d5c2cc27bb2b",
+    "semantic_hash": "29dc33a8be9d7bd0cc64d5c2cc27bb2b"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/SpringSim.kt": {
+    "mtime": 1793110232.3395994,
+    "seen": 1793113516.4272604,
+    "ast_hash": "4f3565643c54eb94fbf9beed4c2da132",
+    "semantic_hash": "4f3565643c54eb94fbf9beed4c2da132"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/StateSim.kt": {
+    "mtime": 1793110232.3411553,
+    "seen": 1793113516.4272604,
+    "ast_hash": "f436a6a337da3ac8b0eff9856dfa0a2a",
+    "semantic_hash": "f436a6a337da3ac8b0eff9856dfa0a2a"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/StrataSim.kt": {
+    "mtime": 1793110232.3411553,
+    "seen": 1793113516.4272604,
+    "ast_hash": "1b327e8ba6be76f64653d831744fcc8e",
+    "semantic_hash": "1b327e8ba6be76f64653d831744fcc8e"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/SunPaperSim.kt": {
+    "mtime": 1793110232.3411553,
+    "seen": 1793113516.4272604,
+    "ast_hash": "38d1fbcaaaaa650a175dcb13d476e962",
+    "semantic_hash": "38d1fbcaaaaa650a175dcb13d476e962"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/ThermometerSim.kt": {
+    "mtime": 1793110232.3411553,
+    "seen": 1793113516.4272604,
+    "ast_hash": "6c7cf0a88c309c9514792dcef36123a1",
+    "semantic_hash": "6c7cf0a88c309c9514792dcef36123a1"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/TiltSim.kt": {
+    "mtime": 1793110232.3426585,
+    "seen": 1793113516.4272604,
+    "ast_hash": "6bf80c2418734aec223b159f571804f5",
+    "semantic_hash": "6bf80c2418734aec223b159f571804f5"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/VinylSim.kt": {
+    "mtime": 1793110232.3426585,
+    "seen": 1793113516.4272604,
+    "ast_hash": "7ae7be0de82f6dbba8c6c24fa3384852",
+    "semantic_hash": "7ae7be0de82f6dbba8c6c24fa3384852"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/VolcanoSim.kt": {
+    "mtime": 1793110232.3426585,
+    "seen": 1793113516.4272604,
+    "ast_hash": "0aeb8785af0bf84f0c4e230b135bd946",
+    "semantic_hash": "0aeb8785af0bf84f0c4e230b135bd946"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/WaterAbsorbSim.kt": {
+    "mtime": 1793110232.3426585,
+    "seen": 1793113516.4272604,
+    "ast_hash": "1e998a8fafaba2f36ecd08b779d8a924",
+    "semantic_hash": "1e998a8fafaba2f36ecd08b779d8a924"
+  },
+  "app/src/main/java/com/gwahakbot/app/sim/WaterCycleSim.kt": {
+    "mtime": 1793110232.3440204,
+    "seen": 1793113516.4272604,
+    "ast_hash": "92aedc2f3cb74380bd2dd52b56f8c706",
+    "semantic_hash": "92aedc2f3cb74380bd2dd52b56f8c706"
+  },
+  "app/src/main/java/com/gwahakbot/app/space/SpaceCards.kt": {
+    "mtime": 1793110232.3440204,
+    "seen": 1793113516.4272604,
+    "ast_hash": "4c514bb795ed31a6a329cf0d7c7bc24d",
+    "semantic_hash": "4c514bb795ed31a6a329cf0d7c7bc24d"
+  },
+  "app/src/main/java/com/gwahakbot/app/space/SpaceLinks.kt": {
+    "mtime": 1793110232.3440204,
+    "seen": 1793113516.4272604,
+    "ast_hash": "f7ea349ba1bdf86aeb665f532fbf10bf",
+    "semantic_hash": "f7ea349ba1bdf86aeb665f532fbf10bf"
+  },
+  "app/src/main/java/com/gwahakbot/app/space/SpaceQuiz.kt": {
+    "mtime": 1793110232.345023,
+    "seen": 1793113516.4272604,
+    "ast_hash": "deb3d423400726ae909aab357dd3421b",
+    "semantic_hash": "deb3d423400726ae909aab357dd3421b"
+  },
+  "app/src/main/java/com/gwahakbot/app/space/SpaceQuizProgress.kt": {
+    "mtime": 1793110232.345023,
+    "seen": 1793113516.4272604,
+    "ast_hash": "d140dc991d8aa91dcb3c3ab11e797569",
+    "semantic_hash": "d140dc991d8aa91dcb3c3ab11e797569"
+  },
+  "app/src/main/java/com/gwahakbot/app/space/SpaceScreen.kt": {
+    "mtime": 1793110232.345023,
+    "seen": 1793113516.4272604,
+    "ast_hash": "62e1d3292fdbe964752f6f625f44ab6d",
+    "semantic_hash": "62e1d3292fdbe964752f6f625f44ab6d"
+  },
+  "app/src/main/java/com/gwahakbot/app/ui/CollectionScreen.kt": {
+    "mtime": 1793110232.3460238,
+    "seen": 1793113516.4272604,
+    "ast_hash": "a98e8ed311247af0a5be3ffa0b890505",
+    "semantic_hash": "a98e8ed311247af0a5be3ffa0b890505"
+  },
+  "app/src/main/java/com/gwahakbot/app/ui/MascotAvatar.kt": {
+    "mtime": 1793110232.3460238,
+    "seen": 1793113516.4272604,
+    "ast_hash": "134a3fe1b34312d8b29608c5923c2ebd",
+    "semantic_hash": "134a3fe1b34312d8b29608c5923c2ebd"
+  },
+  "app/src/main/java/com/gwahakbot/app/ui/OnboardingScreen.kt": {
+    "mtime": 1793110232.3460238,
+    "seen": 1793113516.4272604,
+    "ast_hash": "7c0ac6dfffbb3883382ffa5ebb150634",
+    "semantic_hash": "7c0ac6dfffbb3883382ffa5ebb150634"
+  },
+  "app/src/main/java/com/gwahakbot/app/ui/PlaceholderScreen.kt": {
+    "mtime": 1793110232.3460238,
+    "seen": 1793113516.4272604,
+    "ast_hash": "fe179d050a58ea21252165d12c5d1f0e",
+    "semantic_hash": "fe179d050a58ea21252165d12c5d1f0e"
+  },
+  "app/src/main/java/com/gwahakbot/app/ui/PrepItems.kt": {
+    "mtime": 1793110232.3470254,
+    "seen": 1793113516.4272604,
+    "ast_hash": "e4d10d2a3132ac6e98d15a59df86026b",
+    "semantic_hash": "e4d10d2a3132ac6e98d15a59df86026b"
+  },
+  "app/src/main/java/com/gwahakbot/app/ui/ProfileScreen.kt": {
+    "mtime": 1793110232.3470254,
+    "seen": 1793113516.4272604,
+    "ast_hash": "bb132cc4c449cc67d02ca4b045c65e7c",
+    "semantic_hash": "bb132cc4c449cc67d02ca4b045c65e7c"
+  },
+  "app/src/main/java/com/gwahakbot/app/ui/QuestionImage.kt": {
+    "mtime": 1793110232.3470254,
+    "seen": 1793113516.4272604,
+    "ast_hash": "05c1fa57ab0baee462c48a501ec00cee",
+    "semantic_hash": "05c1fa57ab0baee462c48a501ec00cee"
+  },
+  "app/src/main/java/com/gwahakbot/app/ui/QuizScreen.kt": {
+    "mtime": 1793110232.3480256,
+    "seen": 1793113516.4272604,
+    "ast_hash": "235e80611e05d78c52387a81ecf92a1c",
+    "semantic_hash": "235e80611e05d78c52387a81ecf92a1c"
+  },
+  "app/src/main/java/com/gwahakbot/app/ui/ReviewScreens.kt": {
+    "mtime": 1793110232.3480256,
+    "seen": 1793113516.4272604,
+    "ast_hash": "689642c03f69b1f4cab2e2d59cf1c479",
+    "semantic_hash": "689642c03f69b1f4cab2e2d59cf1c479"
+  },
+  "app/src/main/java/com/gwahakbot/app/ui/Speaker.kt": {
+    "mtime": 1793110232.3480256,
+    "seen": 1793113516.4272604,
+    "ast_hash": "d1200d215c1cbf2b37b99f7e356dbb25",
+    "semantic_hash": "d1200d215c1cbf2b37b99f7e356dbb25"
+  },
+  "app/src/main/java/com/gwahakbot/app/ui/StageClearScreen.kt": {
+    "mtime": 1793110232.3490255,
+    "seen": 1793113516.4272604,
+    "ast_hash": "11c01ee0e37a897c560b2d41e61f9286",
+    "semantic_hash": "11c01ee0e37a897c560b2d41e61f9286"
+  },
+  "app/src/main/java/com/gwahakbot/app/ui/StageMapScreen.kt": {
+    "mtime": 1793110232.3490255,
+    "seen": 1793113516.4272604,
+    "ast_hash": "30fb2fe0b84e0b13995fe045dc9a2174",
+    "semantic_hash": "30fb2fe0b84e0b13995fe045dc9a2174"
+  },
+  "app/src/main/java/com/gwahakbot/app/ui/WeeklyRankCard.kt": {
+    "mtime": 1793110232.3490255,
+    "seen": 1793113516.4272604,
+    "ast_hash": "fcbada98619ac89e65c561109e593935",
+    "semantic_hash": "fcbada98619ac89e65c561109e593935"
+  },
+  "app/src/test/java/com/gwahakbot/app/data/BackupTest.kt": {
+    "mtime": 1793110232.3515325,
+    "seen": 1793113516.4272604,
+    "ast_hash": "200f907dfd11de92b2e8f05fe53d9b23",
+    "semantic_hash": "200f907dfd11de92b2e8f05fe53d9b23"
+  },
+  "app/src/test/java/com/gwahakbot/app/data/DialogueHistoryTest.kt": {
+    "mtime": 1793110232.3525364,
+    "seen": 1793113516.4272604,
+    "ast_hash": "28d5bde443f4d5e5f31cc6f748dbb723",
+    "semantic_hash": "28d5bde443f4d5e5f31cc6f748dbb723"
+  },
+  "app/src/test/java/com/gwahakbot/app/data/ExperimentCardTest.kt": {
+    "mtime": 1793110232.3525364,
+    "seen": 1793113516.4272604,
+    "ast_hash": "c5afdf3e8a9d0e914f7af3b3aa0294a2",
+    "semantic_hash": "c5afdf3e8a9d0e914f7af3b3aa0294a2"
+  },
+  "app/src/test/java/com/gwahakbot/app/data/FriendSeedTest.kt": {
+    "mtime": 1793110232.3525364,
+    "seen": 1793113516.4272604,
+    "ast_hash": "d788de9fd60a6ccdc68c660ba66d52e9",
+    "semantic_hash": "d788de9fd60a6ccdc68c660ba66d52e9"
+  },
+  "app/src/test/java/com/gwahakbot/app/data/GameDataTest.kt": {
+    "mtime": 1793110232.3525364,
+    "seen": 1793113516.4272604,
+    "ast_hash": "ea09547779bea9e7b3578ae96fb267a8",
+    "semantic_hash": "ea09547779bea9e7b3578ae96fb267a8"
+  },
+  "app/src/test/java/com/gwahakbot/app/data/KnownQuestionsTest.kt": {
+    "mtime": 1793110232.353551,
+    "seen": 1793113516.4272604,
+    "ast_hash": "3e30908f29965c447703f6ad57c7356d",
+    "semantic_hash": "3e30908f29965c447703f6ad57c7356d"
+  },
+  "app/src/test/java/com/gwahakbot/app/data/PracticePickTest.kt": {
+    "mtime": 1793110232.353551,
+    "seen": 1793113516.4272604,
+    "ast_hash": "e30a25523b625e9588e85ce9e0b0463a",
+    "semantic_hash": "e30a25523b625e9588e85ce9e0b0463a"
+  },
+  "app/src/test/java/com/gwahakbot/app/data/QuizLogicTest.kt": {
+    "mtime": 1793110232.353551,
+    "seen": 1793113516.4272604,
+    "ast_hash": "e5b3889164fe3476536deccfe3bedf7b",
+    "semantic_hash": "e5b3889164fe3476536deccfe3bedf7b"
+  },
+  "app/src/test/java/com/gwahakbot/app/data/ReminderTimeTest.kt": {
+    "mtime": 1793110232.353551,
+    "seen": 1793113516.4272604,
+    "ast_hash": "28df2aca7c1a20b01e0ec0d071e280b8",
+    "semantic_hash": "28df2aca7c1a20b01e0ec0d071e280b8"
+  },
+  "app/src/test/java/com/gwahakbot/app/data/ReviewScheduleTest.kt": {
+    "mtime": 1793110232.3545506,
+    "seen": 1793113516.4272604,
+    "ast_hash": "380956f3d3d367de6aa638c243d92216",
+    "semantic_hash": "380956f3d3d367de6aa638c243d92216"
+  },
+  "app/src/test/java/com/gwahakbot/app/data/StageFlowTest.kt": {
+    "mtime": 1793110232.3545506,
+    "seen": 1793113516.4272604,
+    "ast_hash": "63743f28827e1a79bb95daa65d07f159",
+    "semantic_hash": "63743f28827e1a79bb95daa65d07f159"
+  },
+  "app/src/test/java/com/gwahakbot/app/data/StageMapTest.kt": {
+    "mtime": 1793110232.3545506,
+    "seen": 1793113516.4272604,
+    "ast_hash": "c7e27427e8d866ccd833e4e65115a7dc",
+    "semantic_hash": "c7e27427e8d866ccd833e4e65115a7dc"
+  },
+  "app/src/test/java/com/gwahakbot/app/data/StageScoringTest.kt": {
+    "mtime": 1793110232.3545506,
+    "seen": 1793113516.4272604,
+    "ast_hash": "eec6c53bfc56fa65f3e14cca34303c7b",
+    "semantic_hash": "eec6c53bfc56fa65f3e14cca34303c7b"
+  },
+  "app/src/test/java/com/gwahakbot/app/data/StudyDaysTest.kt": {
+    "mtime": 1793110232.3555522,
+    "seen": 1793113516.4272604,
+    "ast_hash": "2746369d82809184a0bf1eb1ec62fd7f",
+    "semantic_hash": "2746369d82809184a0bf1eb1ec62fd7f"
+  },
+  "app/src/test/java/com/gwahakbot/app/data/WeeklyRankingTest.kt": {
+    "mtime": 1793110232.3555522,
+    "seen": 1793113516.4272604,
+    "ast_hash": "36b4b71286e3f9f45f2872db95fc5f53",
+    "semantic_hash": "36b4b71286e3f9f45f2872db95fc5f53"
+  },
+  "app/src/test/java/com/gwahakbot/app/room/RoomRulesTest.kt": {
+    "mtime": 1793110232.3565533,
+    "seen": 1793113516.4272604,
+    "ast_hash": "ceb63c963ad72381274b34ee249d67b0",
+    "semantic_hash": "ceb63c963ad72381274b34ee249d67b0"
+  },
+  "app/src/test/java/com/gwahakbot/app/sim/SimRegistryTest.kt": {
+    "mtime": 1793110232.3565533,
+    "seen": 1793113516.4272604,
+    "ast_hash": "6098d58705828203ace756180a5d2f9d",
+    "semantic_hash": "6098d58705828203ace756180a5d2f9d"
+  },
+  "app/src/test/java/com/gwahakbot/app/space/SpaceLinksTest.kt": {
+    "mtime": 1793110232.3575547,
+    "seen": 1793113516.4272604,
+    "ast_hash": "b2cf48a38e5e80f22ea6271f92c3d7ff",
+    "semantic_hash": "b2cf48a38e5e80f22ea6271f92c3d7ff"
+  },
+  "app/src/test/java/com/gwahakbot/app/space/SpaceQuizTest.kt": {
+    "mtime": 1793110232.3575547,
+    "seen": 1793113516.4272604,
+    "ast_hash": "47b8e7d2cd79ce941853557c797fbc8c",
+    "semantic_hash": "47b8e7d2cd79ce941853557c797fbc8c"
+  },
+  "app/src/test/java/com/gwahakbot/app/ui/PrepItemsTest.kt": {
+    "mtime": 1793110232.3575547,
+    "seen": 1793113516.4272604,
+    "ast_hash": "581f8394f94f7b82f7ed15f1eaf5b52d",
+    "semantic_hash": "581f8394f94f7b82f7ed15f1eaf5b52d"
+  },
+  "build.gradle.kts": {
+    "mtime": 1793110232.3575547,
+    "seen": 1793113516.4272604,
+    "ast_hash": "f5de9616c554e9aa75073170b3ef090f",
+    "semantic_hash": "f5de9616c554e9aa75073170b3ef090f"
+  },
+  "data/app_config.json": {
+    "mtime": 1793110232.3585548,
+    "seen": 1793113516.4272604,
+    "ast_hash": "19172aba2789891d970d1cdc2a9d2781",
+    "semantic_hash": "19172aba2789891d970d1cdc2a9d2781"
+  },
+  "data/characters.json": {
+    "mtime": 1793110232.3585548,
+    "seen": 1793113516.4272604,
+    "ast_hash": "567e602f5cff66a4ed47884cea93633a",
+    "semantic_hash": "567e602f5cff66a4ed47884cea93633a"
+  },
+  "data/curriculum_map.json": {
+    "mtime": 1793110232.3595555,
+    "seen": 1793113516.4272604,
+    "ast_hash": "85958bbc368d0d63e29c620d656e9fec",
+    "semantic_hash": "85958bbc368d0d63e29c620d656e9fec"
+  },
+  "data/dialogue.json": {
+    "mtime": 1793110232.3595555,
+    "seen": 1793113516.4272604,
+    "ast_hash": "5cde28da9604c65a378649b9d5acc968",
+    "semantic_hash": "5cde28da9604c65a378649b9d5acc968"
+  },
+  "data/id_registry.json": {
+    "mtime": 1793110232.3610604,
+    "seen": 1793113516.4272604,
+    "ast_hash": "3c686e5f3aff6ce246f0e23474e8c690",
+    "semantic_hash": "3c686e5f3aff6ce246f0e23474e8c690"
+  },
+  "data/questions/E34.json": {
+    "mtime": 1793110232.3635912,
+    "seen": 1793113516.4272604,
+    "ast_hash": "5eb3fd0956349061fdd2f28d6e5da32b",
+    "semantic_hash": "5eb3fd0956349061fdd2f28d6e5da32b"
+  },
+  "data/questions/E56.json": {
+    "mtime": 1793110232.3645916,
+    "seen": 1793113516.4272604,
+    "ast_hash": "09f6c925b0071b151132d591131fd08d",
+    "semantic_hash": "09f6c925b0071b151132d591131fd08d"
+  },
+  "data/questions/K.json": {
+    "mtime": 1793110232.3655925,
+    "seen": 1793113516.4272604,
+    "ast_hash": "eecaaf5961adf36f2cfb20e96cb166af",
+    "semantic_hash": "eecaaf5961adf36f2cfb20e96cb166af"
+  },
+  "data/questions/P12.json": {
+    "mtime": 1793110232.3665934,
+    "seen": 1793113516.4272604,
+    "ast_hash": "ded707632eea9a7fab345023d517898b",
+    "semantic_hash": "ded707632eea9a7fab345023d517898b"
+  },
+  "gradlew": {
+    "mtime": 1793110232.371099,
+    "seen": 1793113516.4272604,
+    "ast_hash": "343bf72f71043b4da467584bfb1d13cc",
+    "semantic_hash": "343bf72f71043b4da467584bfb1d13cc"
+  },
+  "settings.gradle.kts": {
+    "mtime": 1793110232.371099,
+    "seen": 1793113516.4272604,
+    "ast_hash": "135fc4589dcee96acc72e8574e42c2b2",
+    "semantic_hash": "135fc4589dcee96acc72e8574e42c2b2"
+  },
+  "space_manifest.json": {
+    "mtime": 1793110232.372702,
+    "seen": 1793113516.4272604,
+    "ast_hash": "b12a3bc3b2bf2ce8f74b50d756523a59",
+    "semantic_hash": "b12a3bc3b2bf2ce8f74b50d756523a59"
+  },
+  "space_preview/credits.json": {
+    "mtime": 1793111822.1820602,
+    "seen": 1793113516.4272604,
+    "ast_hash": "fb996b6e7b9bf531fe34da791481cee1",
+    "semantic_hash": "fb996b6e7b9bf531fe34da791481cee1"
+  },
+  "tools/build_dialogue.py": {
+    "mtime": 1793110232.3908029,
+    "seen": 1793113516.4272604,
+    "ast_hash": "7f232c8d5276527bae52df39920cae3e",
+    "semantic_hash": "7f232c8d5276527bae52df39920cae3e"
+  },
+  "tools/convert_images.py": {
+    "mtime": 1793110232.3908029,
+    "seen": 1793113516.4272604,
+    "ast_hash": "2f7beb1ca50e22faba2346dd9ca6bdda",
+    "semantic_hash": "2f7beb1ca50e22faba2346dd9ca6bdda"
+  },
+  "tools/make_app_data.py": {
+    "mtime": 1793110232.3953478,
+    "seen": 1793113516.4272604,
+    "ast_hash": "454eb73c1e79ab801d09e205cbf6861a",
+    "semantic_hash": "454eb73c1e79ab801d09e205cbf6861a"
+  },
+  "tools/pipeline/add_hand_v4.py": {
+    "mtime": 1793110232.3953478,
+    "seen": 1793113516.4272604,
+    "ast_hash": "d8ff8ccafde5644db1a6eac2801ca7b1",
+    "semantic_hash": "d8ff8ccafde5644db1a6eac2801ca7b1"
+  },
+  "tools/pipeline/apply_v3.py": {
+    "mtime": 1793110232.3953478,
+    "seen": 1793113516.4272604,
+    "ast_hash": "9f747d04f657c46fc01c5de7dbc1f5fb",
+    "semantic_hash": "9f747d04f657c46fc01c5de7dbc1f5fb"
+  },
+  "tools/pipeline/areas.py": {
+    "mtime": 1793110232.396348,
+    "seen": 1793113516.4272604,
+    "ast_hash": "6021cc60c8e5fa198101748ecfcd04f6",
+    "semantic_hash": "6021cc60c8e5fa198101748ecfcd04f6"
+  },
+  "tools/pipeline/build_kids.py": {
+    "mtime": 1793110232.396348,
+    "seen": 1793113516.4272604,
+    "ast_hash": "e38d2e89f143fcbf46f8642f468e639d",
+    "semantic_hash": "e38d2e89f143fcbf46f8642f468e639d"
+  },
+  "tools/pipeline/classify.py": {
+    "mtime": 1793110232.396348,
+    "seen": 1793113516.4272604,
+    "ast_hash": "971901d597f60ae2a2004e56316b347b",
+    "semantic_hash": "971901d597f60ae2a2004e56316b347b"
+  },
+  "tools/pipeline/derive_low.py": {
+    "mtime": 1793110232.3973486,
+    "seen": 1793113516.4272604,
+    "ast_hash": "14cfe84b38590695fc152ad4f4c796b9",
+    "semantic_hash": "14cfe84b38590695fc152ad4f4c796b9"
+  },
+  "tools/pipeline/facts_data.py": {
+    "mtime": 1793110232.4008527,
+    "seen": 1793113516.4272604,
+    "ast_hash": "33e28fe32adee21614cbe5509f1faeb7",
+    "semantic_hash": "33e28fe32adee21614cbe5509f1faeb7"
+  },
+  "tools/pipeline/gen_facts.py": {
+    "mtime": 1793110232.4008527,
+    "seen": 1793113516.4272604,
+    "ast_hash": "ce278bc8fd85d8437b698cb1f608b3ed",
+    "semantic_hash": "ce278bc8fd85d8437b698cb1f608b3ed"
+  },
+  "tools/pipeline/generate_questions.py": {
+    "mtime": 1793110232.4008527,
+    "seen": 1793113516.4272604,
+    "ast_hash": "c69bbb116a33e27581668a12ada4f856",
+    "semantic_hash": "c69bbb116a33e27581668a12ada4f856"
+  },
+  "tools/pipeline/merge_bank.py": {
+    "mtime": 1793110232.4008527,
+    "seen": 1793113516.4272604,
+    "ast_hash": "83626379a83a75efe03315ecebe79bde",
+    "semantic_hash": "83626379a83a75efe03315ecebe79bde"
+  },
+  "tools/pipeline/middle_candidates_from_kids.json": {
+    "mtime": 1793110232.4008527,
+    "seen": 1793113516.4272604,
+    "ast_hash": "392124c9d53818c3773382008c47ee1a",
+    "semantic_hash": "392124c9d53818c3773382008c47ee1a"
+  },
+  "tools/pipeline/question_bank_kids_v3.json": {
+    "mtime": 1793110232.411035,
+    "seen": 1793113516.4272604,
+    "ast_hash": "bba2764de07be9b3f96d26e02bce9361",
+    "semantic_hash": "bba2764de07be9b3f96d26e02bce9361"
+  },
+  "tools/pipeline/question_bank_kids_v4.json": {
+    "mtime": 1793110232.4145904,
+    "seen": 1793113516.4272604,
+    "ast_hash": "3e97b2e1e4868ca45135e65804bb4b4b",
+    "semantic_hash": "3e97b2e1e4868ca45135e65804bb4b4b"
+  },
+  "tools/pipeline/question_templates.json": {
+    "mtime": 1793110232.415592,
+    "seen": 1793113516.4272604,
+    "ast_hash": "9cd622a6cc8ced46eadbf2fedea6b681",
+    "semantic_hash": "9cd622a6cc8ced46eadbf2fedea6b681"
+  },
+  "tools/ranking_vectors.json": {
+    "mtime": 1793110232.4622784,
+    "seen": 1793113516.4272604,
+    "ast_hash": "8d41484f6534ac83467111fe6ecf5ede",
+    "semantic_hash": "8d41484f6534ac83467111fe6ecf5ede"
+  },
+  "tools/split_grid.py": {
+    "mtime": 1793110232.4622784,
+    "seen": 1793113516.4272604,
+    "ast_hash": "002e0f7bf9efbd94b9e6f89f039c9288",
+    "semantic_hash": "002e0f7bf9efbd94b9e6f89f039c9288"
+  },
+  "tools/validate.py": {
+    "mtime": 1793110232.4622784,
+    "seen": 1793113516.4272604,
+    "ast_hash": "fca0371678593b57510f2ad67dd2f6bf",
+    "semantic_hash": "fca0371678593b57510f2ad67dd2f6bf"
+  },
+  "tools/weekly_rank.py": {
+    "mtime": 1793110232.4633064,
+    "seen": 1793113516.4272604,
+    "ast_hash": "c2c6bbb25f4e32ffe78028ee0116233c",
+    "semantic_hash": "c2c6bbb25f4e32ffe78028ee0116233c"
+  },
+  "CLAUDE.md": {
+    "mtime": 1793112834.1980753,
+    "seen": 1793113516.4272604,
+    "ast_hash": "f6b6a2445d8eb25eb41653fdf084a271",
+    "semantic_hash": "f6b6a2445d8eb25eb41653fdf084a271"
+  },
+  "README.md": {
+    "mtime": 1793110231.537025,
+    "seen": 1793113516.4272604,
+    "ast_hash": "1635dd642b4e973474b3e08f0082ddad",
+    "semantic_hash": "1635dd642b4e973474b3e08f0082ddad"
+  },
+  "docs/00_\uae30\ud68d\uc11c.md": {
+    "mtime": 1793110232.3675945,
+    "seen": 1793113516.4272604,
+    "ast_hash": "13f879e5a790fba5f7f58913bf2240b4",
+    "semantic_hash": "13f879e5a790fba5f7f58913bf2240b4"
+  },
+  "docs/01_\ubb38\uc81c\uc810\uacfc_\uc218\uc815.md": {
+    "mtime": 1793110232.3675945,
+    "seen": 1793113516.4272604,
+    "ast_hash": "7d3117966baaf3ef910a30aa4e02a377",
+    "semantic_hash": "7d3117966baaf3ef910a30aa4e02a377"
+  },
+  "docs/02_\ub370\uc774\ud130_\uad6c\uc870.md": {
+    "mtime": 1793110232.3685968,
+    "seen": 1793113516.4272604,
+    "ast_hash": "843adaa8ee5f090eca66b3edad87dff2",
+    "semantic_hash": "843adaa8ee5f090eca66b3edad87dff2"
+  },
+  "docs/03_1\ub2e8\uacc4_\uac1c\ubc1c\uacc4\ud68d.md": {
+    "mtime": 1793110232.3685968,
+    "seen": 1793113516.4272604,
+    "ast_hash": "b8e9a32e046680fb082a8d7399ae407e",
+    "semantic_hash": "b8e9a32e046680fb082a8d7399ae407e"
+  },
+  "docs/04_\uc774\ubbf8\uc9c0_\uc791\uc5c5\uaddc\uce59.md": {
+    "mtime": 1793110232.3685968,
+    "seen": 1793113516.4272604,
+    "ast_hash": "47c6c1f3782518449cb6f68afb2569b9",
+    "semantic_hash": "47c6c1f3782518449cb6f68afb2569b9"
+  },
+  "docs/05_\ubb38\ud56d\uac80\uc99d\ubcf4\uace0\uc11c.md": {
+    "mtime": 1793110232.3685968,
+    "seen": 1793113516.4272604,
+    "ast_hash": "e9577b81dc817d24c536faaed14fb979",
+    "semantic_hash": "e9577b81dc817d24c536faaed14fb979"
+  },
+  "docs/06_\uc778\uc218\uc778\uacc4.md": {
+    "mtime": 1793110232.369596,
+    "seen": 1793113516.4272604,
+    "ast_hash": "6b8270992c80f94e6759aedc8e1d83e2",
+    "semantic_hash": "6b8270992c80f94e6759aedc8e1d83e2"
+  },
+  "filter_debug.txt": {
+    "mtime": 1793111823.2621334,
+    "seen": 1793113516.4272604,
+    "ast_hash": "7c0aa96c98c06b038307f3fa270abb7e",
+    "semantic_hash": "7c0aa96c98c06b038307f3fa270abb7e"
+  },
+  "space_candidates.txt": {
+    "mtime": 1793110232.371099,
+    "seen": 1793113516.4272604,
+    "ast_hash": "c45549efee9d1b1451ef2c3acce7ea37",
+    "semantic_hash": "c45549efee9d1b1451ef2c3acce7ea37"
+  },
+  "space_copylog.txt": {
+    "mtime": 1793111822.6089797,
+    "seen": 1793113516.4272604,
+    "ast_hash": "ba53240609ad92c8bfe026c9701bca80",
+    "semantic_hash": "ba53240609ad92c8bfe026c9701bca80"
+  },
+  "tools/dialogue_src/boyle.txt": {
+    "mtime": 1793110232.3908029,
+    "seen": 1793113516.4272604,
+    "ast_hash": "4b985574556d1a04390f11ac70ec4cb5",
+    "semantic_hash": "4b985574556d1a04390f11ac70ec4cb5"
+  },
+  "tools/dialogue_src/celly.txt": {
+    "mtime": 1793110232.3908029,
+    "seen": 1793113516.4272604,
+    "ast_hash": "ccf963dca202aa8df5e20d4987e008c3",
+    "semantic_hash": "ccf963dca202aa8df5e20d4987e008c3"
+  },
+  "tools/dialogue_src/clou.txt": {
+    "mtime": 1793110232.3923266,
+    "seen": 1793113516.4272604,
+    "ast_hash": "2a4011b6741044c3b81c1bb18c04f98d",
+    "semantic_hash": "2a4011b6741044c3b81c1bb18c04f98d"
+  },
+  "tools/dialogue_src/echo.txt": {
+    "mtime": 1793110232.3923266,
+    "seen": 1793113516.4272604,
+    "ast_hash": "4273c62b7c0794fad9088f8e3837352d",
+    "semantic_hash": "4273c62b7c0794fad9088f8e3837352d"
+  },
+  "tools/dialogue_src/elec.txt": {
+    "mtime": 1793110232.3923266,
+    "seen": 1793113516.4272604,
+    "ast_hash": "d3ea55e5c4887f7e65fcb88c04adb08e",
+    "semantic_hash": "d3ea55e5c4887f7e65fcb88c04adb08e"
+  },
+  "tools/dialogue_src/force.txt": {
+    "mtime": 1793110232.3933425,
+    "seen": 1793113516.4272604,
+    "ast_hash": "56cdc509b1c0ca81052ea7ce4f663ee2",
+    "semantic_hash": "56cdc509b1c0ca81052ea7ce4f663ee2"
+  },
+  "tools/dialogue_src/luna.txt": {
+    "mtime": 1793110232.3933425,
+    "seen": 1793113516.4272604,
+    "ast_hash": "758d0e47b48e227cd9aef0ccb6e55bc4",
+    "semantic_hash": "758d0e47b48e227cd9aef0ccb6e55bc4"
+  },
+  "tools/dialogue_src/photy.txt": {
+    "mtime": 1793110232.3933425,
+    "seen": 1793113516.4272604,
+    "ast_hash": "a1618d58310c5b13ba898e82e9db8f5f",
+    "semantic_hash": "a1618d58310c5b13ba898e82e9db8f5f"
+  },
+  "tools/dialogue_src/pi.txt": {
+    "mtime": 1793110232.3943443,
+    "seen": 1793113516.4272604,
+    "ast_hash": "4ef997bc33d529535f86d73ca6619532",
+    "semantic_hash": "4ef997bc33d529535f86d73ca6619532"
+  },
+  "tools/dialogue_src/vault.txt": {
+    "mtime": 1793110232.3943443,
+    "seen": 1793113516.4272604,
+    "ast_hash": "b9ee0f7fc306d4726fd45231bdf5106f",
+    "semantic_hash": "b9ee0f7fc306d4726fd45231bdf5106f"
+  },
+  "tools/pipeline/extra/e34_a.txt": {
+    "mtime": 1793110232.3973486,
+    "seen": 1793113516.4272604,
+    "ast_hash": "f4833ebdd40b39a1747ca64acd7e2ae7",
+    "semantic_hash": "f4833ebdd40b39a1747ca64acd7e2ae7"
+  },
+  "tools/pipeline/extra/e34_b.txt": {
+    "mtime": 1793110232.3983488,
+    "seen": 1793113516.4272604,
+    "ast_hash": "a9b1a27a3bdb6e50f15e8ea77bbe2789",
+    "semantic_hash": "a9b1a27a3bdb6e50f15e8ea77bbe2789"
+  },
+  "tools/pipeline/extra/e56_a.txt": {
+    "mtime": 1793110232.3983488,
+    "seen": 1793113516.4272604,
+    "ast_hash": "74ee26416ff729d03d571094cd40e103",
+    "semantic_hash": "74ee26416ff729d03d571094cd40e103"
+  },
+  "tools/pipeline/extra/e56_b.txt": {
+    "mtime": 1793110232.3983488,
+    "seen": 1793113516.4272604,
+    "ast_hash": "3d642c635907528113bc3eefd6bffc6d",
+    "semantic_hash": "3d642c635907528113bc3eefd6bffc6d"
+  },
+  "tools/pipeline/extra/e56_c.txt": {
+    "mtime": 1793110232.3993497,
+    "seen": 1793113516.4272604,
+    "ast_hash": "101343d831d4a2e8dd9c653a6ceb3ac9",
+    "semantic_hash": "101343d831d4a2e8dd9c653a6ceb3ac9"
+  },
+  "tools/pipeline/extra/k_a.txt": {
+    "mtime": 1793110232.3993497,
+    "seen": 1793113516.4272604,
+    "ast_hash": "719ae50b1a2d9007c2f2a9654bf30e7c",
+    "semantic_hash": "719ae50b1a2d9007c2f2a9654bf30e7c"
+  },
+  "tools/pipeline/extra/p_a.txt": {
+    "mtime": 1793110232.3993497,
+    "seen": 1793113516.4272604,
+    "ast_hash": "d505751a146bfa4b59339a8496868612",
+    "semantic_hash": "d505751a146bfa4b59339a8496868612"
+  },
+  "tools/pipeline/sources/k_early.txt": {
+    "mtime": 1793110232.4165926,
+    "seen": 1793113516.4272604,
+    "ast_hash": "3a355f3f4624e17dda7738a1f5f16831",
+    "semantic_hash": "3a355f3f4624e17dda7738a1f5f16831"
+  },
+  "tools/pipeline/sources/k_kinder.txt": {
+    "mtime": 1793110232.417593,
+    "seen": 1793113516.4272604,
+    "ast_hash": "40b86a016594b59e9bc0e05b2c0c3b2d",
+    "semantic_hash": "40b86a016594b59e9bc0e05b2c0c3b2d"
+  },
+  "tools/pipeline/sources/k_late.txt": {
+    "mtime": 1793110232.418594,
+    "seen": 1793113516.4272604,
+    "ast_hash": "f9f36d0054bbce395190a7813d2c4c85",
+    "semantic_hash": "f9f36d0054bbce395190a7813d2c4c85"
+  },
+  "tools/pipeline/sources/k_low.txt": {
+    "mtime": 1793110232.418594,
+    "seen": 1793113516.4272604,
+    "ast_hash": "ca38335618529074498d9311b0374010",
+    "semantic_hash": "ca38335618529074498d9311b0374010"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "_status": "draft - 확정 전 초안. 확정 후 이 파일만 수정하면 앱 전체에 반영되도록 사용",
+  "name": "과학봇 디자인 토큰",
+  "color": {
+    "primary":        "#0B6CF2",
+    "primaryLight":   "#E6F0FE",
+    "primaryDark":    "#0A4FB3",
+    "accentPoint":    "#FFB020",
+    "success":        "#22A06B",
+    "warning":        "#F5A524",
+    "error":          "#E5484D",
+    "textPrimary":    "#1F2937",
+    "textSecondary":  "#6B7280",
+    "textDisabled":   "#B8BEC8",
+    "background":     "#FFFFFF",
+    "surface":        "#F5F7FA",
+    "border":         "#E3E7ED",
+    "darkBackground": "#0F1620",
+    "darkSurface":    "#1A2330",
+    "darkTextPrimary":"#F3F4F6",
+    "darkTextSecondary":"#9CA3AF"
+  },
+  "usageRules": {
+    "primary": "메인 버튼, 선택된 탭, 진행 바, 링크",
+    "accentPoint": "쿠키·보상 표시에만 사용 (다른 강조 금지)",
+    "error": "오답, 경고, 삭제 확인에만 사용 (다른 곳에 빨강 금지)",
+    "palette": "이 표 밖의 색은 사용 금지"
+  },
+  "typography": {
+    "fontFamily": "Pretendard",
+    "fontLicense": "SIL Open Font License (앱 번들 가능, 글꼴 단독 판매 금지)",
+    "weights": { "regular": 400, "medium": 500, "bold": 700 },
+    "scale": {
+      "title":   { "size": 24, "lineHeight": 32, "weight": "bold" },
+      "heading": { "size": 20, "lineHeight": 28, "weight": "bold" },
+      "body":    { "size": 16, "lineHeight": 24, "weight": "regular" },
+      "label":   { "size": 14, "lineHeight": 20, "weight": "medium" },
+      "caption": { "size": 12, "lineHeight": 16, "weight": "regular" },
+      "question":{ "size": 22, "lineHeight": 30, "weight": "bold", "note": "문제 지문 전용, 어린이 가독성 우선" }
+    }
+  },
+  "shape": {
+    "radiusSmall": 8,
+    "radiusMedium": 16,
+    "radiusLarge": 24,
+    "radiusPill": 999,
+    "spacing": [4, 8, 12, 16, 24, 32],
+    "minTouchTarget": 48
+  },
+  "icons": {
+    "set": "Toss Face (토스페이스)",
+    "license_note": "모양 변경 금지, 원본 그대로 사용. 앱 정보 화면에 출처 표기",
+    "fallback_note": "조건 확인 후 사용 불가 시 라이선스가 명확한 세트로 교체 (미정)"
+  }
+}

@@ -1,0 +1,83 @@
+{
+ "version": 1,
+ "rotation_start": "2026-11-01",
+ "week_changes_on": "Sunday 00:00 KST",
+ "note": "order = flat list; new items are appended at the end and apply from the next cycle (effective_from_cycle).",
+ "pools": {
+  "room": {
+   "slots": 4,
+   "versions": [
+    {
+     "effective_from_cycle": 0,
+     "order": [
+      "room_globe",
+      "room_star_frame",
+      "room_volcano_model",
+      "room_sea_window",
+      "room_telescope",
+      "room_planet_mobile",
+      "room_robot_toy",
+      "room_rainbow_arch",
+      "room_crystal",
+      "room_dino_footprint",
+      "room_starfish_planter",
+      "room_cloud_mobile",
+      "room_lava_lamp",
+      "room_rainbow_thermo",
+      "room_sundew_pot",
+      "room_rainbow_window",
+      "room_pendulum",
+      "room_plant_hanger",
+      "room_solar_panel",
+      "room_dino_window",
+      "room_dino_egg",
+      "room_snail_terrarium",
+      "room_star_ceiling"
+     ]
+    }
+   ]
+  },
+  "mascot": {
+   "slots": 3,
+   "versions": [
+    {
+     "effective_from_cycle": 0,
+     "order": [
+      "mascot_glasses",
+      "mascot_star_hat",
+      "mascot_stethoscope",
+      "mascot_goggles",
+      "mascot_grad_cap",
+      "mascot_rainbow_scarf",
+      "mascot_space_helmet",
+      "mascot_water_crown",
+      "mascot_saturn_band",
+      "mascot_foam_crown",
+      "mascot_ufo_hat",
+      "mascot_ice_crown",
+      "mascot_flame_hat"
+     ]
+    }
+   ]
+  },
+  "skin": {
+   "slots": 2,
+   "versions": [
+    {
+     "effective_from_cycle": 0,
+     "order": [
+      "desk_space",
+      "shelf_forest",
+      "lab_rainbow",
+      "desk_rainbow_block",
+      "shelf_hive",
+      "lab_lava",
+      "desk_galaxy",
+      "shelf_fossil",
+      "lab_gold"
+     ]
+    }
+   ]
+  }
+ }
+}

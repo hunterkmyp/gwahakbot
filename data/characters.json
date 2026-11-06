@@ -1,419 +1,489 @@
 {
- "version": 2,
- "expressions": [
-  "default",
-  "happy",
-  "cheer",
-  "sad",
-  "surprised"
- ],
- "image_rule": {
-  "file": "<id>_<expression>.webp",
-  "size_px": 512,
-  "format": "WebP(투명 배경)",
-  "max_kb": 150,
-  "note": "원본 PNG(약 5MB)는 앱에 넣지 않고 tools/convert_images.py로 변환한 파일만 넣는다."
- },
- "characters": [
-  {
-   "id": "photy",
-   "name_ko": "포티",
-   "name_en": "Photy",
-   "field": "빛 · 광합성",
-   "appearance": "머리 둘레에 이글이글 타오르는 태양빛 갈기를 두른 둥근 구체. 확정 그림은 노란 몸에 주황 갈기, 반짝이는 눈과 활짝 웃는 입.",
-   "personality": {
-    "traits": [
-     "열정",
-     "의욕",
-     "따뜻함",
-     "분위기 메이커"
-    ],
-    "summary": "언제나 에너지가 넘치고, 기운 없는 친구 곁에서 따뜻한 빛으로 용기를 북돋아 준다."
-   },
-   "speech": {
-    "honorific": "반말",
-    "tone_keywords": [
-     "밝음",
-     "들뜸",
-     "응원"
-    ],
-    "sample": "좋아, 반짝반짝 빛나는 하루 시작이야!",
-    "voice": {
-     "pitch": 1.25,
-     "speed": 1.15,
-     "note": "안드로이드 기본 TTS의 setPitch/setSpeechRate 값(1.0이 보통)"
-    }
-   },
-   "expressions": {
-    "default": "photy_default.webp",
-    "happy": "photy_happy.webp",
-    "cheer": "photy_cheer.webp",
-    "sad": "photy_sad.webp",
-    "surprised": "photy_surprised.webp"
-   },
-   "image_status": "확정(5장)",
-   "art_notes": "서 있는 채 웃는 그림을 기본 표정으로 씀.",
-   "status": "draft"
+  "version": 2,
+  "expressions": [
+    "default",
+    "happy",
+    "cheer",
+    "sad",
+    "surprised"
+  ],
+  "image_rule": {
+    "file": "<id>_<expression>.webp",
+    "size_px": 512,
+    "format": "WebP(투명 배경)",
+    "max_kb": 150,
+    "note": "원본 PNG(약 5MB)는 앱에 넣지 않고 tools/convert_images.py로 변환한 파일만 넣는다."
   },
-  {
-   "id": "elec",
-   "name_ko": "일렉",
-   "name_en": "Elec",
-   "field": "전기",
-   "appearance": "물방울 모양 몸 위에 뾰족한 지그재그 번개 고리 안테나. 몸 곳곳에 작은 번개 무늬. 확정 그림은 파란 몸과 파란 고리(설정 문서의 노란색이 아님).",
-   "personality": {
-    "traits": [
-     "호기심",
-     "급한 성격",
-     "행동파",
-     "장난기"
-    ],
-    "summary": "번뜩이는 생각이 떠오르면 바로 몸부터 움직이고, 찌릿한 긴장감을 즐긴다."
-   },
-   "speech": {
-    "honorific": "반말",
-    "tone_keywords": [
-     "빠름",
-     "장난",
-     "찌릿"
-    ],
-    "sample": "찌릿! 생각났다, 바로 해 보자!",
-    "voice": {
-     "pitch": 1.2,
-     "speed": 1.3,
-     "note": "안드로이드 기본 TTS의 setPitch/setSpeechRate 값(1.0이 보통)"
+  "characters": [
+    {
+      "id": "photy",
+      "name_ko": "포티",
+      "name_en": "Photy",
+      "field": "빛 · 광합성",
+      "appearance": "빛·광합성을 맡아 빛을 나누는 프리즘을 닮은 코랄 레드 클레이 몸. 머리는 비어 있고 반짝이는 눈과 활짝 웃는 입. (2026-11-01 최종 클레이 디자인)",
+      "personality": {
+        "traits": [
+          "열정",
+          "의욕",
+          "따뜻함",
+          "분위기 메이커"
+        ],
+        "summary": "언제나 에너지가 넘치고, 기운 없는 친구 곁에서 따뜻한 빛으로 용기를 북돋아 준다."
+      },
+      "speech": {
+        "honorific": "반말",
+        "tone_keywords": [
+          "밝음",
+          "들뜸",
+          "응원"
+        ],
+        "sample": "좋아, 반짝반짝 빛나는 하루 시작이야!",
+        "voice": {
+          "pitch": 1.25,
+          "speed": 1.15,
+          "note": "안드로이드 기본 TTS의 setPitch/setSpeechRate 값(1.0이 보통)"
+        }
+      },
+      "expressions": {
+        "default": "photy_default.webp",
+        "happy": "photy_happy.webp",
+        "cheer": "photy_cheer.webp",
+        "sad": "photy_sad.webp",
+        "surprised": "photy_surprised.webp",
+        "proud": "photy_proud.webp",
+        "sleepy": "photy_sleepy.webp",
+        "thinking": "photy_thinking.webp",
+        "wave": "photy_wave.webp",
+        "celebrate": "photy_celebrate.webp",
+        "thanks": "photy_thanks.webp",
+        "sorry": "photy_sorry.webp"
+      },
+      "image_status": "확정(5장)",
+      "art_notes": "서 있는 채 웃는 그림을 기본 표정으로 씀. 2026-11-01 코랄 레드 프리즘으로 재디자인.",
+      "status": "draft"
+    },
+    {
+      "id": "elec",
+      "name_ko": "일렉",
+      "name_en": "Elec",
+      "field": "전기",
+      "appearance": "노란 물방울 모양 클레이 몸. 배에 작은 번개 장식이 있고 머리는 비어 있다. (2026-11-01 최종 클레이 디자인)",
+      "personality": {
+        "traits": [
+          "호기심",
+          "급한 성격",
+          "행동파",
+          "장난기"
+        ],
+        "summary": "번뜩이는 생각이 떠오르면 바로 몸부터 움직이고, 찌릿한 긴장감을 즐긴다."
+      },
+      "speech": {
+        "honorific": "반말",
+        "tone_keywords": [
+          "빠름",
+          "장난",
+          "찌릿"
+        ],
+        "sample": "찌릿! 생각났다, 바로 해 보자!",
+        "voice": {
+          "pitch": 1.2,
+          "speed": 1.3,
+          "note": "안드로이드 기본 TTS의 setPitch/setSpeechRate 값(1.0이 보통)"
+        }
+      },
+      "expressions": {
+        "default": "elec_default.webp",
+        "happy": "elec_happy.webp",
+        "cheer": "elec_cheer.webp",
+        "sad": "elec_sad.webp",
+        "surprised": "elec_surprised.webp",
+        "proud": "elec_proud.webp",
+        "sleepy": "elec_sleepy.webp",
+        "thinking": "elec_thinking.webp",
+        "wave": "elec_wave.webp",
+        "celebrate": "elec_celebrate.webp",
+        "thanks": "elec_thanks.webp",
+        "sorry": "elec_sorry.webp"
+      },
+      "image_status": "확정(2026-11-01 새 디자인, 12표정 제작: 앱은 5표정 사용)",
+      "art_notes": "2026-11-01: 노란 물방울 클레이 디자인으로 확정. 파란색은 쓰지 않음.",
+      "status": "draft"
+    },
+    {
+      "id": "celly",
+      "name_ko": "셀리",
+      "name_en": "Celly",
+      "field": "세포 · 생물",
+      "appearance": "연분홍 구체 몸, 머리 위 연두색 두 잎 새싹 안테나. 겉에 주황 미토콘드리아, 초록·보라 리보솜이 올록볼록 붙어 있음.",
+      "personality": {
+        "traits": [
+          "섬세함",
+          "다정함",
+          "공감",
+          "생명 존중"
+        ],
+        "summary": "작은 세포 하나, 풀잎 하나도 소중히 여기고 친구의 컨디션 변화를 가장 먼저 알아챈다."
+      },
+      "speech": {
+        "honorific": "존댓말",
+        "tone_keywords": [
+          "부드러움",
+          "느림",
+          "다정"
+        ],
+        "sample": "천천히 해도 괜찮아요. 제가 옆에 있을게요.",
+        "voice": {
+          "pitch": 1.1,
+          "speed": 0.9,
+          "note": "안드로이드 기본 TTS의 setPitch/setSpeechRate 값(1.0이 보통)"
+        }
+      },
+      "expressions": {
+        "default": "celly_default.webp",
+        "happy": "celly_happy.webp",
+        "cheer": "celly_cheer.webp",
+        "sad": "celly_sad.webp",
+        "surprised": "celly_surprised.webp",
+        "proud": "celly_proud.webp",
+        "sleepy": "celly_sleepy.webp",
+        "thinking": "celly_thinking.webp",
+        "wave": "celly_wave.webp",
+        "celebrate": "celly_celebrate.webp",
+        "thanks": "celly_thanks.webp",
+        "sorry": "celly_sorry.webp"
+      },
+      "image_status": "기본·기쁨·슬픔 사용 가능, 응원(눈썹이 화난 듯)·놀람(새싹 모양 바뀜) 다시 만들기",
+      "art_notes": "두 잎 새싹 모양을 모든 표정에서 똑같이 유지.",
+      "status": "draft"
+    },
+    {
+      "id": "vault",
+      "name_ko": "볼트",
+      "name_en": "Vault",
+      "field": "지각 · 지구과학",
+      "appearance": "거칠고 묵직한 보라색 바위 덩어리가 뭉친 울퉁불퉁한 몸. 반쯤 감긴 졸린 듯 순박한 눈, 땅을 단단히 딛고 선 듬직한 체구.",
+      "personality": {
+        "traits": [
+          "과묵",
+          "침착",
+          "듬직함",
+          "맏형"
+        ],
+        "summary": "말수는 적지만 어떤 위기에도 흔들리지 않고, 친구들이 기댈 수 있는 버팀목이 된다."
+      },
+      "speech": {
+        "honorific": "반말",
+        "tone_keywords": [
+          "짧음",
+          "낮음",
+          "차분"
+        ],
+        "sample": "...괜찮아. 천천히 쌓으면 돼.",
+        "voice": {
+          "pitch": 0.8,
+          "speed": 0.85,
+          "note": "안드로이드 기본 TTS의 setPitch/setSpeechRate 값(1.0이 보통)"
+        }
+      },
+      "expressions": {
+        "default": "vault_default.webp",
+        "happy": "vault_happy.webp",
+        "cheer": "vault_cheer.webp",
+        "sad": "vault_sad.webp",
+        "surprised": "vault_surprised.webp",
+        "proud": "vault_proud.webp",
+        "sleepy": "vault_sleepy.webp",
+        "thinking": "vault_thinking.webp",
+        "wave": "vault_wave.webp",
+        "celebrate": "vault_celebrate.webp",
+        "thanks": "vault_thanks.webp",
+        "sorry": "vault_sorry.webp"
+      },
+      "image_status": "아직 만들지 않음",
+      "art_notes": "",
+      "status": "draft"
+    },
+    {
+      "id": "boyle",
+      "name_ko": "보일",
+      "name_en": "Boyle",
+      "field": "기체 · 화학",
+      "appearance": "산호색 단단한 점토 몸에 토끼 귀처럼 솟은 두 개의 단단한 귀 안테나. 볼이 부풀었다 줄어들며 공중에 둥둥 떠 있음. 다리 돌출 없음(확정 2차 세트 기준).",
+      "personality": {
+        "traits": [
+          "변덕",
+          "솔직함",
+          "자유로움",
+          "감정 표현"
+        ],
+        "summary": "열을 받으면 볼이 빵빵하게 부풀어 흥분하고, 식으면 얌전히 줄어드는 기분파."
+      },
+      "speech": {
+        "honorific": "반말",
+        "tone_keywords": [
+          "오르락내리락",
+          "솔직",
+          "감탄"
+        ],
+        "sample": "빵빵! 신난다~ 아, 아니 잠깐 슈욱…",
+        "voice": {
+          "pitch": 1.15,
+          "speed": 1.1,
+          "note": "안드로이드 기본 TTS의 setPitch/setSpeechRate 값(1.0이 보통)"
+        }
+      },
+      "expressions": {
+        "default": "boyle_default.webp",
+        "happy": "boyle_happy.webp",
+        "cheer": "boyle_cheer.webp",
+        "sad": "boyle_sad.webp",
+        "surprised": "boyle_surprised.webp",
+        "proud": "boyle_proud.webp",
+        "sleepy": "boyle_sleepy.webp",
+        "thinking": "boyle_thinking.webp",
+        "wave": "boyle_wave.webp",
+        "celebrate": "boyle_celebrate.webp",
+        "thanks": "boyle_thanks.webp",
+        "sorry": "boyle_sorry.webp"
+      },
+      "image_status": "2차 세트 확정(5장)",
+      "art_notes": "설정 문서의 '투명 가스 방울 안테나·살구색'이 아니라 참고 그림(산호색, 단단한 토끼 귀)을 정식으로 씀.",
+      "status": "draft"
+    },
+    {
+      "id": "luna",
+      "name_ko": "루나",
+      "name_en": "Luna",
+      "field": "천문",
+      "appearance": "은은한 보랏빛 회색 구체에 투명한 우주비행사 헬멧 돔. 몸 둘레로 행성 고리와 노란 별들이 돎. 달 분화구 무늬와 성운 빛.",
+      "personality": {
+        "traits": [
+          "몽상가",
+          "조용함",
+          "관찰",
+          "우주 사랑"
+        ],
+        "summary": "평소엔 조용히 사색하지만 별과 우주 이야기가 나오면 눈을 반짝이며 끝없이 설명한다."
+      },
+      "speech": {
+        "honorific": "존댓말",
+        "tone_keywords": [
+          "몽환",
+          "잔잔",
+          "속삭임"
+        ],
+        "sample": "오늘 밤하늘에도 우리가 모르는 별이 반짝이고 있을 거예요.",
+        "voice": {
+          "pitch": 1.05,
+          "speed": 0.85,
+          "note": "안드로이드 기본 TTS의 setPitch/setSpeechRate 값(1.0이 보통)"
+        }
+      },
+      "expressions": {
+        "default": "luna_default.webp",
+        "happy": "luna_happy.webp",
+        "cheer": "luna_cheer.webp",
+        "sad": "luna_sad.webp",
+        "surprised": "luna_surprised.webp",
+        "proud": "luna_proud.webp",
+        "sleepy": "luna_sleepy.webp",
+        "thinking": "luna_thinking.webp",
+        "wave": "luna_wave.webp",
+        "celebrate": "luna_celebrate.webp",
+        "thanks": "luna_thanks.webp",
+        "sorry": "luna_sorry.webp"
+      },
+      "image_status": "아직 만들지 않음",
+      "art_notes": "",
+      "status": "draft"
+    },
+    {
+      "id": "clou",
+      "name_ko": "클라우",
+      "name_en": "Clou",
+      "field": "날씨 · 물의 순환",
+      "appearance": "새하얗고 폭신한 뭉게구름 머리 아래로 빗방울과 이슬이 맺힘. 아래쪽에 맑은 물이 고인 푸른 웅덩이 받침.",
+      "personality": {
+        "traits": [
+          "감수성",
+          "눈물 많음",
+          "웃음 많음",
+          "순수"
+        ],
+        "summary": "기분이 맑으면 햇살처럼 웃고, 서운하면 머리 위 구름에서 소나기를 뚝뚝 흘린다."
+      },
+      "speech": {
+        "honorific": "반말",
+        "tone_keywords": [
+          "감정 풍부",
+          "날씨 비유",
+          "순수"
+        ],
+        "sample": "와아, 기분 맑음! 오늘은 무지개가 뜰 것 같아!",
+        "voice": {
+          "pitch": 1.2,
+          "speed": 1.0,
+          "note": "안드로이드 기본 TTS의 setPitch/setSpeechRate 값(1.0이 보통)"
+        }
+      },
+      "expressions": {
+        "default": "clou_default.webp",
+        "happy": "clou_happy.webp",
+        "cheer": "clou_cheer.webp",
+        "sad": "clou_sad.webp",
+        "surprised": "clou_surprised.webp",
+        "proud": "clou_proud.webp",
+        "sleepy": "clou_sleepy.webp",
+        "thinking": "clou_thinking.webp",
+        "wave": "clou_wave.webp",
+        "celebrate": "clou_celebrate.webp",
+        "thanks": "clou_thanks.webp",
+        "sorry": "clou_sorry.webp"
+      },
+      "image_status": "아직 만들지 않음",
+      "art_notes": "",
+      "status": "draft"
+    },
+    {
+      "id": "pi",
+      "name_ko": "파이",
+      "name_en": "Pi",
+      "field": "수학 · 측정",
+      "appearance": "모서리를 부드럽게 다듬은 갈색 나무 밑동 몸. 동그란 뿔테 안경, 몸 가운데 π 기호, 옆면에 눈금자 무늬.",
+      "personality": {
+        "traits": [
+          "냉철",
+          "정확",
+          "원칙주의",
+          "브레인"
+        ],
+        "summary": "모든 현상을 숫자와 규칙으로 분석하고, 문제 해결의 핵심 열쇠를 찾아낸다."
+      },
+      "speech": {
+        "honorific": "합니다체",
+        "tone_keywords": [
+          "정확",
+          "논리",
+          "숫자"
+        ],
+        "sample": "측정을 시작합니다. 오차는 최소로 하겠습니다.",
+        "voice": {
+          "pitch": 0.95,
+          "speed": 1.0,
+          "note": "안드로이드 기본 TTS의 setPitch/setSpeechRate 값(1.0이 보통)"
+        }
+      },
+      "expressions": {
+        "default": "pi_default.webp",
+        "happy": "pi_happy.webp",
+        "cheer": "pi_cheer.webp",
+        "sad": "pi_sad.webp",
+        "surprised": "pi_surprised.webp",
+        "proud": "pi_proud.webp",
+        "sleepy": "pi_sleepy.webp",
+        "thinking": "pi_thinking.webp",
+        "wave": "pi_wave.webp",
+        "celebrate": "pi_celebrate.webp",
+        "thanks": "pi_thanks.webp",
+        "sorry": "pi_sorry.webp"
+      },
+      "image_status": "아직 만들지 않음",
+      "art_notes": "",
+      "status": "draft"
+    },
+    {
+      "id": "force",
+      "name_ko": "포시",
+      "name_en": "Force",
+      "field": "힘 · 운동",
+      "appearance": "주황과 은색 줄무늬가 층층이 교차한 팽이·용수철 모양 몸. 아래에 단단한 스프링 다리가 있어 위아래로 통통 튐.",
+      "personality": {
+        "traits": [
+          "도전 정신",
+          "승부욕",
+          "추진력",
+          "용감함"
+        ],
+        "summary": "지치지 않는 추진력으로 벽을 만나면 스프링처럼 튕겨 돌파하는 돌격대장."
+      },
+      "speech": {
+        "honorific": "반말",
+        "tone_keywords": [
+          "힘참",
+          "짧고 굵게",
+          "도전"
+        ],
+        "sample": "가속 준비! 하나, 둘, 셋, 출발!",
+        "voice": {
+          "pitch": 1.1,
+          "speed": 1.2,
+          "note": "안드로이드 기본 TTS의 setPitch/setSpeechRate 값(1.0이 보통)"
+        }
+      },
+      "expressions": {
+        "default": "force_default.webp",
+        "happy": "force_happy.webp",
+        "cheer": "force_cheer.webp",
+        "sad": "force_sad.webp",
+        "surprised": "force_surprised.webp",
+        "proud": "force_proud.webp",
+        "sleepy": "force_sleepy.webp",
+        "thinking": "force_thinking.webp",
+        "wave": "force_wave.webp",
+        "celebrate": "force_celebrate.webp",
+        "thanks": "force_thanks.webp",
+        "sorry": "force_sorry.webp"
+      },
+      "image_status": "아직 만들지 않음",
+      "art_notes": "",
+      "status": "draft"
+    },
+    {
+      "id": "echo",
+      "name_ko": "에코",
+      "name_en": "Echo",
+      "field": "소리 · 파동",
+      "appearance": "차분한 민트빛 구체에 보라색 큰 헤드폰. 몸 아래쪽에 음파와 음표 무늬.",
+      "personality": {
+        "traits": [
+          "유쾌함",
+          "리듬감",
+          "경청",
+          "공감"
+        ],
+        "summary": "세상의 모든 소리를 음악으로 듣고 흥얼거리며, 친구의 작은 고민도 귀 기울여 듣는다."
+      },
+      "speech": {
+        "honorific": "반말",
+        "tone_keywords": [
+          "리듬",
+          "흥얼",
+          "유쾌"
+        ],
+        "sample": "둠칫둠칫~ 오늘의 첫 박자를 시작해 볼까?",
+        "voice": {
+          "pitch": 1.1,
+          "speed": 1.05,
+          "note": "안드로이드 기본 TTS의 setPitch/setSpeechRate 값(1.0이 보통)"
+        }
+      },
+      "expressions": {
+        "default": "echo_default.webp",
+        "happy": "echo_happy.webp",
+        "cheer": "echo_cheer.webp",
+        "sad": "echo_sad.webp",
+        "surprised": "echo_surprised.webp",
+        "proud": "echo_proud.webp",
+        "sleepy": "echo_sleepy.webp",
+        "thinking": "echo_thinking.webp",
+        "wave": "echo_wave.webp",
+        "celebrate": "echo_celebrate.webp",
+        "thanks": "echo_thanks.webp",
+        "sorry": "echo_sorry.webp"
+      },
+      "image_status": "아직 만들지 않음",
+      "art_notes": "",
+      "status": "draft"
     }
-   },
-   "expressions": {
-    "default": "elec_default.webp",
-    "happy": "elec_happy.webp",
-    "cheer": "elec_cheer.webp",
-    "sad": "elec_sad.webp",
-    "surprised": "elec_surprised.webp"
-   },
-   "image_status": "5장 제작, 슬픔·놀람 고리 색 불일치(회색·노랑) → 파란 고리로 다시 만들지 결정 필요",
-   "art_notes": "설정 문서는 노란색이지만 확정 그림은 파란색. 파란색을 정식으로 씀.",
-   "status": "draft"
-  },
-  {
-   "id": "celly",
-   "name_ko": "셀리",
-   "name_en": "Celly",
-   "field": "세포 · 생물",
-   "appearance": "연분홍 구체 몸, 머리 위 연두색 두 잎 새싹 안테나. 겉에 주황 미토콘드리아, 초록·보라 리보솜이 올록볼록 붙어 있음.",
-   "personality": {
-    "traits": [
-     "섬세함",
-     "다정함",
-     "공감",
-     "생명 존중"
-    ],
-    "summary": "작은 세포 하나, 풀잎 하나도 소중히 여기고 친구의 컨디션 변화를 가장 먼저 알아챈다."
-   },
-   "speech": {
-    "honorific": "존댓말",
-    "tone_keywords": [
-     "부드러움",
-     "느림",
-     "다정"
-    ],
-    "sample": "천천히 해도 괜찮아요. 제가 옆에 있을게요.",
-    "voice": {
-     "pitch": 1.1,
-     "speed": 0.9,
-     "note": "안드로이드 기본 TTS의 setPitch/setSpeechRate 값(1.0이 보통)"
-    }
-   },
-   "expressions": {
-    "default": "celly_default.webp",
-    "happy": "celly_happy.webp",
-    "cheer": "celly_cheer.webp",
-    "sad": "celly_sad.webp",
-    "surprised": "celly_surprised.webp"
-   },
-   "image_status": "기본·기쁨·슬픔 사용 가능, 응원(눈썹이 화난 듯)·놀람(새싹 모양 바뀜) 다시 만들기",
-   "art_notes": "두 잎 새싹 모양을 모든 표정에서 똑같이 유지.",
-   "status": "draft"
-  },
-  {
-   "id": "vault",
-   "name_ko": "볼트",
-   "name_en": "Vault",
-   "field": "지각 · 지구과학",
-   "appearance": "거칠고 묵직한 보라색 바위 덩어리가 뭉친 울퉁불퉁한 몸. 반쯤 감긴 졸린 듯 순박한 눈, 땅을 단단히 딛고 선 듬직한 체구.",
-   "personality": {
-    "traits": [
-     "과묵",
-     "침착",
-     "듬직함",
-     "맏형"
-    ],
-    "summary": "말수는 적지만 어떤 위기에도 흔들리지 않고, 친구들이 기댈 수 있는 버팀목이 된다."
-   },
-   "speech": {
-    "honorific": "반말",
-    "tone_keywords": [
-     "짧음",
-     "낮음",
-     "차분"
-    ],
-    "sample": "...괜찮아. 천천히 쌓으면 돼.",
-    "voice": {
-     "pitch": 0.8,
-     "speed": 0.85,
-     "note": "안드로이드 기본 TTS의 setPitch/setSpeechRate 값(1.0이 보통)"
-    }
-   },
-   "expressions": {
-    "default": "vault_default.webp",
-    "happy": "vault_happy.webp",
-    "cheer": "vault_cheer.webp",
-    "sad": "vault_sad.webp",
-    "surprised": "vault_surprised.webp"
-   },
-   "image_status": "아직 만들지 않음",
-   "art_notes": "",
-   "status": "draft"
-  },
-  {
-   "id": "boyle",
-   "name_ko": "보일",
-   "name_en": "Boyle",
-   "field": "기체 · 화학",
-   "appearance": "산호색 단단한 점토 몸에 토끼 귀처럼 솟은 두 개의 단단한 귀 안테나. 볼이 부풀었다 줄어들며 공중에 둥둥 떠 있음. 다리 돌출 없음(확정 2차 세트 기준).",
-   "personality": {
-    "traits": [
-     "변덕",
-     "솔직함",
-     "자유로움",
-     "감정 표현"
-    ],
-    "summary": "열을 받으면 볼이 빵빵하게 부풀어 흥분하고, 식으면 얌전히 줄어드는 기분파."
-   },
-   "speech": {
-    "honorific": "반말",
-    "tone_keywords": [
-     "오르락내리락",
-     "솔직",
-     "감탄"
-    ],
-    "sample": "빵빵! 신난다~ 아, 아니 잠깐 슈욱…",
-    "voice": {
-     "pitch": 1.15,
-     "speed": 1.1,
-     "note": "안드로이드 기본 TTS의 setPitch/setSpeechRate 값(1.0이 보통)"
-    }
-   },
-   "expressions": {
-    "default": "boyle_default.webp",
-    "happy": "boyle_happy.webp",
-    "cheer": "boyle_cheer.webp",
-    "sad": "boyle_sad.webp",
-    "surprised": "boyle_surprised.webp"
-   },
-   "image_status": "2차 세트 확정(5장)",
-   "art_notes": "설정 문서의 '투명 가스 방울 안테나·살구색'이 아니라 참고 그림(산호색, 단단한 토끼 귀)을 정식으로 씀.",
-   "status": "draft"
-  },
-  {
-   "id": "luna",
-   "name_ko": "루나",
-   "name_en": "Luna",
-   "field": "천문",
-   "appearance": "은은한 보랏빛 회색 구체에 투명한 우주비행사 헬멧 돔. 몸 둘레로 행성 고리와 노란 별들이 돎. 달 분화구 무늬와 성운 빛.",
-   "personality": {
-    "traits": [
-     "몽상가",
-     "조용함",
-     "관찰",
-     "우주 사랑"
-    ],
-    "summary": "평소엔 조용히 사색하지만 별과 우주 이야기가 나오면 눈을 반짝이며 끝없이 설명한다."
-   },
-   "speech": {
-    "honorific": "존댓말",
-    "tone_keywords": [
-     "몽환",
-     "잔잔",
-     "속삭임"
-    ],
-    "sample": "오늘 밤하늘에도 우리가 모르는 별이 반짝이고 있을 거예요.",
-    "voice": {
-     "pitch": 1.05,
-     "speed": 0.85,
-     "note": "안드로이드 기본 TTS의 setPitch/setSpeechRate 값(1.0이 보통)"
-    }
-   },
-   "expressions": {
-    "default": "luna_default.webp",
-    "happy": "luna_happy.webp",
-    "cheer": "luna_cheer.webp",
-    "sad": "luna_sad.webp",
-    "surprised": "luna_surprised.webp"
-   },
-   "image_status": "아직 만들지 않음",
-   "art_notes": "",
-   "status": "draft"
-  },
-  {
-   "id": "clou",
-   "name_ko": "클라우",
-   "name_en": "Clou",
-   "field": "날씨 · 물의 순환",
-   "appearance": "새하얗고 폭신한 뭉게구름 머리 아래로 빗방울과 이슬이 맺힘. 아래쪽에 맑은 물이 고인 푸른 웅덩이 받침.",
-   "personality": {
-    "traits": [
-     "감수성",
-     "눈물 많음",
-     "웃음 많음",
-     "순수"
-    ],
-    "summary": "기분이 맑으면 햇살처럼 웃고, 서운하면 머리 위 구름에서 소나기를 뚝뚝 흘린다."
-   },
-   "speech": {
-    "honorific": "반말",
-    "tone_keywords": [
-     "감정 풍부",
-     "날씨 비유",
-     "순수"
-    ],
-    "sample": "와아, 기분 맑음! 오늘은 무지개가 뜰 것 같아!",
-    "voice": {
-     "pitch": 1.2,
-     "speed": 1.0,
-     "note": "안드로이드 기본 TTS의 setPitch/setSpeechRate 값(1.0이 보통)"
-    }
-   },
-   "expressions": {
-    "default": "clou_default.webp",
-    "happy": "clou_happy.webp",
-    "cheer": "clou_cheer.webp",
-    "sad": "clou_sad.webp",
-    "surprised": "clou_surprised.webp"
-   },
-   "image_status": "아직 만들지 않음",
-   "art_notes": "",
-   "status": "draft"
-  },
-  {
-   "id": "pi",
-   "name_ko": "파이",
-   "name_en": "Pi",
-   "field": "수학 · 측정",
-   "appearance": "모서리를 부드럽게 다듬은 갈색 나무 밑동 몸. 동그란 뿔테 안경, 몸 가운데 π 기호, 옆면에 눈금자 무늬.",
-   "personality": {
-    "traits": [
-     "냉철",
-     "정확",
-     "원칙주의",
-     "브레인"
-    ],
-    "summary": "모든 현상을 숫자와 규칙으로 분석하고, 문제 해결의 핵심 열쇠를 찾아낸다."
-   },
-   "speech": {
-    "honorific": "합니다체",
-    "tone_keywords": [
-     "정확",
-     "논리",
-     "숫자"
-    ],
-    "sample": "측정을 시작합니다. 오차는 최소로 하겠습니다.",
-    "voice": {
-     "pitch": 0.95,
-     "speed": 1.0,
-     "note": "안드로이드 기본 TTS의 setPitch/setSpeechRate 값(1.0이 보통)"
-    }
-   },
-   "expressions": {
-    "default": "pi_default.webp",
-    "happy": "pi_happy.webp",
-    "cheer": "pi_cheer.webp",
-    "sad": "pi_sad.webp",
-    "surprised": "pi_surprised.webp"
-   },
-   "image_status": "아직 만들지 않음",
-   "art_notes": "",
-   "status": "draft"
-  },
-  {
-   "id": "force",
-   "name_ko": "포시",
-   "name_en": "Force",
-   "field": "힘 · 운동",
-   "appearance": "주황과 은색 줄무늬가 층층이 교차한 팽이·용수철 모양 몸. 아래에 단단한 스프링 다리가 있어 위아래로 통통 튐.",
-   "personality": {
-    "traits": [
-     "도전 정신",
-     "승부욕",
-     "추진력",
-     "용감함"
-    ],
-    "summary": "지치지 않는 추진력으로 벽을 만나면 스프링처럼 튕겨 돌파하는 돌격대장."
-   },
-   "speech": {
-    "honorific": "반말",
-    "tone_keywords": [
-     "힘참",
-     "짧고 굵게",
-     "도전"
-    ],
-    "sample": "가속 준비! 하나, 둘, 셋, 출발!",
-    "voice": {
-     "pitch": 1.1,
-     "speed": 1.2,
-     "note": "안드로이드 기본 TTS의 setPitch/setSpeechRate 값(1.0이 보통)"
-    }
-   },
-   "expressions": {
-    "default": "force_default.webp",
-    "happy": "force_happy.webp",
-    "cheer": "force_cheer.webp",
-    "sad": "force_sad.webp",
-    "surprised": "force_surprised.webp"
-   },
-   "image_status": "아직 만들지 않음",
-   "art_notes": "",
-   "status": "draft"
-  },
-  {
-   "id": "echo",
-   "name_ko": "에코",
-   "name_en": "Echo",
-   "field": "소리 · 파동",
-   "appearance": "차분한 민트빛 구체에 보라색 큰 헤드폰. 몸 아래쪽에 음파와 음표 무늬.",
-   "personality": {
-    "traits": [
-     "유쾌함",
-     "리듬감",
-     "경청",
-     "공감"
-    ],
-    "summary": "세상의 모든 소리를 음악으로 듣고 흥얼거리며, 친구의 작은 고민도 귀 기울여 듣는다."
-   },
-   "speech": {
-    "honorific": "반말",
-    "tone_keywords": [
-     "리듬",
-     "흥얼",
-     "유쾌"
-    ],
-    "sample": "둠칫둠칫~ 오늘의 첫 박자를 시작해 볼까?",
-    "voice": {
-     "pitch": 1.1,
-     "speed": 1.05,
-     "note": "안드로이드 기본 TTS의 setPitch/setSpeechRate 값(1.0이 보통)"
-    }
-   },
-   "expressions": {
-    "default": "echo_default.webp",
-    "happy": "echo_happy.webp",
-    "cheer": "echo_cheer.webp",
-    "sad": "echo_sad.webp",
-    "surprised": "echo_surprised.webp"
-   },
-   "image_status": "아직 만들지 않음",
-   "art_notes": "",
-   "status": "draft"
-  }
- ]
+  ]
 }
