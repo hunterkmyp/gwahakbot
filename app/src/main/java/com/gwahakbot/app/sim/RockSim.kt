@@ -58,7 +58,9 @@ fun RockSim(preselect: String?) {
         FilterChip(selected = zoom, onClick = { zoom = !zoom }, label = { EmojiText("🔍 돋보기") })
     }
     Spacer(Modifier.height(6.dp))
-    Canvas(Modifier.fillMaxWidth().height(150.dp)) {
+    SceneImage("sim_n79", when (rock.key) { "화강암" -> 1; "현무암" -> 2; "사암" -> 3; "역암" -> 5; "석회암" -> 6; else -> 4 })
+    Spacer(Modifier.height(6.dp))
+    if (zoom) Canvas(Modifier.fillMaxWidth().height(150.dp)) {
         val pad = 14.dp.toPx()
         val w = size.width - pad * 2
         val h = size.height - pad * 2

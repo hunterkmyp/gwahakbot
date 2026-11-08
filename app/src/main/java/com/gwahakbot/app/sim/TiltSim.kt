@@ -65,21 +65,7 @@ fun TiltSim(tilted: Boolean) {
     val season = seasonAt(f)
     Text("해 둘레를 도는 지구의 자전축이 기울어 있다면 어떻게 될까요? 공전시켜 봐요.", style = MaterialTheme.typography.bodyLarge)
     Spacer(Modifier.height(6.dp))
-    Canvas(Modifier.fillMaxWidth().height(190.dp)) {
-        val sx = size.width * 0.3f; val sy = size.height / 2f; val r = 70.dp.toPx()
-        drawCircle(Color(0xFFFFCA28), 16.dp.toPx(), Offset(sx, sy))
-        drawCircle(Color(0xFF9E9E9E), r, Offset(sx, sy), style = Stroke(1.dp.toPx()))
-        val angle = (-90.0 + 90.0 * f) * Math.PI / 180.0
-        val ex = sx + (r * cos(angle)).toFloat(); val ey = sy + (r * sin(angle)).toFloat()
-        val er = 12.dp.toPx()
-        drawCircle(Color(0xFF42A5F5), er, Offset(ex, ey))
-        // 자전축: 공간에서 고정되어 왼쪽 위로 23도 기울어 있다
-        val axisLen = 24.dp.toPx()
-        val tilt = if (tilted) 23.0 * Math.PI / 180.0 else 0.0
-        val ax = (-sin(tilt) * axisLen).toFloat(); val ay = (-cos(tilt) * axisLen).toFloat()
-        drawLine(Color(0xFFE53935), Offset(ex - ax, ey - ay), Offset(ex + ax, ey + ay), 2.dp.toPx())
-        drawCircle(Color(0x33E53935), er + 6.dp.toPx(), Offset(ex, ey), style = Stroke(1.dp.toPx()))
-    }
+    SceneImage(if (tilted) "sim_n85" else "sim_n86", sceneFrame((((f % 4f) + 4f) % 4f) / 4f))
     Text(SEASON_NAMES[season] + if (runs == 0) "" else " 위치", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
     Text(if (runs == 0) "버튼을 눌러 지구를 한 바퀴 돌려요." else tiltText(tilted, season), style = MaterialTheme.typography.bodyLarge)
     Spacer(Modifier.height(8.dp))

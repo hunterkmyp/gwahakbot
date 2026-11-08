@@ -75,13 +75,7 @@ fun BreathSim(pulse: Boolean = false) {
         FilterChip(selected = active, onClick = { active = true; running = 0; time = 0f }, label = { com.gwahakbot.app.ui.EmojiText("🏃 제자리 뛰기 후") })
     }
     Spacer(Modifier.height(6.dp))
-    Canvas(Modifier.fillMaxWidth().height(130.dp)) {
-        val c = Offset(size.width / 2f, size.height / 2f)
-        if (pulse) drawCircle(Color(0xFFE53935), (20 + 30 * size01).dp.toPx(), c) else {
-            drawCircle(Color(0xFFFFCC80), (28 + 26 * size01).dp.toPx(), c)
-            drawCircle(Color(0xFFEF9A9A), (14 + 14 * size01).dp.toPx(), c)
-        }
-    }
+    SceneImage(if (pulse) "sim_n66" else "sim_n65", if (pulse) (if (!active) (if (running == 0) 1 else if (time >= 12f) 3 else 2) else (if (running == 0) 4 else 5)) else (if (!active) (if (running == 0) 1 else 2) else (if (running == 0) 3 else 4)))
     Text(if (running == 0) "버튼을 눌러 12초 동안 세어 봐요." else (if (pulse) "맥박: " else "호흡 횟수: ") + "${counted}번" + if (time >= 12f) " (12초). " + (if (pulse) pulseText(active) else breathText(active)) else "", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
     Spacer(Modifier.height(8.dp))
     Button(onClick = { running += 1 }) { Text(if (running == 0) "⏱️ 세기 시작" else "다시 세기") }

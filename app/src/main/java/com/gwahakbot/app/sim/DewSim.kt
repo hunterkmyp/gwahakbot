@@ -85,28 +85,7 @@ fun DewSim() {
         FilterChip(selected = winter, onClick = { winter = true; runs = 0; t = 0f }, label = { EmojiText("❄️ 추운 겨울") })
     }
     Spacer(Modifier.height(6.dp))
-    Canvas(Modifier.fillMaxWidth().height(170.dp)) {
-        val night = if (runs == 0) 0f else t
-        drawRect(Color(0xFF263238).copy(alpha = 0.2f + 0.6f * night), Offset(0f, 0f), androidx.compose.ui.geometry.Size(size.width, size.height))
-        if (clear) drawCircle(Color(0xFFFFF59D), 12.dp.toPx(), Offset(size.width * 0.8f, 30.dp.toPx()))
-        else { drawCircle(Color(0xFFB0BEC5), 16.dp.toPx(), Offset(size.width * 0.72f, 30.dp.toPx())); drawCircle(Color(0xFFB0BEC5), 20.dp.toPx(), Offset(size.width * 0.82f, 34.dp.toPx())) }
-        // 풀잎
-        val bx = size.width * 0.3f; val by = size.height - 20.dp.toPx()
-        val leaf = Path().apply { moveTo(bx, by); quadraticBezierTo(bx + size.width * 0.2f, by - 110.dp.toPx(), bx + size.width * 0.4f, by - 30.dp.toPx()); quadraticBezierTo(bx + size.width * 0.2f, by - 70.dp.toPx(), bx, by) }
-        drawPath(leaf, Color(0xFF43A047))
-        if (runs > 0 && kind != "none") {
-            for (k in 0 until 14) {
-                val f = 0.08f + k * 0.065f
-                val x = bx + size.width * 0.4f * f + 2.dp.toPx()
-                val y = by - (110.dp.toPx() * 2f * f * (1f - f)) - 6.dp.toPx()
-                val a = (t * 1.5f - f * 0.4f).coerceIn(0f, 1f)
-                if (kind == "dew") drawCircle(Color(0xFFB3E5FC).copy(alpha = a), 4.dp.toPx(), Offset(x, y))
-                else drawCircle(Color.White.copy(alpha = a), 3.5.dp.toPx(), Offset(x, y))
-            }
-        }
-        val tl = measurer.measure("풀잎 온도 $cur ℃", TextStyle(fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Color.White))
-        drawText(tl, topLeft = Offset(10.dp.toPx(), 10.dp.toPx()))
-    }
+    SceneImage("sim_n80", if (runs == 0) 1 else when (kind) { "none" -> 2; "dew" -> (3 + (t * 2).toInt()).coerceAtMost(4); else -> (5 + (t * 2).toInt()).coerceAtMost(6) })
     Spacer(Modifier.height(4.dp))
     Text(
         when { runs == 0 -> "버튼을 누르면 밤이 지나가요."; t < 1f -> "밤이 깊어 가요… 풀잎이 식어요."; else -> dewText(clear, winter) },

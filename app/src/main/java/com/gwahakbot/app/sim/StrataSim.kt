@@ -83,29 +83,7 @@ fun StrataSim(fossilFocus: Boolean) {
         style = MaterialTheme.typography.bodyLarge
     )
     Spacer(Modifier.height(6.dp))
-    Canvas(Modifier.fillMaxWidth().height(190.dp)) {
-        val boxW = size.width * 0.6f
-        val left = (size.width - boxW) / 2f
-        val bottom = size.height - 6.dp.toPx()
-        val lh = (28f - 10f * press).dp.toPx()
-        drawRect(Color(0xFFECEFF1), Offset(left, bottom - MAX_LAYERS * 28.dp.toPx()), Size(boxW, MAX_LAYERS * 28.dp.toPx()))
-        layers.forEachIndexed { i, tp ->
-            val y = bottom - lh * (i + 1)
-            val s = SEDIMENTS[tp]
-            drawRect(s.color, Offset(left, y), Size(boxW, lh))
-            if (tp == 0) for (k in 0 until 6) drawCircle(Color(0xFF616161), 5.dp.toPx(), Offset(left + 18.dp.toPx() + k * (boxW - 36.dp.toPx()) / 5f, y + lh / 2f), style = Stroke(1.5f))
-            if (tp == 1) for (k in 0 until 24) drawCircle(Color(0xFFD1A85F), 1.4.dp.toPx(), Offset(left + 6.dp.toPx() + (k * 37 % 100) / 100f * (boxW - 12.dp.toPx()), y + 4.dp.toPx() + (k * 53 % 100) / 100f * (lh - 8.dp.toPx())))
-            if (i in fossilAt) {
-                val c = Offset(left + boxW * 0.5f, y + lh / 2f)
-                drawCircle(Color.White, 7.dp.toPx(), c); drawCircle(Color(0xFF455A64), 7.dp.toPx(), c, style = Stroke(1.5f)); drawCircle(Color(0xFF455A64), 3.dp.toPx(), c, style = Stroke(1.5f))
-            }
-            drawRect(Color(0x44000000), Offset(left, y), Size(boxW, lh), style = Stroke(1f))
-        }
-        val up = measurer.measure("나중에 쌓인 층(위)", TextStyle(color = androidx.compose.ui.graphics.Color(0xFFE2E8F0), fontSize = 11.sp))
-        drawText(up, topLeft = Offset(left + boxW + 8.dp.toPx(), bottom - MAX_LAYERS * 28.dp.toPx()))
-        val dn = measurer.measure("먼저 쌓인 층(아래)", TextStyle(color = androidx.compose.ui.graphics.Color(0xFFE2E8F0), fontSize = 11.sp))
-        drawText(dn, topLeft = Offset(left + boxW + 8.dp.toPx(), bottom - 16.dp.toPx()))
-    }
+    SceneImage(if (fossilFocus) "sim_n82" else "sim_n81", if (fossilFocus) (if (hardened) 6 else if (press > 0f) 5 else (1 + layers.size).coerceAtMost(4)) else (1 + layers.size).coerceAtMost(6))
     Spacer(Modifier.height(4.dp))
     Text(
         when {

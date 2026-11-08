@@ -74,49 +74,7 @@ fun RotationSim(mode: RotationMode) {
         style = MaterialTheme.typography.bodyLarge
     )
     Spacer(Modifier.height(8.dp))
-    Canvas(Modifier.fillMaxWidth().height(240.dp)) {
-        val w = size.width
-        val h = size.height
-        drawRect(Color(0xFF0D1B3E))
-        if (mode == RotationMode.ROTATE) {
-            val cx = w * 0.62f
-            val cy = h / 2f
-            val r = 76.dp.toPx()
-            // 해와 햇빛
-            drawCircle(Color(0xFFFFC107), 26.dp.toPx(), Offset(34.dp.toPx(), cy))
-            for (k in -2..2) drawLine(Color(0x88FFE082), Offset(64.dp.toPx(), cy + k * 30.dp.toPx()), Offset(cx - r - 6.dp.toPx(), cy + k * 24.dp.toPx()), 2.dp.toPx())
-            // 지구 (밤 쪽은 어둡게)
-            drawCircle(Color(0xFF4FC3F7), r, Offset(cx, cy))
-            for (i in 0 until 3) {
-                val a = (angle + i * 120f + 20f) * PI.toFloat() / 180f
-                drawCircle(Color(0xFF66BB6A), 16.dp.toPx(), Offset(cx + cos(a) * r * 0.5f, cy - sin(a) * r * 0.5f))
-            }
-            drawArc(Color(0xCC0D1B3E), -90f, 180f, true, Offset(cx - r, cy - r), Size(r * 2, r * 2))
-            // 북극에서 본 자전 방향(반시계)
-            drawArc(Color.White, 200f, -90f, false, Offset(cx - r - 14.dp.toPx(), cy - r - 14.dp.toPx()), Size((r + 14.dp.toPx()) * 2, (r + 14.dp.toPx()) * 2), style = Stroke(2.dp.toPx()))
-            // 지구 위의 아이
-            val a = angle * PI.toFloat() / 180f
-            val px = cx + cos(a) * r
-            val py = cy - sin(a) * r
-            drawCircle(Color.White, 9.dp.toPx(), Offset(px, py))
-            drawCircle(Color(0xFFE53935), 6.dp.toPx(), Offset(px, py))
-        } else {
-            val cx = w / 2f
-            val cy = h / 2f
-            val orbit = 86.dp.toPx()
-            drawCircle(Color(0xFFFFC107), 22.dp.toPx(), Offset(cx, cy))
-            drawCircle(Color(0x55FFFFFF), orbit, Offset(cx, cy), style = Stroke(1.5.dp.toPx()))
-            // 지나온 길
-            if (angle > 0f) drawArc(Color(0xFF4FC3F7), 0f, -angle.coerceAtMost(359.9f), false, Offset(cx - orbit, cy - orbit), Size(orbit * 2, orbit * 2), style = Stroke(3.dp.toPx()))
-            val a = angle * PI.toFloat() / 180f
-            val ex = cx + cos(a) * orbit
-            val ey = cy - sin(a) * orbit
-            val er = 15.dp.toPx()
-            drawCircle(Color(0xFF4FC3F7), er, Offset(ex, ey))
-            drawCircle(Color(0xFF66BB6A), er * 0.4f, Offset(ex - er * 0.2f, ey - er * 0.1f))
-            drawArc(Color(0xCC0D1B3E), -angle - 90f, 180f, true, Offset(ex - er, ey - er), Size(er * 2, er * 2))
-        }
-    }
+    SceneImage(if (mode == RotationMode.ROTATE) "sim_n75" else "sim_n76", if (mode == RotationMode.ROTATE) sceneFrame((((angle - 180f) % 360f) + 360f) % 360f / 360f) else sceneFrame(angle / 360f))
     Spacer(Modifier.height(8.dp))
     val text = if (mode == RotationMode.ROTATE) {
         val day = isDaytime(angle)

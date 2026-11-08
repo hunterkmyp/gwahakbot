@@ -68,14 +68,7 @@ fun PhotosynthesisSim() {
         FilterChip(selected = co2, onClick = { co2 = !co2; runs = 0; t = 0f }, label = { EmojiText("🫧 이산화 탄소") })
     }
     Spacer(Modifier.height(6.dp))
-    Canvas(Modifier.fillMaxWidth().height(160.dp)) {
-        drawRect(if (light) Color(0xFFFFF9C4) else Color(0xFF455A64), Offset(0f, 0f), Size(size.width, size.height))
-        val cx = size.width / 2f
-        drawRect(Color(0xFF6D4C41), Offset(cx - 3.dp.toPx(), size.height - 70.dp.toPx()), Size(6.dp.toPx(), 70.dp.toPx()))
-        val leaf = Path().apply { moveTo(cx, size.height - 60.dp.toPx()); quadraticBezierTo(cx + 70.dp.toPx(), size.height - 120.dp.toPx(), cx + 80.dp.toPx(), size.height - 70.dp.toPx()); quadraticBezierTo(cx + 30.dp.toPx(), size.height - 50.dp.toPx(), cx, size.height - 60.dp.toPx()) }
-        drawPath(leaf, if (runs > 0 && ok) Color(0xFF2E7D32) else Color(0xFF8BC34A))
-        if (runs > 0 && ok) for (k in 0 until 6) drawCircle(Color(0xFFE3F2FD), 5.dp.toPx(), Offset(cx + 30.dp.toPx() + (k % 3) * 14.dp.toPx(), size.height - 90.dp.toPx() - t * (30 + k * 12).dp.toPx()))
-    }
+    SceneImage("sim_n69", if (runs == 0) 2 else if (!light) 1 else if (!ok) 6 else (3 + (t * 3).toInt()).coerceAtMost(5))
     Text(if (runs == 0) "버튼을 눌러 잎을 관찰해요." else if (t < 1f) "잎을 관찰하는 중…" else photoText(light, water, co2), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
     Spacer(Modifier.height(8.dp))
     Button(onClick = { runs += 1 }) { EmojiText(if (runs == 0) "🔍 관찰하기" else "다시 보기") }

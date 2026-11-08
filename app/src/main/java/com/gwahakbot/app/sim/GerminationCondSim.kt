@@ -67,25 +67,7 @@ fun GerminationCondSim() {
         FilterChip(selected = air, onClick = { air = !air; runs = 0; t = 0f }, label = { EmojiText(if (air) "🌬️ 공기 있음" else "🚫 공기 막음") })
     }
     Spacer(Modifier.height(6.dp))
-    Canvas(Modifier.fillMaxWidth().height(170.dp)) {
-        val cx = size.width / 2f
-        val w = 110.dp.toPx(); val top = 40.dp.toPx(); val h = 100.dp.toPx()
-        drawRect(Color(0xFF8D6E63), Offset(cx - w / 2f, top + 20.dp.toPx()), Size(w, h - 20.dp.toPx()))
-        if (water) drawRect(Color(0x5581D4FA), Offset(cx - w / 2f, top + 20.dp.toPx()), Size(w, h - 20.dp.toPx()))
-        drawRect(Color(0xFF546E7A), Offset(cx - w / 2f, top), Size(w, h), style = Stroke(3.dp.toPx()))
-        // 씨앗
-        drawCircle(Color(0xFFA1887F), 8.dp.toPx(), Offset(cx, top + 60.dp.toPx()))
-        // 싹
-        if (runs > 0 && ok) {
-            val g = 50.dp.toPx() * t
-            drawLine(Color(0xFF43A047), Offset(cx, top + 52.dp.toPx()), Offset(cx, top + 52.dp.toPx() - g), 5.dp.toPx())
-            if (t > 0.5f) {
-                drawCircle(Color(0xFF66BB6A), 9.dp.toPx() * (t - 0.5f) * 2f, Offset(cx - 8.dp.toPx(), top + 52.dp.toPx() - g))
-                drawCircle(Color(0xFF66BB6A), 9.dp.toPx() * (t - 0.5f) * 2f, Offset(cx + 8.dp.toPx(), top + 52.dp.toPx() - g))
-            }
-        }
-        if (!air) drawRect(Color(0x88607D8B), Offset(cx - w / 2f - 4.dp.toPx(), top - 8.dp.toPx()), Size(w + 8.dp.toPx(), 10.dp.toPx()))
-    }
+    SceneImage("sim_n64", if (runs == 0 || !ok) 1 else sceneFrame(t))
     Spacer(Modifier.height(4.dp))
     Text(
         when { runs == 0 -> "조건을 고르고 '며칠 기다리기'를 눌러요."; t < 1f -> "기다리는 중…"; else -> germinationResult(water, warm, air) },

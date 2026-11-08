@@ -66,68 +66,7 @@ fun ErosionSim(askWhere: Boolean) {
         style = MaterialTheme.typography.bodyLarge
     )
     Spacer(Modifier.height(8.dp))
-    Canvas(Modifier.fillMaxWidth().height(180.dp)) {
-        val panelW = size.width * 0.44f
-        val ground = size.height - 30.dp.toPx()
-        val topY = 18.dp.toPx()
-        val fullH = ground - topY
-
-        // 한 언덕을 그린다. x0: 왼쪽 끝, steep: 가파른지 여부
-        fun drawHill(x0: Float, steep: Boolean) {
-            val h = fullH * hillHeightRatio(steep)
-            val startY = ground - h
-            val loss = erosionLoss(steep)
-            // 깎여 나간 만큼 언덕 표면이 아래로 내려온다(발끝일수록 많이).
-            val maxDrop = loss * h * 0.8f
-            val steps = 24
-            val surface = Path()
-            surface.moveTo(x0, startY)
-            for (i in 1..steps) {
-                val f = i / steps.toFloat()
-                surface.lineTo(x0 + panelW * f, startY + h * f + maxDrop * t * f)
-            }
-            surface.lineTo(x0 + panelW, ground)
-            surface.lineTo(x0, ground)
-            surface.close()
-            drawPath(surface, SOIL)
-            drawPath(surface, SOIL_DARK, style = Stroke(1.5f))
-
-            // 물이 언덕 표면을 따라 흐른다.
-            if (t > 0f) {
-                val endF = t
-                var px = x0
-                var py = startY
-                val wp = Path()
-                wp.moveTo(x0 + panelW * 0.02f, startY - 4.dp.toPx())
-                for (i in 1..steps) {
-                    val f = i / steps.toFloat()
-                    if (f > endF) break
-                    wp.lineTo(x0 + panelW * f, startY + h * f + maxDrop * t * f - 4.dp.toPx())
-                    px = x0 + panelW * f
-                    py = startY + h * f + maxDrop * t * f - 4.dp.toPx()
-                }
-                drawPath(wp, WATER_FLOW, style = Stroke(4.dp.toPx()))
-                drawCircle(WATER_FLOW, 4.dp.toPx(), Offset(px, py))
-            }
-
-            // 쓸려 내려온 흙 알갱이가 발끝에 쌓인다.
-            val pile = (loss * 40f * t).toInt()
-            for (k in 0 until pile) {
-                val cx = x0 + panelW + 6.dp.toPx() + (k % 8) * 7.dp.toPx()
-                val cy = ground - 4.dp.toPx() - (k / 8) * 6.dp.toPx()
-                drawCircle(SOIL, 3.dp.toPx(), Offset(cx, cy))
-            }
-
-            val label = measurer.measure(
-                if (steep) "가파른 언덕" else "완만한 언덕",
-                TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Bold)
-            )
-            drawText(label, topLeft = Offset(x0 + panelW / 2f - label.size.width / 2f, ground + 6.dp.toPx()))
-        }
-
-        drawHill(size.width * 0.02f, steep = true)
-        drawHill(size.width * 0.54f, steep = false)
-    }
+    SceneImage("sim_n77", if (runs == 0) 1 else sceneFrame(t))
     Spacer(Modifier.height(4.dp))
     Text(
         when {

@@ -44,34 +44,7 @@ fun SeasonSim() {
     val measurer = rememberTextMeasurer()
     Text("계절을 바꿔 가며 한낮의 해의 높이와 낮의 길이를 비교해 봐요.", style = MaterialTheme.typography.bodyLarge)
     Spacer(Modifier.height(8.dp))
-    Canvas(Modifier.fillMaxWidth().height(200.dp)) {
-        val gy = size.height - 30.dp.toPx()
-        val cx = size.width / 2f
-        val r = size.width * 0.42f
-        drawLine(Color(0xFF66BB6A), Offset(0f, gy), Offset(size.width, gy), strokeWidth = 4.dp.toPx())
-        // 해가 지나가는 길: 낮이 길수록 길이 길고, 높을수록 높이 솟는다.
-        val alt = noonAltitude(s)
-        val half = (dayHours(s) / 24f) * PI.toFloat() * 1.0f // 반원의 절반 각도 느낌
-        val span = (dayHours(s) / 15f) * r
-        val peak = (sin(alt * PI / 180.0)).toFloat() * (gy - 24.dp.toPx())
-        val steps = 40
-        var prev: Offset? = null
-        for (k in 0..steps) {
-            val u = k / steps.toFloat() * 2f - 1f
-            val p = Offset(cx + u * span, gy - (1f - u * u) * peak)
-            prev?.let { drawLine(Color(0x88FFB300), it, p, strokeWidth = 2.dp.toPx()) }
-            prev = p
-        }
-        // 한낮의 해와 햇빛 각도
-        drawCircle(Color(0xFFFFEE58), 14.dp.toPx(), Offset(cx, gy - peak))
-        drawLine(Color(0xFFFFB300), Offset(cx, gy - peak), Offset(cx - peak / 3f * cos(alt * PI / 180.0).toFloat().coerceAtLeast(0.1f) * 2f, gy), strokeWidth = 1.5f.dp.toPx())
-        val tr = measurer.measure("한낮 해 높이 ${alt}°", TextStyle(color = androidx.compose.ui.graphics.Color(0xFFE2E8F0), fontSize = 13.sp))
-        drawText(tr, topLeft = Offset(8.dp.toPx(), 6.dp.toPx()))
-        // 낮의 길이 막대
-        val bw = size.width - 16.dp.toPx()
-        drawRect(Color(0xFF263238), Offset(8.dp.toPx(), gy + 10.dp.toPx()), Size(bw, 10.dp.toPx()))
-        drawRect(Color(0xFFFFCA28), Offset(8.dp.toPx(), gy + 10.dp.toPx()), Size(bw * dayHours(s) / 24f, 10.dp.toPx()))
-    }
+    SceneImage("sim_n72", intArrayOf(4, 6, 4, 2)[s])
     Spacer(Modifier.height(8.dp))
     Text(
         "${SEASONS[s]}: 한낮 해의 높이 ${noonAltitude(s)}°, 낮의 길이 ${dayHours(s)}시간. " + when (s) {

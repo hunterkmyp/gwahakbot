@@ -49,46 +49,7 @@ fun MoonSim() {
     val deg = step * 45
     Text("달을 지구 둘레로 돌려 보면서, 지구에서 보이는 달의 모양을 봐요.", style = MaterialTheme.typography.bodyLarge)
     Spacer(Modifier.height(8.dp))
-    Canvas(Modifier.fillMaxWidth().height(200.dp)) {
-        val half = size.width / 2f
-        // 왼쪽: 위에서 본 해-지구-달
-        val cx = half * 0.62f
-        val cy = size.height / 2f
-        val orbit = 62.dp.toPx()
-        drawCircle(Color(0xFFFFEE58), 16.dp.toPx(), Offset(14.dp.toPx(), cy))
-        // 해 쪽에서 오는 빛
-        for (k in -2..2) {
-            drawLine(Color(0x55FFD54F), Offset(32.dp.toPx(), cy + k * 22.dp.toPx()), Offset(cx - orbit - 14.dp.toPx(), cy + k * 22.dp.toPx()), strokeWidth = 1.5f.dp.toPx())
-        }
-        drawCircle(Color(0x33607D8B), orbit, Offset(cx, cy), style = Stroke(1.5f.dp.toPx()))
-        drawCircle(Color(0xFF42A5F5), 14.dp.toPx(), Offset(cx, cy))
-        // 달: deg=0이면 해와 지구 사이(왼쪽), 시계 반대 방향으로 돈다.
-        val rad = deg * PI / 180.0
-        val mx = cx - (orbit * cos(rad)).toFloat()
-        val my = cy + (orbit * sin(rad)).toFloat()
-        drawCircle(Color(0xFFB0BEC5), 8.dp.toPx(), Offset(mx, my))
-        // 오른쪽: 지구에서 본 달
-        val vx = half * 1.5f
-        val r = 44.dp.toPx()
-        val dark = Color(0xFF37474F)
-        val lit = Color(0xFFFFF8E1)
-        drawCircle(dark, r, Offset(vx, cy))
-        val k = cos(rad).toFloat()
-        val waxing = sin(rad) > 0.0
-        val s = sin(rad)
-        if (abs(s) < 1e-6) {
-            if (k < 0f) drawCircle(lit, r, Offset(vx, cy)) // 보름달
-        } else {
-            // 밝은 반쪽: 차오를 때 오른쪽, 기울 때 왼쪽
-            drawArc(lit, if (waxing) -90f else 90f, 180f, true, Offset(vx - r, cy - r), Size(2 * r, 2 * r))
-            val rx = abs(k) * r
-            if (rx > 0.5f) {
-                // 초승 쪽은 어두운 타원으로 덮고, 보름 쪽은 밝은 타원을 더한다.
-                drawOval(if (k > 0f) dark else lit, Offset(vx - rx, cy - r), Size(2 * rx, 2 * r))
-            }
-        }
-        drawCircle(Color(0x66FFFFFF), r, Offset(vx, cy), style = Stroke(1.dp.toPx()))
-    }
+    SceneImage("sim_n71", intArrayOf(1, 2, 3, 4, 5, 6, 6, 1)[step])
     Spacer(Modifier.height(8.dp))
     Text(
         "${moonPhaseName(deg)} — 밝게 보이는 부분 ${(moonLitFraction(deg) * 100).toInt()}%",

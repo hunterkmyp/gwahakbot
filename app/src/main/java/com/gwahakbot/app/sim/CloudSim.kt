@@ -61,32 +61,7 @@ fun CloudSim() {
         FilterChip(selected = dust, onClick = { dust = true; runs = 0; t = 0f }, label = { Text("수증기 + 먼지(연기)") })
     }
     Spacer(Modifier.height(6.dp))
-    Canvas(Modifier.fillMaxWidth().height(190.dp)) {
-        val cx = size.width / 2f
-        val w = 120.dp.toPx(); val top = 10.dp.toPx(); val h = 165.dp.toPx()
-        drawRoundRect(Color(0xFF90A4AE), Offset(cx - w / 2f, top), Size(w, h), CornerRadius(12.dp.toPx()))
-        drawRect(Color(0x9981D4FA), Offset(cx - w / 2f, top + h - 40.dp.toPx()), Size(w, 40.dp.toPx()))
-        drawRoundRect(Color(0xFF546E7A), Offset(cx - w / 2f, top), Size(w, h), CornerRadius(12.dp.toPx()), style = Stroke(3.dp.toPx()))
-        // 수증기: 눈에 안 보이므로 아주 희미한 점
-        for (k in 0 until 14) {
-            val x = cx - w / 2f + 10.dp.toPx() + ((k * 0.618f) % 1f) * (w - 20.dp.toPx())
-            val y = top + 20.dp.toPx() + ((k * 0.382f + 0.1f) % 1f) * (h - 70.dp.toPx())
-            drawCircle(Color(0x2290A4AE), 3.dp.toPx(), Offset(x, y))
-        }
-        if (dust) for (k in 0 until 8) {
-            val x = cx - w / 2f + 14.dp.toPx() + ((k * 0.754f + 0.2f) % 1f) * (w - 28.dp.toPx())
-            val y = top + 20.dp.toPx() + ((k * 0.466f + 0.3f) % 1f) * (h - 70.dp.toPx())
-            drawCircle(Color(0xFF8D6E63), 1.8.dp.toPx(), Offset(x, y))
-        }
-        if (cloudForms(dust, runs > 0)) {
-            for (k in 0 until 9) {
-                val x = cx - w / 2f + 16.dp.toPx() + ((k * 0.618f) % 1f) * (w - 32.dp.toPx())
-                val y = top + 24.dp.toPx() + ((k * 0.382f + 0.1f) % 1f) * (h - 80.dp.toPx())
-                drawCircle(Color.White.copy(alpha = 0.95f * t), (10 + 12 * t).dp.toPx(), Offset(x, y))
-                drawCircle(Color(0x44607D8B).copy(alpha = 0.4f * t), (10 + 10 * t).dp.toPx(), Offset(x, y), style = Stroke(1f))
-            }
-        }
-    }
+    SceneImage("sim_n78", if (runs == 0) 1 else if (!dust) 2 else (2 + (t * 4).toInt()).coerceAtMost(6))
     Spacer(Modifier.height(4.dp))
     Text(
         when { runs == 0 -> "버튼을 누르면 병 뚜껑을 위로 당겨 공기를 빼요."; t < 1f -> "병 속이 차가워지는 중…"; else -> cloudResult(dust) },

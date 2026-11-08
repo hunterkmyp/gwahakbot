@@ -58,19 +58,7 @@ fun GerminationSim(planted: Int, sprouted: Int) {
     val cols = 10
     val rows = ceil(planted / cols.toFloat()).toInt()
     val shown = (sprouted * p).toInt()
-    Canvas(Modifier.fillMaxWidth().height((rows * 28 + 12).dp)) {
-        val cell = size.width / cols
-        for (i in 0 until planted) {
-            val cx = cell * (i % cols) + cell / 2f
-            val cy = 6.dp.toPx() + 28.dp.toPx() * (i / cols) + 14.dp.toPx()
-            drawCircle(Color(0xFF8D6E63), 8.dp.toPx(), Offset(cx, cy + 4.dp.toPx()))
-            if (i < shown) {
-                drawLine(Color(0xFF43A047), Offset(cx, cy + 2.dp.toPx()), Offset(cx, cy - 8.dp.toPx()), 3.dp.toPx())
-                drawCircle(Color(0xFF66BB6A), 5.dp.toPx(), Offset(cx - 4.dp.toPx(), cy - 9.dp.toPx()))
-                drawCircle(Color(0xFF66BB6A), 5.dp.toPx(), Offset(cx + 4.dp.toPx(), cy - 9.dp.toPx()))
-            }
-        }
-    }
+    SceneImage("sim_n63", sceneFrame(p * sprouted / planted.toFloat()))
     Spacer(Modifier.height(4.dp))
     Text(
         if (runs == 0) "시작을 누르면 씨앗이 싹을 틔워요."

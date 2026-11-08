@@ -66,6 +66,8 @@ fun FoodChainSim() {
     Spacer(Modifier.height(6.dp))
     Text(FOOD_CHAIN[sel] + " : " + foodRole(sel), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
     Spacer(Modifier.height(6.dp))
+    SceneImage("sim_n68", sel + 1)
+    Spacer(Modifier.height(6.dp))
     Canvas(Modifier.fillMaxWidth().height(60.dp)) {
         val n = FOOD_CHAIN.size
         for (i in 0 until n) {

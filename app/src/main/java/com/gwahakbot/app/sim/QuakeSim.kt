@@ -63,30 +63,7 @@ fun QuakeSim() {
         }
     }
     Spacer(Modifier.height(6.dp))
-    Canvas(Modifier.fillMaxWidth().height(200.dp)) {
-        val cx = size.width / 2f
-        val groundY = size.height - 24.dp.toPx()
-        val amp = listOf(2f, 6f, 10f)[strength].dp.toPx()
-        val running = runs > 0 && t < 1f
-        val plateX = if (running) amp * sin(t * 90f) * (1f - t * 0.5f) else 0f
-        drawRect(Color(0xFF6D4C41), Offset(cx - 90.dp.toPx() + plateX, groundY), Size(180.dp.toPx(), 12.dp.toPx()))
-        val bw = 44.dp.toPx(); val bh = 24.dp.toPx()
-        val collapsed = runs > 0 && towerCollapses(strength) && t > 0.45f
-        val fall = if (collapsed) ((t - 0.45f) / 0.55f).coerceIn(0f, 1f) else 0f
-        for (i in 0 until 6) {
-            val sway = if (running) plateX * (1f + i * 0.35f) else 0f
-            val color = listOf(Color(0xFFE53935), Color(0xFFFB8C00), Color(0xFFFDD835), Color(0xFF43A047), Color(0xFF1E88E5), Color(0xFF8E24AA))[i]
-            val dir = if (i % 2 == 0) 1f else -1f
-            val dx = if (collapsed) dir * (20 + 14 * i) * fall.dp.toPx() / 1f else 0f
-            val x = cx - bw / 2f + sway + dx
-            val y0 = groundY - bh * (i + 1)
-            val y = if (collapsed) y0 + (groundY - bh - y0) * fall else y0
-            rotate(if (collapsed) dir * 40f * fall else 0f, pivot = Offset(x + bw / 2f, y + bh / 2f)) {
-                drawRect(color, Offset(x, y), Size(bw, bh))
-                drawRect(Color(0x55000000), Offset(x, y), Size(bw, bh), style = androidx.compose.ui.graphics.drawscope.Stroke(1.5f))
-            }
-        }
-    }
+    SceneImage("sim_n84", if (runs == 0) 1 else if (strength == 2) (if (t >= 1f) 6 else if (t < 0.3f) 3 else if (t < 0.5f) 4 else 5) else if (t < 1f) (if (strength == 1) 3 else 2) else 1)
     Spacer(Modifier.height(4.dp))
     Text(
         when { runs == 0 -> "버튼을 누르면 판이 흔들려요."; t < 1f -> "흔들려요…"; else -> quakeText(strength) },

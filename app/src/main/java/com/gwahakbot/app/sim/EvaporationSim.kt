@@ -66,6 +66,8 @@ fun EvaporationSim(windOnly: Boolean = false) {
     }
     Text(if (windOnly) "똑같이 젖은 수건 두 장을 빨래 건조대와 방 안에 널었어요. 어느 수건이 먼저 마를까요?" else "똑같이 젖은 천 네 장을 서로 다른 곳에 널어 놓았어요. 어느 천이 가장 먼저 마를까요?", style = MaterialTheme.typography.bodyLarge)
     Spacer(Modifier.height(8.dp))
+    SceneImage("sim_n70", if (runs == 0) 1 else sceneFrame(1f - cases.minOf { wetness(t, evapRate(it.second, it.third)) }))
+    Spacer(Modifier.height(8.dp))
     Canvas(Modifier.fillMaxWidth().height(240.dp)) {
         val colW = size.width / cases.size
         // 빨랫줄

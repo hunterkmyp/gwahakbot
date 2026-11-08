@@ -59,48 +59,7 @@ fun CondensationSim() {
     Spacer(Modifier.height(8.dp))
     val coldAmt = if (runs == 0) 0f else dropAmount(t, true)
     val warmAmt = if (runs == 0) 0f else dropAmount(t, false)
-    Canvas(Modifier.fillMaxWidth().height(210.dp)) {
-        val colW = size.width / 2f
-        val cupW = 80.dp.toPx()
-        val cupH = 110.dp.toPx()
-        val top = 24.dp.toPx()
-        listOf(coldAmt to true, warmAmt to false).forEachIndexed { i, (amt, cold) ->
-            val cx = colW * i + colW / 2f
-            val left = cx - cupW / 2f
-            // 컵 (아래가 조금 좁은 모양)
-            val cup = Path().apply {
-                moveTo(left, top); lineTo(left + cupW, top)
-                lineTo(left + cupW * 0.88f, top + cupH); lineTo(left + cupW * 0.12f, top + cupH); close()
-            }
-            drawPath(cup, Color(0x33B3E5FC))
-            drawPath(cup, Color(0xFF90A4AE), style = Stroke(3.dp.toPx()))
-            // 물
-            val waterTop = top + cupH * 0.2f
-            val water = Path().apply {
-                moveTo(left + cupW * 0.015f, waterTop); lineTo(left + cupW * 0.985f, waterTop)
-                lineTo(left + cupW * 0.88f, top + cupH); lineTo(left + cupW * 0.12f, top + cupH); close()
-            }
-            drawPath(water, if (cold) Color(0xFF81D4FA) else Color(0xFFFFCC80))
-            if (cold) {
-                drawRoundRect(Color(0xCCE1F5FE), Offset(left + cupW * 0.25f, waterTop + 4.dp.toPx()), androidx.compose.ui.geometry.Size(18.dp.toPx(), 18.dp.toPx()), androidx.compose.ui.geometry.CornerRadius(4.dp.toPx()))
-                drawRoundRect(Color(0xCCE1F5FE), Offset(left + cupW * 0.55f, waterTop + 14.dp.toPx()), androidx.compose.ui.geometry.Size(16.dp.toPx(), 16.dp.toPx()), androidx.compose.ui.geometry.CornerRadius(4.dp.toPx()))
-            }
-            // 겉면 물방울
-            val shown = (DROP_SPOTS.size * amt).toInt()
-            for (k in 0 until shown) {
-                val (a, b, _) = DROP_SPOTS[k]
-                val y = top + 8.dp.toPx() + b * (cupH - 16.dp.toPx())
-                val half = cupW / 2f - (y - top) / cupH * cupW * 0.06f
-                val x = cx - half + 6.dp.toPx() + a * (half * 2 - 12.dp.toPx())
-                val r = (2.5f + 2.5f * amt).dp.toPx()
-                drawCircle(Color(0xFF29B6F6), r, Offset(x, y))
-                drawCircle(Color(0xAAFFFFFF), r * 0.35f, Offset(x - r * 0.3f, y - r * 0.3f))
-            }
-            val label = if (cold) "🧊 얼음물" else "🥤 미지근한 물"
-            val tr = measurer.measure(label, TextStyle(color = androidx.compose.ui.graphics.Color(0xFFE2E8F0), fontSize = 13.sp))
-            drawText(tr, topLeft = Offset(cx - tr.size.width / 2f, size.height - tr.size.height.toFloat()))
-        }
-    }
+    SceneImage("sim_n73", if (runs == 0) 2 else (2 + (coldAmt * 4).toInt()).coerceAtMost(6))
     Spacer(Modifier.height(8.dp))
     Text(
         when {
