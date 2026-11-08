@@ -48,16 +48,17 @@ fun ExperimentDialog(spec: SimSpec, onDismiss: () -> Unit) {
         }
         onDismiss()
     }
+    val navBottom = com.gwahakbot.app.ui.rememberNavBottom()
     Dialog(
         onDismissRequest = close,
-        properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)
+        properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = true)
     ) {
         Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
                     .systemBarsPadding()
-                    .padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 76.dp)
+                    .padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = navBottom + 19.dp)
             ) {
                 IconText(
                     "[exp] " + titleOf(spec),

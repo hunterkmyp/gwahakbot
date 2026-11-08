@@ -109,9 +109,10 @@ fun SpaceQuizDialog(onDismiss: () -> Unit) {
         index = 0; picked = null; score = 0
     }
 
-    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+    val navBottom = com.gwahakbot.app.ui.rememberNavBottom()
+    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = true)) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-            Column(Modifier.fillMaxSize().systemBarsPadding().padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 24.dp)) {
+            Column(Modifier.fillMaxSize().systemBarsPadding().padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = navBottom + 19.dp)) {
                 Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
                     when {
                         round.isEmpty() -> {
