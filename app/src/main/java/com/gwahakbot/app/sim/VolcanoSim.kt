@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -19,6 +21,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -86,45 +89,27 @@ fun VolcanoSim() {
     }
     Text("화산 아래 땅속에는 뜨거운 마그마가 있어요. 마그마가 차오르면 어떻게 될까요?", style = MaterialTheme.typography.bodyLarge)
     Spacer(Modifier.height(6.dp))
-    Canvas(Modifier.fillMaxWidth().height(210.dp)) {
-        val cx = size.width / 2f
-        val baseY = size.height - 20.dp.toPx()
-        val shakeX = if (shakeT < 1f) 5.dp.toPx() * sin(shakeT * 40f) * (1f - shakeT) else 0f
-        drawRect(Color(0xFF6D4C41), Offset(0f, baseY), androidx.compose.ui.geometry.Size(size.width, 20.dp.toPx()))
-        val topY = baseY - 120.dp.toPx()
-        val halfBase = 110.dp.toPx(); val halfTop = 22.dp.toPx()
-        val mountain = Path().apply {
-            moveTo(cx - halfBase + shakeX, baseY); lineTo(cx - halfTop + shakeX, topY); lineTo(cx + halfTop + shakeX, topY); lineTo(cx + halfBase + shakeX, baseY); close()
-        }
-        drawPath(mountain, Color(0xFF8D6E63))
-        // 땅속 마그마(관): 흔들수록 차오름
-        val lvl = if (erupted) 1f else magmaLevel(shakes)
-        val magmaColor = lerp(Color(0xFFFF7043), Color(0xFF455A64), cool)
-        val pipeColor = lerp(Color(0xFFE64A19), Color(0xFF455A64), cool)
-        val pipeTop = baseY - 105.dp.toPx() * (0.15f + 0.85f * lvl)
-        drawRect(pipeColor, Offset(cx - 12.dp.toPx() + shakeX, pipeTop), androidx.compose.ui.geometry.Size(24.dp.toPx(), baseY - pipeTop))
-        drawCircle(lerp(Color(0xFFBF360C), Color(0xFF455A64), cool), 24.dp.toPx(), Offset(cx + shakeX, baseY))
-        if (erupted && et > 0f) {
-            // 분출: 용암 덩어리가 포물선으로 튀고, 화산재 구름이 올라감
-            for (k in 0 until 16) {
-                val ang = (-90f + (((k * 37) % 61) - 30)) * (Math.PI.toFloat() / 180f)
-                val sp = 70f + ((k * 53) % 40)
-                val tt = (et * 1.6f).coerceAtMost(1.6f)
-                val x = cx + (kotlin.math.cos(ang) * sp * tt).dp.toPx()
-                val y = topY + (kotlin.math.sin(ang) * sp * tt + 60f * tt * tt).dp.toPx()
-                if (y < baseY) drawCircle(magmaColor.copy(alpha = 1f - 0.3f * et), 5.dp.toPx(), Offset(x, y))
-            }
-            for (k in 0 until 6) {
-                val gx = cx + (((k * 29) % 50) - 25).dp.toPx()
-                val gy = topY - (20 + 90 * et).dp.toPx() - (k * 8).dp.toPx()
-                drawCircle(Color(0xFF78909C).copy(alpha = 0.55f * (1f - 0.3f * et)), (14 + 6 * et).dp.toPx(), Offset(gx, gy))
-            }
-            // 흘러내리는 용암
-            val flow = 100.dp.toPx() * et
-            val left = Path().apply { moveTo(cx - halfTop, topY); lineTo(cx - halfTop - 12.dp.toPx(), topY); lineTo(cx - halfTop - 12.dp.toPx() - flow * 0.55f, topY + flow); lineTo(cx - halfTop - flow * 0.55f, topY + flow); close() }
-            val right = Path().apply { moveTo(cx + halfTop, topY); lineTo(cx + halfTop + 12.dp.toPx(), topY); lineTo(cx + halfTop + 12.dp.toPx() + flow * 0.55f, topY + flow); lineTo(cx + halfTop + flow * 0.55f, topY + flow); close() }
-            drawPath(left, magmaColor); drawPath(right, magmaColor)
-        }
+    // 제미나이로 그린 장면 6장: 평온 → 마그마 상승 → 분출 시작 → 대분출 → 식는 중 → 굳은 화성암
+    val frame = when {
+        !erupted -> if (shakes == 0) 1 else 2
+        et <= 0f -> 2
+        cool >= 1f -> 6
+        cool > 0f -> 5
+        et < 0.25f -> 3
+        else -> 4
+    }
+    val shakeX = if (shakeT < 1f) (5f * sin(shakeT * 40f) * (1f - shakeT)).dp else 0.dp
+    androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth(), contentAlignment = androidx.compose.ui.Alignment.Center) {
+    androidx.compose.animation.Crossfade(targetState = frame, animationSpec = androidx.compose.animation.core.tween(450), label = "volcano") { f ->
+        androidx.compose.foundation.Image(
+            painter = androidx.compose.ui.res.painterResource(
+                when (f) { 1 -> com.gwahakbot.app.R.drawable.sim_volcano_1; 2 -> com.gwahakbot.app.R.drawable.sim_volcano_2; 3 -> com.gwahakbot.app.R.drawable.sim_volcano_3; 4 -> com.gwahakbot.app.R.drawable.sim_volcano_4; 5 -> com.gwahakbot.app.R.drawable.sim_volcano_5; else -> com.gwahakbot.app.R.drawable.sim_volcano_6 }
+            ),
+            contentDescription = null,
+            contentScale = androidx.compose.ui.layout.ContentScale.Fit,
+            modifier = Modifier.height(280.dp).aspectRatio(1f).clip(androidx.compose.foundation.shape.RoundedCornerShape(20.dp)).offset(x = shakeX)
+        )
+    }
     }
     Spacer(Modifier.height(4.dp))
     Text(volcanoText(shakes, erupted && et > 0f, cool), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
@@ -155,24 +140,26 @@ fun VolcanoModelSim() {
     }
     Text("밀가루 반죽으로 화산 모양을 만들었어요. 베이킹소다를 넣고 식초를 부으면?", style = MaterialTheme.typography.bodyLarge)
     Spacer(Modifier.height(6.dp))
-    Canvas(Modifier.fillMaxWidth().height(190.dp)) {
-        val cx = size.width / 2f
-        val baseY = size.height - 15.dp.toPx()
-        val topY = baseY - 80.dp.toPx()
-        val cone = Path().apply { moveTo(cx - 80.dp.toPx(), baseY); lineTo(cx - 18.dp.toPx(), topY); lineTo(cx + 18.dp.toPx(), topY); lineTo(cx + 80.dp.toPx(), baseY); close() }
-        drawPath(cone, Color(0xFFD7B377))
-        if (step >= 1) drawCircle(Color.White, 9.dp.toPx(), Offset(cx, topY + 4.dp.toPx()))
-        if (step >= 2) {
-            for (k in 0 until 18) {
-                val ang = (-90f + (((k * 41) % 71) - 35)) * (Math.PI.toFloat() / 180f)
-                val sp = 40f + ((k * 29) % 40)
-                val tt = (t * 1.5f).coerceAtMost(1.5f)
-                val x = cx + (kotlin.math.cos(ang) * sp * tt).dp.toPx()
-                val y = topY + (kotlin.math.sin(ang) * sp * tt + 45f * tt * tt).dp.toPx()
-                if (y < baseY) drawCircle(Color(0xFFFFCDD2), 6.dp.toPx(), Offset(x, y))
-            }
-            drawCircle(Color(0xFFFFCDD2), (14 + 20 * t).dp.toPx(), Offset(cx, topY))
-        }
+    // 제미나이로 그린 장면 6장: 빈 화산 → 베이킹소다 → 식초 붓기 → 거품 → 큰 분출 → 흘러내림
+    val frame = when {
+        step == 0 -> 1
+        step == 1 -> 2
+        t < 0.12f -> 3
+        t < 0.4f -> 4
+        t < 1f -> 5
+        else -> 6
+    }
+    androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth(), contentAlignment = androidx.compose.ui.Alignment.Center) {
+    androidx.compose.animation.Crossfade(targetState = frame, animationSpec = androidx.compose.animation.core.tween(400), label = "volcmodel") { f ->
+        androidx.compose.foundation.Image(
+            painter = androidx.compose.ui.res.painterResource(
+                when (f) { 1 -> com.gwahakbot.app.R.drawable.sim_volcmodel_1; 2 -> com.gwahakbot.app.R.drawable.sim_volcmodel_2; 3 -> com.gwahakbot.app.R.drawable.sim_volcmodel_3; 4 -> com.gwahakbot.app.R.drawable.sim_volcmodel_4; 5 -> com.gwahakbot.app.R.drawable.sim_volcmodel_5; else -> com.gwahakbot.app.R.drawable.sim_volcmodel_6 }
+            ),
+            contentDescription = null,
+            contentScale = androidx.compose.ui.layout.ContentScale.Fit,
+            modifier = Modifier.height(280.dp).aspectRatio(1f).clip(androidx.compose.foundation.shape.RoundedCornerShape(20.dp))
+        )
+    }
     }
     Spacer(Modifier.height(4.dp))
     Text(
