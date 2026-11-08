@@ -1,8 +1,8 @@
 package com.gwahakbot.app.ui
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Text
@@ -43,6 +43,9 @@ private val TOOL_ICONS: Map<String, Int> = mapOf(
     "스위치" to R.drawable.ic_tool_024,
     "전선" to R.drawable.ic_tool_025,
     "집게 전선" to R.drawable.ic_tool_025,
+    "막대자석" to R.drawable.ic_tool_026,
+    "막대자석 2개" to R.drawable.ic_tool_026,
+    "전등" to R.drawable.ic_tool_022,
     "자석" to R.drawable.ic_tool_027,
     "말굽자석" to R.drawable.ic_tool_027,
     "나침반" to R.drawable.ic_tool_028,
@@ -70,20 +73,21 @@ private val TOOL_ICONS: Map<String, Int> = mapOf(
 
 fun toolIconFor(name: String): Int? = TOOL_ICONS[name.trim()]
 
-/** 실험 카드의 준비물: 도구 그림이 있는 것은 그림과 함께, 없는 것은 글자만 보여 준다. */
+/** 실험 카드의 준비물: 도구 그림이 있는 것은 그림과 함께, 없는 것은 글자만 보여 준다. 줄이 차면 아래로 넘어간다. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun MaterialChips(materials: List<String>) {
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
-        materials.chunked(3).forEach { rowItems ->
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                rowItems.forEach { name ->
-                    val icon = toolIconFor(name)
-                    if (icon != null) {
-                        AssistChip(onClick = {}, label = { Text(name) }, leadingIcon = { IconChip(icon, 28.dp) })
-                    } else {
-                        AssistChip(onClick = {}, label = { Text(name) })
-                    }
-                }
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        materials.forEach { name ->
+            val icon = toolIconFor(name)
+            if (icon != null) {
+                AssistChip(onClick = {}, label = { Text(name) }, leadingIcon = { IconChip(icon, 28.dp) })
+            } else {
+                AssistChip(onClick = {}, label = { Text(name) })
             }
         }
     }
