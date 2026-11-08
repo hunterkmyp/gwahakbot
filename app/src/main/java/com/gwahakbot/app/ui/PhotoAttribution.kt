@@ -71,7 +71,7 @@ fun PhotoAttributionDialog(onDismiss: () -> Unit) {
         text = {
             Column {
                 Text(
-                    "실사 사진은 Wikimedia Commons의 공개 사진이에요. AI가 그린 예상 그림은 따로 'AI 예상 그림'이라고 표시해요.",
+                    "실사 사진은 Wikimedia Commons의 공개 사진이에요. AI가 그린 예상 그림은 따로 'AI 예상 그림'이라고 표시해요 도감 사진의 출처는 각 항목 설명 맨 아래에 있어요.",
                     style = MaterialTheme.typography.bodySmall
                 )
                 Spacer(Modifier.height(8.dp))

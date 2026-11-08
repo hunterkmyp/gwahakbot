@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -126,7 +127,9 @@ fun SpaceQuizDialog(onDismiss: () -> Unit) {
                                 Spacer(Modifier.height(8.dp))
                                 val n = all.count { it.topic == t }
                                 OutlinedButton(onClick = { start(t) }, modifier = Modifier.fillMaxWidth(), enabled = n > 0) {
-                                    Text(topicEmoji(t) + " " + t + LabProgress.quizSuffix(context, t))
+                                    val ic = topicIcon(t)
+                                    if (ic != null) { com.gwahakbot.app.ui.IconChip(ic, 32.dp); Spacer(Modifier.width(8.dp)) }
+                                    Text((if (ic == null) topicEmoji(t) + " " else "") + t + LabProgress.quizSuffix(context, t))
                                 }
                             }
                         }
@@ -202,6 +205,17 @@ fun SpaceQuizDialog(onDismiss: () -> Unit) {
         }
     }
     photoKey?.let { SpaceCardDialog(key = it, onDismiss = { photoKey = null }) }
+}
+
+private fun topicIcon(topic: String): Int? = when (topic) {
+    "별자리" -> com.gwahakbot.app.R.drawable.ic_quiz_constellation
+    "은하수" -> com.gwahakbot.app.R.drawable.ic_quiz_milkyway
+    "블랙홀" -> com.gwahakbot.app.R.drawable.ic_quiz_blackhole
+    "오로라" -> com.gwahakbot.app.R.drawable.ic_quiz_aurora
+    "행성" -> com.gwahakbot.app.R.drawable.ic_quiz_planet
+    "태양과 달" -> com.gwahakbot.app.R.drawable.ic_quiz_sunmoon
+    "우주 탐사" -> com.gwahakbot.app.R.drawable.ic_quiz_rocket
+    else -> null
 }
 
 private fun topicEmoji(topic: String): String = when (topic) {

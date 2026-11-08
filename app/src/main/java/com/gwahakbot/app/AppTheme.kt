@@ -8,6 +8,8 @@ import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
@@ -132,8 +134,21 @@ private val GwahakTypography = Typography(
 // 시스템이 다크 모드면 다크 색표, 아니면 라이트 색표를 씁니다. 글꼴은 프리텐다드입니다.
 @Composable
 fun GwahakTheme(content: @Composable () -> Unit) {
+    val dark = isSystemInDarkTheme()
+    val view = LocalView.current
+    if (!view.isInEditMode) {
+        SideEffect {
+            // 라이트 모드에서는 상태 표시줄 글자를 어둡게, 다크 모드에서는 밝게 해서 시간·배터리가 보이게 한다.
+            val window = (view.context as? android.app.Activity)?.window
+            if (window != null) {
+                val controller = androidx.core.view.WindowCompat.getInsetsController(window, view)
+                controller.isAppearanceLightStatusBars = !dark
+                controller.isAppearanceLightNavigationBars = !dark
+            }
+        }
+    }
     MaterialTheme(
-        colorScheme = if (isSystemInDarkTheme()) DarkScheme else LightScheme,
+        colorScheme = if (dark) DarkScheme else LightScheme,
         typography = GwahakTypography,
         shapes = Shapes(
             extraSmall = RoundedCornerShape(8.dp),
