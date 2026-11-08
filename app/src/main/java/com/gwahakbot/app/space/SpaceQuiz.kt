@@ -115,14 +115,14 @@ fun SpaceQuizDialog(onDismiss: () -> Unit) {
                 Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
                     when {
                         round.isEmpty() -> {
-                            Text("🧩 우주 퀴즈", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+                            Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) { com.gwahakbot.app.ui.IconChip(com.gwahakbot.app.R.drawable.ic_quiz_puzzle, 44.dp); Spacer(Modifier.width(10.dp)); Text("우주 퀴즈", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold) }
                             Spacer(Modifier.height(4.dp))
-                            Text("🍪 내 쿠키 ${cookies}개", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold)
+                            Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) { com.gwahakbot.app.ui.IconChip(com.gwahakbot.app.R.drawable.ic_stat_cookie, 28.dp); Spacer(Modifier.width(8.dp)); Text("내 쿠키 ${cookies}개", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold) }
                             Spacer(Modifier.height(8.dp))
                             Text("무엇에 대한 퀴즈를 풀어 볼까요? 한 판에 ${SPACE_ROUND_SIZE}문제예요.", style = MaterialTheme.typography.bodyLarge)
                             Spacer(Modifier.height(16.dp))
                             if (all.isEmpty()) Text("문제를 불러오지 못했어요.")
-                            Button(onClick = { start(null) }, modifier = Modifier.fillMaxWidth(), enabled = all.isNotEmpty()) { Text("🌠 전부 섞어서" + LabProgress.quizSuffix(context, null)) }
+                            Button(onClick = { start(null) }, modifier = Modifier.fillMaxWidth(), enabled = all.isNotEmpty()) { com.gwahakbot.app.ui.IconChip(com.gwahakbot.app.R.drawable.ic_quiz_mix, 32.dp); Spacer(Modifier.width(8.dp)); Text("전부 섞어서" + LabProgress.quizSuffix(context, null)) }
                             SPACE_QUIZ_TOPICS.forEach { t ->
                                 Spacer(Modifier.height(8.dp))
                                 val n = all.count { it.topic == t }
@@ -215,6 +215,7 @@ private fun topicIcon(topic: String): Int? = when (topic) {
     "행성" -> com.gwahakbot.app.R.drawable.ic_quiz_planet
     "태양과 달" -> com.gwahakbot.app.R.drawable.ic_quiz_sunmoon
     "우주 탐사" -> com.gwahakbot.app.R.drawable.ic_quiz_rocket
+    "별과 은하" -> com.gwahakbot.app.R.drawable.ic_quiz_stargalaxy
     else -> null
 }
 
