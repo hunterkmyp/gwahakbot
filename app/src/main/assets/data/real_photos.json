@@ -11703,7 +11703,7 @@
     {
       "id": "mute",
       "parent": "duck",
-      "name": "혹부리오리",
+      "name": "머스코비오리",
       "file": "species/variants/variant_duck_mute.jpg",
       "author": "Basile Morin",
       "license": "CC BY-SA 4.0",
