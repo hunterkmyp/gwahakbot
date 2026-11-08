@@ -79,7 +79,7 @@
     },
     "flare": {
         "credit": "NASA/GSFC",
-        "title": "NASA’s Solar Dynamics Observatory Captured Trio of Solar Flares April 2-3",
+        "title": "NASA\u2019s Solar Dynamics Observatory Captured Trio of Solar Flares April 2-3",
         "nasa_id": "GSFC_20171208_Archive_e000104",
         "center": "GSFC"
     },
@@ -258,7 +258,7 @@
         "page": "https://commons.wikimedia.org/wiki/File:Barnard_33.jpg"
     },
     "ringneb": {
-        "credit": "NASA, ESA, and C. Robert O’Dell (Vanderbilt University) (Public domain)",
+        "credit": "NASA, ESA, and C. Robert O\u2019Dell (Vanderbilt University) (Public domain)",
         "page": "https://commons.wikimedia.org/wiki/File:Hubble_image_of_the_Ring_Nebula_(Messier_57).jpg"
     },
     "helixneb": {
@@ -294,7 +294,7 @@
         "page": "https://commons.wikimedia.org/wiki/File:Hubble_image_of_the_galaxy_cluster_Abell_3827.jpg"
     },
     "betelgeuse": {
-        "credit": "ALMA (ESO/NAOJ/NRAO)/E. O’Gorman/P. Kervella (CC BY 4.0)",
+        "credit": "ALMA (ESO/NAOJ/NRAO)/E. O\u2019Gorman/P. Kervella (CC BY 4.0)",
         "page": "https://commons.wikimedia.org/wiki/File:Betelgeuse_captured_by_ALMA.jpg"
     },
     "sirius": {
@@ -310,7 +310,7 @@
         "page": "https://commons.wikimedia.org/wiki/File:Space_Shuttle_Columbia_launching.jpg"
     },
     "ingenuity": {
-        "credit": "semeion.photo Credit: NASA/JPL-Caltech/ASU/Simeon Schmauß (CC BY 2.0)",
+        "credit": "semeion.photo Credit: NASA/JPL-Caltech/ASU/Simeon Schmau\u00df (CC BY 2.0)",
         "page": "https://commons.wikimedia.org/wiki/File:NASA%27s_Ingenuity_helicopter_on_Mars_by_Perseverance_Mastcam-Z,_Sol_768_(53475637956).jpg"
     },
     "newhorizons": {
@@ -342,7 +342,7 @@
         "page": "https://commons.wikimedia.org/wiki/File:NASA_Apollo_17_Lunar_Roving_Vehicle.jpg"
     },
     "m_eris": {
-        "credit": "ESO/L. Calçada and Nick Risinger",
+        "credit": "ESO/L. Cal\u00e7ada and Nick Risinger",
         "page": "https://commons.wikimedia.org/wiki/File:Path_of_the_shadow_of_the_dwarf_planet_Eris_during_the_occultation_of_November_2010_(artist%27s_impression).jpg"
     },
     "m_sedna": {
@@ -354,7 +354,7 @@
         "page": "https://commons.wikimedia.org/wiki/File:PIA24836_Perseverance%27s_Selfie_at_Rochette.jpg"
     },
     "m_bluemarble": {
-        "credit": "NASA images by Reto Stöckli, based on data from NASA and NOA",
+        "credit": "NASA images by Reto St\u00f6ckli, based on data from NASA and NOA",
         "page": "https://commons.wikimedia.org/wiki/File:Blue_Marble_Western_Hemisphere.jpg"
     },
     "m_galcenter": {
@@ -574,8 +574,8 @@
         "page": "https://commons.wikimedia.org/wiki/File:Hayabusa_hover.jpg"
     },
     "m2_lucy": {
-        "credit": "Bill Ingalls",
-        "page": "https://commons.wikimedia.org/wiki/File:NHQ202110160002_-_Lucy_Spacecraft_Launch.jpg"
+        "credit": "NASA Kennedy Space Center / NASA/Glenn Benson (Public domain)",
+        "page": "https://commons.wikimedia.org/wiki/File:Lucy_Spacecraft_Rotation_(KSC-20210901-PH-GEB01_0002).jpg"
     },
     "m2_europaclipper": {
         "credit": "Jet Propulsion Laboratory\n / Ryan Lannom",
@@ -598,7 +598,7 @@
         "page": "https://commons.wikimedia.org/wiki/File:W_M_Keck_Observatory_(6V7A4853-CC).jpg"
     },
     "m2_arecibo": {
-        "credit": "Mariordo (Mario Roberto Durán Ortiz)",
+        "credit": "Mariordo (Mario Roberto Dur\u00e1n Ortiz)",
         "page": "https://commons.wikimedia.org/wiki/File:Arecibo_Radiotelescopio_SJU_06_2019_7472.jpg"
     },
     "m2_ariane5": {
@@ -650,7 +650,7 @@
         "page": "https://commons.wikimedia.org/wiki/File:Apollo_15_flag,_rover,_LM,_Irwin.jpg"
     },
     "m2_tereshkova": {
-        "credit": "Alexander Mokletsov / Александр Моклецов",
+        "credit": "Alexander Mokletsov / \u0410\u043b\u0435\u043a\u0441\u0430\u043d\u0434\u0440 \u041c\u043e\u043a\u043b\u0435\u0446\u043e\u0432",
         "page": "https://commons.wikimedia.org/wiki/File:RIAN_archive_612748_Valentina_Tereshkova.jpg"
     },
     "m2_yangliwei": {
@@ -674,7 +674,7 @@
         "page": "https://commons.wikimedia.org/wiki/File:Messier_20_Nebulosa_Trifida_en_LRGB.jpg"
     },
     "m2_owl": {
-        "credit": "Göran Nilsson & The Liverpool Telescope",
+        "credit": "G\u00f6ran Nilsson & The Liverpool Telescope",
         "page": "https://commons.wikimedia.org/wiki/File:The_Owl_Nebula_M97_Goran_Nilsson_%26_The_Liverpool_Telescope.jpg"
     },
     "m2_butterfly": {
@@ -782,8 +782,8 @@
         "page": "https://commons.wikimedia.org/wiki/File:Chandrayaan-1_%E2%80%A2_2019_updates.jpg"
     },
     "m5_tianwen1": {
-        "credit": "中新网",
-        "page": "https://commons.wikimedia.org/wiki/File:Tianwen-1_launch_01.jpg"
+        "credit": "Ling Xin/CNSA (CC BY 4.0)",
+        "page": "https://commons.wikimedia.org/wiki/File:Tianwen-1_in_Mars_orbit.jpg"
     },
     "m5_philae": {
         "credit": "Tine",
@@ -1066,7 +1066,7 @@
         "page": "https://commons.wikimedia.org/wiki/File:Black_Hole_Outflows_From_Centaurus_A.jpg"
     },
     "m7_3c273": {
-        "credit": "Image: NASA, ESA, Bin Ren (Université Côte d’Azur/CNRS) Ackn / Public domain (Wikimedia Commons)",
+        "credit": "Image: NASA, ESA, Bin Ren (Universit\u00e9 C\u00f4te d\u2019Azur/CNRS) Ackn / Public domain (Wikimedia Commons)",
         "page": "https://commons.wikimedia.org/wiki/File:Quasar_3C_273_(2024-024).png"
     },
     "m7_m87jet": {
@@ -1142,7 +1142,7 @@
         "page": "https://commons.wikimedia.org/wiki/File:Distant_galaxy_GN-z11_in_GOODS-N_image_by_HST.jpg"
     },
     "m7_uhz1": {
-        "credit": "X-ray: NASA/CXC/SAO/Ákos Bogdán; Infrared: NASA/ESA/CSA/STSc / Public domain (Wikimedia Commons)",
+        "credit": "X-ray: NASA/CXC/SAO/\u00c1kos Bogd\u00e1n; Infrared: NASA/ESA/CSA/STSc / Public domain (Wikimedia Commons)",
         "page": "https://commons.wikimedia.org/wiki/File:NASA_Telescopes_Discover_Record-Breaking_Black_Hole_(pandora-cluster-nircam-image).jpg"
     },
     "m7_perseus_bh": {
