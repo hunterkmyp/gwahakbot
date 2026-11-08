@@ -546,7 +546,7 @@ private fun ExperimentCardPage(q: Question, showRead: Boolean, onReadQuestion: (
 
     Text("준비물", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
     Spacer(Modifier.height(4.dp))
-    Text(method.materials.joinToString(" · "), style = MaterialTheme.typography.bodyLarge)
+    MaterialChips(method.materials)
     Spacer(Modifier.height(16.dp))
 
     Text("방법", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
