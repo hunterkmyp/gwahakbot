@@ -105,6 +105,8 @@ fun IndicatorSim(initialKind: IndicatorKind, preselect: String?) {
     val redStripTarget = if (added && liquid.acidity == Acidity.BASE) Color(0xFF3F6FD6) else Color(0xFFE53935)
     val blueStrip by animateColorAsState(blueStripTarget, label = "blue")
     val redStrip by animateColorAsState(redStripTarget, label = "red")
+    val sp = rememberSceneProgress(added, 3f)
+    SceneImage(when (kind) { IndicatorKind.CABBAGE -> "sim_n49"; IndicatorKind.LITMUS -> "sim_n50"; else -> "sim_n51" }, if (!added) 1 else sceneFrame(sp).coerceAtLeast(2))
     Canvas(Modifier.fillMaxWidth().height(170.dp)) {
         val cx = size.width / 2f
         val w = 120.dp.toPx()

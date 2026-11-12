@@ -122,6 +122,7 @@ private fun DrumSim() {
         }
     }
     val delays = remember { floatArrayOf(0f, 0.04f, 0.02f, 0.07f, 0.01f, 0.05f, 0.03f) }
+    SceneImage("sim_n12", if (hits == 0) 1 else if (t < 2.5f) (if (strength > 0.5f) 4 else 3) else 6)
     Canvas(Modifier.fillMaxWidth().height(220.dp)) {
         val bw = size.width * 0.6f
         val left = (size.width - bw) / 2f
@@ -181,6 +182,7 @@ private fun StringSim() {
         }
     }
     val vis = freq / 50f // 눈에 보이게 천천히
+    SceneImage("sim_n13", if (plucks == 0) 1 else if (thin || tight) (if (t < 2.5f) 4 else 5) else (if (t < 2.5f) 2 else 3))
     Canvas(Modifier.fillMaxWidth().height(160.dp)) {
         val x0 = 24.dp.toPx()
         val x1 = size.width - 24.dp.toPx()

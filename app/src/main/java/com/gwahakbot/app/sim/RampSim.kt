@@ -60,6 +60,7 @@ fun RampSim(mode: RampMode) {
         style = MaterialTheme.typography.bodyLarge
     )
     Spacer(Modifier.height(8.dp))
+    SceneImage(if (mode == RampMode.LIFT) "sim_n28" else "sim_n27", if (runs == 0) 1 else sceneFrame(t / total))
     Canvas(Modifier.fillMaxWidth().height(210.dp)) {
         val colW = size.width / 2f
         val ground = size.height - 36.dp.toPx()

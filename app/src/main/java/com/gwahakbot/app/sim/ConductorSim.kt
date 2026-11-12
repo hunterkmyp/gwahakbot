@@ -37,6 +37,7 @@ fun ConductorSim(preselect: String?) {
     val start = CONDUCTOR_ITEMS.firstOrNull { it.key == preselect }
     var chosen by remember(preselect) { mutableStateOf<ConductorItem?>(start) }
     val lit = chosen?.conducts == true
+    SceneImage("sim_n04", if (chosen == null) 1 else if (lit) 6 else 5)
 
     Text(
         "물건을 골라 회로 가운데 틈에 끼워 봐요. 전구가 켜질까요?",

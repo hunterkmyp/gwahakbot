@@ -69,6 +69,8 @@ fun CandleSim(mode: CandleMode) {
         style = MaterialTheme.typography.bodyLarge
     )
     Spacer(Modifier.height(12.dp))
+    val sp = rememberSceneProgress(covered, 6f)
+    SceneImage(if (mode == CandleMode.SINGLE) "sim_n45" else "sim_n46", if (!covered) 1 else (2 + (sp * 3.99f).toInt()).coerceAtMost(5))
     Canvas(modifier = Modifier.fillMaxWidth().height(260.dp)) {
         if (single) {
             drawCandleScene(size.width * 0.5f, smallBurn, flicker, coverDrop, 0.55f, 0.86f)

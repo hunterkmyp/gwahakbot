@@ -73,6 +73,7 @@ fun EchoSim() {
         ECHO_PLACES.forEachIndexed { i, e -> FilterChip(selected = sel == i, onClick = { sel = i; runs = 0; t = 0f }, label = { Text(e.label) }) }
     }
     Spacer(Modifier.height(6.dp))
+    SceneImage("sim_n37", if (runs == 0) 1 else sceneFrame(t))
     Canvas(Modifier.fillMaxWidth().height(130.dp)) {
         val kidX = 30.dp.toPx(); val y = size.height / 2f
         val wallX = if (p.far) size.width - 24.dp.toPx() else size.width * 0.45f

@@ -64,6 +64,7 @@ fun PrismSim() {
         FilterChip(selected = rainbow, onClick = { rainbow = true; runs = 0; t = 0f }, label = { EmojiText("🌈 무지개") })
     }
     Spacer(Modifier.height(6.dp))
+    SceneImage("sim_n36", if (runs == 0) 1 else sceneFrame(t))
     Canvas(Modifier.fillMaxWidth().height(170.dp)) {
         val a = if (runs == 0) 0f else t
         if (!rainbow) {

@@ -53,6 +53,7 @@ fun SaturationSim() {
         FilterChip(selected = warm, onClick = { warm = true; spoons = 0 }, label = { EmojiText("♨️ 따뜻한 물") })
     }
     Spacer(Modifier.height(6.dp))
+    SceneImage("sim_n56", (1 + spoons).coerceAtMost(6))
     Canvas(Modifier.fillMaxWidth().height(170.dp)) {
         val cx = size.width / 2f
         val w = 120.dp.toPx()

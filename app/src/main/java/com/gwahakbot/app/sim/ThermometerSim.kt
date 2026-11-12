@@ -60,6 +60,7 @@ fun ThermometerSim(from: Int, to: Int) {
     val cur = if (runs == 0) from.toFloat() else from + (to - from) * t
     Text("처음 물의 온도는 $from ℃예요. 햇볕에 두면 어떻게 될까요?", style = MaterialTheme.typography.bodyLarge)
     Spacer(Modifier.height(6.dp))
+    SceneImage("sim_n32", if (runs == 0) 1 else sceneFrame(t))
     Canvas(Modifier.fillMaxWidth().height(200.dp)) {
         val tubeX = size.width * 0.35f
         val top = 10.dp.toPx()

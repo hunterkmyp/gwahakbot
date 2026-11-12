@@ -58,6 +58,7 @@ private fun LensFocus() {
     val d = dists[pick].first
     Text("볼록 렌즈로 햇빛을 모아 종이에 비춰요. 종이를 렌즈에서 얼마나 떨어뜨리면 가장 작고 밝은 점이 생길까요?", style = MaterialTheme.typography.bodyLarge)
     Spacer(Modifier.height(8.dp))
+    SceneImage("sim_n19", intArrayOf(3, 5, 4)[pick.coerceIn(0, 2)])
     Canvas(Modifier.fillMaxWidth().height(180.dp)) {
         val lx = size.width * 0.3f
         val cy = size.height / 2f
@@ -99,6 +100,7 @@ private fun LensFocus() {
 private fun LensMagnify() {
     val dists = listOf(1.5f to "글자에 가까이", 4.5f to "조금 멀리", 9f to "아주 멀리")
     var pick by remember { mutableIntStateOf(0) }
+    SceneImage("sim_n20", intArrayOf(3, 4, 5)[pick.coerceIn(0, 2)])
     val d = dists[pick].first
     val m = lensMagnification(d)
     val inv = lensInverted(d)

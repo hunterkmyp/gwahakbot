@@ -48,6 +48,7 @@ fun FloatSim(preselect: String?) {
 
     val item = chosen
     val floats = item != null && FLOAT_RESULT[item.key] == true
+    SceneImage("sim_n11", if (item == null) 1 else if (!dropped) 2 else if (floats) 3 else 5)
     val sceneHeight = 200.dp
     val surface = 90.dp
     val target: Dp = when {

@@ -78,6 +78,7 @@ fun WaterAbsorbSim(left: String, right: String) {
     }
     Text("${withGwa(left)} ${right}에 물을 한 방울씩 떨어뜨리면 어떻게 될까요?", style = MaterialTheme.typography.bodyLarge)
     Spacer(Modifier.height(6.dp))
+    SceneImage("sim_n41", if (runs == 0) 1 else sceneFrame(t))
     Canvas(Modifier.fillMaxWidth().height(170.dp)) {
         val w = size.width / 2f
         listOf(left, right).forEachIndexed { i, m ->

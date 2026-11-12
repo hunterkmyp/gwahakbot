@@ -57,6 +57,7 @@ fun StateSim() {
     LaunchedEffect(Unit) { while (true) withFrameNanos { clock = it / 1_000_000_000f } }
     Text("물은 온도에 따라 얼음·물·수증기로 바뀌어요. 가열하거나 식혀 봐요.", style = MaterialTheme.typography.bodyLarge)
     Spacer(Modifier.height(6.dp))
+    SceneImage("sim_n42", when (s) { 0 -> 1; 1 -> 3; else -> 5 })
     Canvas(Modifier.fillMaxWidth().height(150.dp)) {
         drawRect(Color(0xFFECEFF1), Offset(0f, 0f), Size(size.width, size.height))
         val rnd = Random(7)

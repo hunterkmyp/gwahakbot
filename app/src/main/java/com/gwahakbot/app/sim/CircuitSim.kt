@@ -52,6 +52,7 @@ fun CircuitSim(mode: CircuitMode) {
         style = MaterialTheme.typography.bodyLarge
     )
     Spacer(Modifier.height(12.dp))
+    SceneImage(when (mode) { CircuitMode.SWITCH -> "sim_n01"; CircuitMode.SERIES -> "sim_n02"; else -> "sim_n03" }, if (mode == CircuitMode.SWITCH) (if (switchClosed) 4 else 1) else if (!switchClosed) (if (bulb2Removed) 4 else 1) else if (!bulb2Removed) 3 else if (mode == CircuitMode.SERIES) 5 else 6)
     Canvas(
         modifier = Modifier
             .fillMaxWidth()

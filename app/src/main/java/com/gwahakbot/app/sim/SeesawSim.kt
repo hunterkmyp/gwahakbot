@@ -63,6 +63,7 @@ fun SeesawSim() {
         listOf(1 to "가운데 가까이", 2 to "중간", 3 to "끝").forEach { (v, n) -> FilterChip(selected = rd == v, onClick = { rd = v }, label = { Text(n) }) }
     }
     Spacer(Modifier.height(6.dp))
+    SceneImage("sim_n30", if (lw * ld > rw * rd) 2 else if (lw * ld == rw * rd) 6 else 1)
     Canvas(Modifier.fillMaxWidth().height(150.dp)) {
         val cx = size.width / 2f
         val pivotY = size.height - 34.dp.toPx()

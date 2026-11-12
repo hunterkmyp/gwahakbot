@@ -51,6 +51,7 @@ fun MirrorSim(mode: MirrorMode) {
 private fun MirrorWriting() {
     val words = listOf("과학", "R", "12", "ㄹ")
     var picked by remember { mutableIntStateOf(0) }
+    SceneImage("sim_n17", 1 + picked % 6)
     Text("글씨와 오른손을 거울에 비춰 봐요. 거울 속에서는 어떻게 보일까요?", style = MaterialTheme.typography.bodyLarge)
     Spacer(Modifier.height(8.dp))
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -100,6 +101,7 @@ private fun MirrorLight() {
     var angle by remember { mutableIntStateOf(45) }
     Text("손전등 빛을 거울에 비스듬히 비춰 봐요. 빛은 어디로 튕겨 나갈까요?", style = MaterialTheme.typography.bodyLarge)
     Spacer(Modifier.height(8.dp))
+    SceneImage("sim_n18", when (angle) { 30 -> 4; 45 -> 3; else -> 5 })
     Canvas(Modifier.fillMaxWidth().height(200.dp)) {
         val cx = size.width / 2f
         val my = size.height - 30.dp.toPx()

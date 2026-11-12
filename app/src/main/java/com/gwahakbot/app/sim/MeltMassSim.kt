@@ -41,6 +41,8 @@ fun MeltMassSim() {
     var melted by remember { mutableStateOf(false) }
     Text("얼음이 녹기 전과 후에 저울로 재면 무게는 어떻게 될까요?", style = MaterialTheme.typography.bodyLarge)
     Spacer(Modifier.height(6.dp))
+    val sp = rememberSceneProgress(melted, 4f)
+    SceneImage("sim_n40", if (!melted) 1 else sceneFrame(sp).coerceAtLeast(2))
     Canvas(Modifier.fillMaxWidth().height(150.dp)) {
         val cx = size.width / 2f; val base = size.height - 16.dp.toPx()
         drawRect(Color(0xFF9E9E9E), Offset(cx - 60.dp.toPx(), base), Size(120.dp.toPx(), 12.dp.toPx()))

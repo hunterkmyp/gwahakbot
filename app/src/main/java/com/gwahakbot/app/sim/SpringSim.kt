@@ -52,6 +52,7 @@ fun SpringSim(cmPerWeight: Int?) {
     Text("추를 하나씩 달아 보면서 용수철이 얼마나 늘어나는지 눈금자로 읽어 봐요.", style = MaterialTheme.typography.bodyLarge)
     Spacer(Modifier.height(8.dp))
     val dpPerCm = minOf(10f, 170f / (cm * SPRING_MAX_WEIGHTS))
+    SceneImage("sim_n14", (1 + weights).coerceAtMost(5))
     Canvas(Modifier.fillMaxWidth().height(380.dp)) {
         val cx = size.width * 0.4f
         val top = 14.dp.toPx()

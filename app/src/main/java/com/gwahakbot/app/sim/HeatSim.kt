@@ -67,6 +67,7 @@ fun HeatSim(mode: HeatMode) {
         }
     }
     val measurer = rememberTextMeasurer()
+    SceneImage(if (mode == HeatMode.SPOONS) "sim_n08" else "sim_n07", if (!running) 1 else (2 + (seconds / 6f * 3.99f).toInt()).coerceAtMost(5))
     Canvas(Modifier.fillMaxWidth().height((70 + items.size * 54).dp)) {
         val w = size.width
         val rodH = 26.dp.toPx()

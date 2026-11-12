@@ -66,6 +66,7 @@ fun FallSim(bounce: Boolean) {
         FilterChip(selected = !crumpled, onClick = { crumpled = false; runs = 0; t = 0f }, label = { EmojiText("📄 펼친 종이") })
         FilterChip(selected = crumpled, onClick = { crumpled = true; runs = 0; t = 0f }, label = { EmojiText("🧻 구긴 종이") })
     }
+    SceneImage(if (bounce) "sim_n44" else "sim_n43", if (runs == 0) 1 else sceneFrame(t))
     Canvas(Modifier.fillMaxWidth().height(170.dp)) {
         val top = 10.dp.toPx(); val floor = size.height - 14.dp.toPx()
         drawRect(Color(0xFF8D6E63), Offset(0f, size.height - 10.dp.toPx()), Size(size.width, 10.dp.toPx()))

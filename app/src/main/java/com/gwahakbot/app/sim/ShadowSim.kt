@@ -51,27 +51,7 @@ private fun WallShadow() {
     val scale = wallShadowScale(d, screen)
     Text("손전등과 물체 사이의 거리를 바꿔 보면서, 벽에 생기는 그림자를 봐요.", style = MaterialTheme.typography.bodyLarge)
     Spacer(Modifier.height(8.dp))
-    Canvas(Modifier.fillMaxWidth().height(230.dp)) {
-        val x0 = 28.dp.toPx()
-        val unit = (size.width - 2 * x0) / screen
-        val midY = size.height / 2f
-        val objH = 38.dp.toPx()
-        // 손전등(빛)
-        drawCircle(Color(0xFFFFEE58), 16.dp.toPx(), Offset(x0, midY))
-        // 벽(스크린)
-        val wx = x0 + screen * unit
-        drawRoundRect(Color(0xFFE0E0E0), Offset(wx, 8.dp.toPx()), Size(10.dp.toPx(), size.height - 16.dp.toPx()), CornerRadius(3.dp.toPx()))
-        // 물체
-        val ox = x0 + d * unit
-        drawRoundRect(Color(0xFF42A5F5), Offset(ox - 6.dp.toPx(), midY - objH / 2), Size(12.dp.toPx(), objH), CornerRadius(3.dp.toPx()))
-        // 빛줄기(물체 위/아래 끝을 지나 벽까지)
-        val sh = (objH * scale).coerceAtMost(size.height - 24.dp.toPx())
-        val rayColor = Color(0x88FFD54F)
-        drawLine(rayColor, Offset(x0, midY), Offset(wx, midY - sh / 2), strokeWidth = 1.5f.dp.toPx())
-        drawLine(rayColor, Offset(x0, midY), Offset(wx, midY + sh / 2), strokeWidth = 1.5f.dp.toPx())
-        // 그림자
-        drawRoundRect(Color(0xCC37474F), Offset(wx - 2.dp.toPx(), midY - sh / 2), Size(8.dp.toPx(), sh), CornerRadius(3.dp.toPx()))
-    }
+    SceneImage("sim_n15", (6 - step).coerceIn(2, 5))
     Spacer(Modifier.height(8.dp))
     Text(
         when (step) {
@@ -97,26 +77,7 @@ private fun AngleShadow() {
     val len = groundShadowLength(1f, deg) // 막대 높이 1 기준
     Text("빛이 비추는 높이를 바꿔 보면서, 막대의 그림자 길이를 봐요.", style = MaterialTheme.typography.bodyLarge)
     Spacer(Modifier.height(8.dp))
-    Canvas(Modifier.fillMaxWidth().height(220.dp)) {
-        val groundY = size.height - 24.dp.toPx()
-        val stickX = size.width * 0.3f
-        val stickH = 70.dp.toPx()
-        // 땅
-        drawRoundRect(Color(0xFFA5D6A7), Offset(0f, groundY), Size(size.width, 24.dp.toPx()), CornerRadius(4.dp.toPx()))
-        // 막대
-        drawRoundRect(Color(0xFF8D6E63), Offset(stickX - 4.dp.toPx(), groundY - stickH), Size(8.dp.toPx(), stickH), CornerRadius(3.dp.toPx()))
-        // 빛(왼쪽 위 호 위의 점): 막대 꼭대기 기준으로 각도만큼 위에서 비춘다.
-        val rad = Math.toRadians(deg.toDouble())
-        val r = 150.dp.toPx()
-        val lx = stickX - (r * cos(rad)).toFloat()
-        val ly = groundY - stickH - (r * sin(rad)).toFloat()
-        drawCircle(Color(0xFFFFEE58), 14.dp.toPx(), Offset(lx.coerceAtLeast(16.dp.toPx()), ly.coerceAtLeast(16.dp.toPx())))
-        drawLine(Color(0x88FFD54F), Offset(lx.coerceAtLeast(16.dp.toPx()), ly.coerceAtLeast(16.dp.toPx())), Offset(stickX, groundY - stickH), strokeWidth = 1.5f.dp.toPx())
-        // 그림자 (막대 오른쪽 땅 위)
-        val shadow = (stickH * len).coerceAtMost(size.width - stickX - 12.dp.toPx())
-        drawLine(Color(0xCC37474F), Offset(stickX, groundY - 3.dp.toPx()), Offset(stickX + shadow, groundY - 3.dp.toPx()), strokeWidth = 8.dp.toPx())
-        drawLine(Color(0x88FFD54F), Offset(stickX, groundY - stickH), Offset(stickX + shadow, groundY - 3.dp.toPx()), strokeWidth = 1.5f.dp.toPx())
-    }
+    SceneImage("sim_n16", intArrayOf(1, 3, 2)[level.coerceIn(0, 2)])
     Spacer(Modifier.height(8.dp))
     Text(
         when (level) {

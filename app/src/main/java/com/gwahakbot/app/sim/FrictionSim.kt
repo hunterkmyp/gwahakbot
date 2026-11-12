@@ -81,6 +81,7 @@ fun FrictionSim() {
     Spacer(Modifier.height(6.dp))
     val force = pullForce(surface.rough, loaded)
     val dist = rollDistance(surface.rough)
+    SceneImage("sim_n31", intArrayOf(1, 5, 3)[FLOORS.indexOf(surface).coerceIn(0, 2)] + (if (runs > 0) 1 else 0))
     Canvas(Modifier.fillMaxWidth().height(170.dp)) {
         val pad = 16.dp.toPx()
         val trackW = size.width - pad * 2

@@ -49,6 +49,8 @@ fun ConvectionSim() {
             }
         }
     }
+    val sp = rememberSceneProgress(heating, 8f)
+    SceneImage("sim_n09", if (!heating) 1 else sceneFrame(sp).coerceAtLeast(2))
     Canvas(Modifier.fillMaxWidth().height(260.dp)) {
         val bx = size.width * 0.12f
         val by = 10.dp.toPx()

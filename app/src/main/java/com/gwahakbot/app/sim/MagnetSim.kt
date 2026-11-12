@@ -47,6 +47,7 @@ fun MagnetSim(preselect: String?) {
 
     val item = chosen
     val magnetic = item != null && item.key in MAGNETIC_KEYS
+    SceneImage("sim_n10", if (item == null) 1 else if (phase < 2) 2 else if (magnetic) 3 else 5)
     val magnetY by animateDpAsState(if (phase == 1) 100.dp else 0.dp, tween(700), label = "magnetY")
     val itemY by animateDpAsState(if (magnetic && phase == 2) (-92).dp else 0.dp, tween(700), label = "itemY")
 

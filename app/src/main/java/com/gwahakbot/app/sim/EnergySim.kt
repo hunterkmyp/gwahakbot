@@ -68,6 +68,8 @@ fun EnergySim(preselect: String?) {
         ConductorItem(device.label, device.key, false, device.icon),
     ) { picked -> device = ENERGY_DEVICES.first { it.key == picked.key }; on = false }
     Spacer(Modifier.height(6.dp))
+    val sp = rememberSceneProgress(on, 4f)
+    SceneImage("sim_n29", if (!on) 1 else sceneFrame(sp).coerceAtLeast(2))
     val pulse = rememberInfiniteTransition(label = "pulse")
     val scale by pulse.animateFloat(
         initialValue = 1f, targetValue = 1.35f,

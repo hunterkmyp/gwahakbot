@@ -60,6 +60,7 @@ fun MagnetPoleSim(compass: Boolean) {
     if (compass) {
         Text("나침반 바늘은 막대자석이에요. 빨간 쪽(N극)은 어디를 가리킬까요?", style = MaterialTheme.typography.bodyLarge)
         Spacer(Modifier.height(6.dp))
+        SceneImage("sim_n34", if (runs == 0) 1 else sceneFrame(t).coerceIn(2, 5))
         Canvas(Modifier.fillMaxWidth().height(200.dp)) {
             val c = Offset(size.width / 2f, size.height / 2f)
             val r = 80.dp.toPx()
@@ -93,6 +94,7 @@ fun MagnetPoleSim(compass: Boolean) {
         FilterChip(selected = !same, onClick = { same = false; runs = 0; t = 0f }, label = { Text("다른 극끼리 (N·S)") })
     }
     Spacer(Modifier.height(6.dp))
+    if (!compass) SceneImage("sim_n33", if (runs == 0) 1 else if (same) (if (t < 1f) 2 else 3) else (if (t < 1f) 4 else 6))
     Canvas(Modifier.fillMaxWidth().height(110.dp)) {
         val mw = 90.dp.toPx(); val mh = 34.dp.toPx(); val y = 40.dp.toPx()
         val leftX = 20.dp.toPx()

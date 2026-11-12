@@ -95,6 +95,7 @@ fun SeparationSim(mixKey: String?) {
     val gone = mix.steps.take(step).flatMap { it.vanishes }.toSet()
     Text("${mix.label}이(가) 섞여 있어요. 알맞은 방법으로 하나씩 갈라 봐요.", style = MaterialTheme.typography.bodyLarge)
     Spacer(Modifier.height(8.dp))
+    SceneImage(when (mix.key) { "철가루와 모래" -> "sim_n52"; "소금과 모래" -> "sim_n53"; "콩과 좁쌀" -> "sim_n54"; "물과 기름" -> "sim_n55"; else -> "sim_n62" }, if (step == 0) 1 else if (step >= mix.steps.size) 6 else (1 + step * 5 / mix.steps.size).coerceIn(2, 5))
     Canvas(Modifier.fillMaxWidth().height(170.dp)) {
         val boxW = size.width * 0.46f
         val boxH = 120.dp.toPx()

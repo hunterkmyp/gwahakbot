@@ -68,22 +68,7 @@ fun IceSim(pair: IcePair) {
     Spacer(Modifier.height(8.dp))
     val leftLeft = if (runs == 0) 1f else iceLeft(t, iceRate(pair, true))
     val rightLeft = if (runs == 0) 1f else iceLeft(t, iceRate(pair, false))
-    Canvas(Modifier.fillMaxWidth().height(190.dp)) {
-        val colW = size.width / 2f
-        listOf(leftLeft to labels.first, rightLeft to labels.second).forEachIndexed { i, (left, label) ->
-            val cx = colW * i + colW / 2f
-            val floorY = size.height - 44.dp.toPx()
-            drawRoundRect(Color(0xFFB0BEC5), Offset(cx - 60.dp.toPx(), floorY), Size(120.dp.toPx(), 8.dp.toPx()), CornerRadius(3.dp.toPx()))
-            // 녹은 물
-            val puddle = (1f - left) * 54.dp.toPx()
-            if (puddle > 0.5f) drawOval(Color(0xFF81D4FA), Offset(cx - puddle, floorY - 6.dp.toPx()), Size(puddle * 2, 12.dp.toPx()))
-            // 얼음
-            val side = 60.dp.toPx() * left
-            if (left > 0f) drawRoundRect(Color(0xCCB3E5FC), Offset(cx - side / 2f, floorY - side), Size(side, side), CornerRadius(6.dp.toPx()))
-            val tr = measurer.measure(label, TextStyle(color = androidx.compose.ui.graphics.Color(0xFFE2E8F0), fontSize = 13.sp))
-            drawText(tr, topLeft = Offset(cx - tr.size.width / 2f, size.height - tr.size.height.toFloat()))
-        }
-    }
+    SceneImage(when (pair) { IcePair.SUN_SHADE -> "sim_n21"; IcePair.METAL_PAPER -> "sim_n22"; IcePair.SALT -> "sim_n23"; else -> "sim_n24" }, if (runs == 0) 1 else sceneFrame(t / 18f))
     Spacer(Modifier.height(8.dp))
     val firstDone = runs > 0 && leftLeft <= 0f
     Text(

@@ -46,6 +46,7 @@ fun SunPaperSim(mode: SunMode) {
     )
     Spacer(Modifier.height(8.dp))
     EmojiText("☀️ 햇볕을 쬔 시간: ${minutes.toInt()}분", style = MaterialTheme.typography.titleMedium)
+    SceneImage(if (mode == SunMode.ICE) "sim_n06" else "sim_n05", if (minutes < 1f) 1 else (2 + (minutes / 30f * 4.99f).toInt()).coerceAtMost(6))
     Slider(value = minutes, onValueChange = { minutes = it }, valueRange = 0f..30f)
     Spacer(Modifier.height(8.dp))
 

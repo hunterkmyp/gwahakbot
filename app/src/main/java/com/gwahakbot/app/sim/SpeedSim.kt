@@ -88,6 +88,7 @@ fun SpeedSim(meters: Int, seconds: Int) {
     }
     Text("자동차가 같은 빠르기로 $meters m를 달려요. 거리와 시간을 함께 읽어 봐요.", style = MaterialTheme.typography.bodyLarge)
     Spacer(Modifier.height(8.dp))
+    SceneImage("sim_n25", if (runs == 0) 1 else sceneFrame(frac))
     Canvas(Modifier.fillMaxWidth().height(110.dp)) {
         val pad = 20.dp.toPx()
         val y = size.height * 0.62f
@@ -142,6 +143,7 @@ fun SpeedRaceSim() {
     Text("같은 거리(100 m)를 A는 5초, B는 10초에 가요. 누가 더 빠를까요?", style = MaterialTheme.typography.bodyLarge)
     Spacer(Modifier.height(8.dp))
     val aFrac = (frac * 2f).coerceAtMost(1f)
+    SceneImage("sim_n26", if (runs == 0) 1 else sceneFrame(frac))
     Canvas(Modifier.fillMaxWidth().height(150.dp)) {
         val pad = 20.dp.toPx()
         val trackW = size.width - pad * 2

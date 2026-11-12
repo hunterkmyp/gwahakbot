@@ -85,6 +85,7 @@ fun AirSim(mode0: String) {
         FilterChip(selected = !warm, onClick = { warm = false; reset() }, label = { EmojiText("🧊 차가운 물에") })
     }
     Spacer(Modifier.height(6.dp))
+    SceneImage(when (mode) { "syringe" -> "sim_n57"; "bottle" -> "sim_n58"; else -> "sim_n59" }, if (runs == 0) 1 else sceneFrame(t))
     Canvas(Modifier.fillMaxWidth().height(150.dp)) {
         val a = if (runs == 0) 0f else t
         val cx = size.width / 2f

@@ -99,6 +99,7 @@ fun DissolveSim(preselect: String?) {
     Spacer(Modifier.height(6.dp))
     val started = runs > 0
     val left = if (!started) 1f else if (item.dissolves) (1f - t / total).coerceIn(0f, 1f) else 1f
+    SceneImage("sim_n47", if (runs == 0) 1 else sceneFrame(t / 14f))
     Canvas(Modifier.fillMaxWidth().height(190.dp)) {
         val cx = size.width / 2f
         val cupW = 130.dp.toPx()
@@ -180,6 +181,8 @@ fun SolutionMassSim(waterG: Int, sugarG: Int) {
     val measurer = rememberTextMeasurer()
     Text("물 $waterG g에 설탕 $sugarG g을 넣고 저어서 모두 녹여요. 전체 질량은 어떻게 될까요?", style = MaterialTheme.typography.bodyLarge)
     Spacer(Modifier.height(8.dp))
+    val sp = rememberSceneProgress(mixed, 4f)
+    SceneImage("sim_n48", if (!mixed) 1 else sceneFrame(sp).coerceAtLeast(2))
     Canvas(Modifier.fillMaxWidth().height(200.dp)) {
         val colW = size.width / 2f
         val boxW = 96.dp.toPx()

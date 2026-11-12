@@ -62,6 +62,7 @@ fun CombustionSim() {
         FilterChip(selected = heat, onClick = { heat = !heat; shown = false }, label = { EmojiText("🌶 높은 온도") })
     }
     Spacer(Modifier.height(6.dp))
+    SceneImage("sim_n60", if (!shown) 1 else if (fuel && oxygen && heat) 6 else if (!oxygen) 3 else 4)
     Canvas(Modifier.fillMaxWidth().height(150.dp)) {
         val cx = size.width / 2f
         val base = size.height - 10.dp.toPx()

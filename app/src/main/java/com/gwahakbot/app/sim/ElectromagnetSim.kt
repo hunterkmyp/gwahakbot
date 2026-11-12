@@ -52,6 +52,7 @@ fun ElectromagnetSim() {
     }
     Spacer(Modifier.height(6.dp))
     val clips = clipCount(coils, batt, on)
+    SceneImage("sim_n35", if (!on) 1 else if (batt > 1 || coils > 10) 5 else 4)
     Canvas(Modifier.fillMaxWidth().height(170.dp)) {
         val cx = size.width / 2f
         val top = 20.dp.toPx(); val nailH = 70.dp.toPx(); val nailW = 14.dp.toPx()
