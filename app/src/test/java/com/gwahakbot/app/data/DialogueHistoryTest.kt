@@ -83,7 +83,7 @@ class DialogueHistoryTest {
         try {
             File("../data/$lang/$path").readText(Charsets.UTF_8)
         } catch (e: Exception) {
-            File("../data/$path").readText(Charsets.UTF_8)
+            (File("../data/$path").takeIf { it.exists() } ?: File("src/main/assets/data/$path")).readText(Charsets.UTF_8)
         }
     }
         val dialogue = repo.dialogue()

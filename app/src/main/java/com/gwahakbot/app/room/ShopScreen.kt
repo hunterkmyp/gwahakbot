@@ -162,9 +162,9 @@ fun ShopScreen() {
             imageId = d.id,
             imageFolder = "items",
             lines = decorInfo(d, today),
-            priceText = "[cookie] ${d.price}",
+            priceText = "🍪 ${d.price}",
             statusText = when {
-                has -> "[ok] 이미 가지고 있어요"
+                has -> "✅ 이미 가지고 있어요"
                 !onSale -> "지금은 살 수 없어요"
                 !enough -> "쿠키가 ${d.price - cookies}개 더 필요해요"
                 else -> null

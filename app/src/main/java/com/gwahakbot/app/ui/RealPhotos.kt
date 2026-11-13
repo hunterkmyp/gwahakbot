@@ -177,11 +177,11 @@ fun PhotoDialog(title: String, photos: List<PhotoFile>, lines: List<String> = em
             Spacer(Modifier.height(2.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                 if (photos.size > 1) {
-                    TextButton(onClick = { index = (index - 1 + photos.size) % photos.size }) { Text("◀ Prev") }
+                    TextButton(onClick = { index = (index - 1 + photos.size) % photos.size }) { Text("◀ 이전") }
                     Text("${index + 1}/${photos.size}", style = MaterialTheme.typography.labelMedium)
-                    TextButton(onClick = { index = (index + 1) % photos.size }) { Text("Next ▶") }
+                    TextButton(onClick = { index = (index + 1) % photos.size }) { Text("다음 ▶") }
                 } else Spacer(Modifier.weight(1f))
-                TextButton(onClick = onDismiss) { Text("Close") }
+                TextButton(onClick = onDismiss) { Text("닫기") }
             }
         }
     }
@@ -237,7 +237,7 @@ fun RealPhotoScreen() {
                 var grp by remember(o.id) { mutableStateOf<String?>(null) }
                 val shown = if (grp == null) vs else vs.filter { it.group == grp }
                 Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    IconText("[paw] ${o.name} variations (${vs.size})", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                    IconText("🐾 ${o.name}의 여러 종류 (${vs.size})", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                     if (groups.isNotEmpty()) {
                         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             FilterChip(selected = grp == null, onClick = { grp = null }, label = { Text("All ${vs.size}") })

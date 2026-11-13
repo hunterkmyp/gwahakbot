@@ -146,7 +146,7 @@ fun RoomScene(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            IconText("[today] 오늘", style = MaterialTheme.typography.labelSmall, color = Color(0xFF5A3E1E))
+            IconText("📅 오늘", style = MaterialTheme.typography.labelSmall, color = Color(0xFF5A3E1E))
             Text("${today.monthValue}월 ${today.dayOfMonth}일", style = MaterialTheme.typography.labelLarge, color = Color(0xFF3A2A1A))
         }
 

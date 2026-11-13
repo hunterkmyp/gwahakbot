@@ -102,7 +102,7 @@ data class Character(
     val personality: Personality? = null
 ) {
     val displayName: String
-        get() = if (nameEn.isNotBlank() && java.util.Locale.getDefault().language == "en") nameEn else nameKo
+        get() = if (nameEn.isNotBlank() && java.util.Locale.getDefault().language != "ko") nameEn else nameKo
 }
 
 // 도감 친구들 설명에 쓰는 성격(키워드 몇 개와 한두 문장 소개).

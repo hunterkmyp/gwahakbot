@@ -10,15 +10,18 @@ import java.io.File
 class GameDataTest {
 
     private val repo = GameDataRepository { lang, path ->
-        try { File("../data/$lang/$path").readText(Charsets.UTF_8) } catch (e: Exception) { File("../data/$path").readText(Charsets.UTF_8) }
+        try { File("../data/$lang/$path").readText(Charsets.UTF_8) } catch (e: Exception) { (File("../data/$path").takeIf { it.exists() } ?: File("src/main/assets/data/$path")).readText(Charsets.UTF_8) }
     }
 
-    private val expected = mapOf("K" to 665, "P12" to 694, "E34" to 1368, "E56" to 968)
+    private val expected = mapOf(
+        "K" to 665, "P12" to 694, "E34" to 1368, "E56" to 968,
+        "M13" to 990, "H1" to 540, "H23" to 675, "AD" to 450
+    )
 
     @Test
-    fun config_has_four_grades() {
+    fun config_has_eight_grades() {
         val codes = repo.config().grades.map { it.code }
-        assertEquals(listOf("K", "P12", "E34", "E56"), codes)
+        assertEquals(listOf("K", "P12", "E34", "E56", "M13", "H1", "H23", "AD"), codes)
     }
 
     @Test

@@ -38,7 +38,7 @@ class KnownQuestionsTest {
     @Test
     fun real_data_same_as_targets_exist_in_upper_grades() {
         val repo = GameDataRepository { lang, path ->
-        try { File("../data/$lang/$path").readText(Charsets.UTF_8) } catch (e: Exception) { File("../data/$path").readText(Charsets.UTF_8) }
+        try { File("../data/$lang/$path").readText(Charsets.UTF_8) } catch (e: Exception) { (File("../data/$path").takeIf { it.exists() } ?: File("src/main/assets/data/$path")).readText(Charsets.UTF_8) }
     }
         val config = repo.config()
         val p12 = repo.grade(config.grades.first { it.code == "P12" }.file).questions.values

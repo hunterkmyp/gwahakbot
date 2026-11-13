@@ -19,31 +19,29 @@ class StageMapTest {
 
     private val chapters = listOf(chapter("A", 3), chapter("B", 2))
 
+    // 규칙(StageMap.kt): 잠금 없음. 모든 스테이지를 바로 풀 수 있고, 끝낸 것만 DONE.
     @Test
-    fun only_first_stage_is_open_at_start() {
+    fun every_stage_is_open_at_start() {
         val s = stageStatuses(chapters, emptySet())
         assertEquals(5, s.size)
-        assertEquals(StageStatus.OPEN, s[stageKey("A", 0)])
-        assertEquals(StageStatus.LOCKED, s[stageKey("A", 1)])
-        assertEquals(StageStatus.LOCKED, s[stageKey("A", 2)])
-        assertEquals(StageStatus.LOCKED, s[stageKey("B", 0)])
-        assertEquals(StageStatus.LOCKED, s[stageKey("B", 1)])
+        assertTrue(s.values.all { it == StageStatus.OPEN })
     }
 
     @Test
-    fun finishing_a_stage_opens_the_next_one() {
+    fun finished_stage_is_done_and_others_stay_open() {
         val s = stageStatuses(chapters, setOf(stageKey("A", 0)))
         assertEquals(StageStatus.DONE, s[stageKey("A", 0)])
         assertEquals(StageStatus.OPEN, s[stageKey("A", 1)])
-        assertEquals(StageStatus.LOCKED, s[stageKey("A", 2)])
+        assertEquals(StageStatus.OPEN, s[stageKey("B", 1)])
     }
 
     @Test
-    fun last_stage_of_a_chapter_opens_the_next_chapter() {
+    fun finishing_a_chapter_does_not_lock_anything() {
         val done = setOf(stageKey("A", 0), stageKey("A", 1), stageKey("A", 2))
         val s = stageStatuses(chapters, done)
         assertEquals(StageStatus.OPEN, s[stageKey("B", 0)])
-        assertEquals(StageStatus.LOCKED, s[stageKey("B", 1)])
+        assertEquals(StageStatus.OPEN, s[stageKey("B", 1)])
+        assertTrue(s.values.none { it == StageStatus.LOCKED })
     }
 
     @Test
@@ -54,15 +52,15 @@ class StageMapTest {
     }
 
     @Test
-    fun real_data_has_exactly_one_open_stage_and_it_is_the_first() {
+    fun real_data_opens_every_stage_at_start() {
         val repo = GameDataRepository { lang, path ->
-        try { File("../data/$lang/$path").readText(Charsets.UTF_8) } catch (e: Exception) { File("../data/$path").readText(Charsets.UTF_8) }
+        try { File("../data/$lang/$path").readText(Charsets.UTF_8) } catch (e: Exception) { (File("../data/$path").takeIf { it.exists() } ?: File("src/main/assets/data/$path")).readText(Charsets.UTF_8) }
     }
         for (info in repo.config().grades) {
             val grade = repo.grade(info.file)
             val s = stageStatuses(grade.chapters, emptySet())
             assertEquals("${info.code} 스테이지 수", grade.chapters.sumOf { it.stages.size }, s.size)
-            assertEquals("${info.code} 열린 스테이지 수", 1, s.values.count { it == StageStatus.OPEN })
+            assertEquals("${info.code} 열린 스테이지 수", s.size, s.values.count { it == StageStatus.OPEN })
             assertEquals(
                 "${info.code} 첫 스테이지",
                 StageStatus.OPEN,

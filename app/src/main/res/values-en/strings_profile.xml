@@ -12,7 +12,7 @@
     <string name="profile_bgm">Background Music</string>
     <string name="profile_bgm_volume">Music Volume</string>
 
-    <string name="profile_language_settings">Language (언어)</string>
+    <string name="profile_language_settings">Language</string>
     <string name="profile_language_desc">You can change the app and question language. The app will restart after the change.</string>
     <string name="profile_lang_system">System Default</string>
 

@@ -61,7 +61,7 @@ fun ExperimentDialog(spec: SimSpec, onDismiss: () -> Unit) {
                     .padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = navBottom + 19.dp)
             ) {
                 IconText(
-                    "[exp] " + titleOf(spec),
+                    "🧪 " + titleOf(spec),
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold
                 )

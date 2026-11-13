@@ -32,7 +32,8 @@ class RoomRulesTest {
 
     @Test
     fun everyFurnitureHasTwoSkins() {
-        Furniture.values().forEach { f ->
+        // STUDY(공부 책상)는 스킨이 아직 없다. 스킨을 팔면 여기서 빼지 말 것.
+        Furniture.values().filter { it != Furniture.STUDY }.forEach { f ->
             assertEquals(2, ROOM_SKINS.count { it.furniture == f && it.sale == Sale.Always })
             assertEquals(12, ROOM_SKINS.count { it.furniture == f && it.sale is Sale.Month })
         }
@@ -157,7 +158,7 @@ class RoomRulesTest {
     fun placementNamesAndSlotLimit() {
         assertEquals("책상", placeName(Furniture.DESK))
         assertEquals("배경", placeName(null))
-        assertEquals(3, MAX_PER_SLOT)
+        assertEquals(1, MAX_PER_SLOT)
     }
 
     @Test

@@ -175,7 +175,7 @@ fun RoomScreen(onClose: () -> Unit) {
                                             ),
                                     )
                                     IconText(
-                                        (if (on) "[ok] " else "") + wp.name,
+                                        (if (on) "✅ " else "") + wp.name,
                                         style = MaterialTheme.typography.labelSmall,
                                         maxLines = 2,
                                         textAlign = androidx.compose.ui.text.style.TextAlign.Center,
@@ -306,9 +306,9 @@ fun RoomScreen(onClose: () -> Unit) {
             imageId = skin.imageId,
             imageFolder = skin.imageFolder,
             lines = skinInfo(skin, today),
-            priceText = if (has) null else "[cookie] ${skin.price}",
+            priceText = if (has) null else "🍪 ${skin.price}",
             statusText = when {
-                has && selected[skin.furniture] == skin.id -> "[ok] 지금 쓰고 있어요"
+                has && selected[skin.furniture] == skin.id -> "✅ 지금 쓰고 있어요"
                 has -> null
                 !enough -> "쿠키가 ${skin.price - cookies}개 더 필요해요"
                 else -> null
@@ -331,7 +331,7 @@ fun RoomScreen(onClose: () -> Unit) {
         AlertDialog(
             onDismissRequest = { askBuy = null },
             title = { Text(skin.name) },
-            text = { IconText("[cookie] ${skin.price}쿠키로 살까요?") },
+            text = { IconText("🍪 ${skin.price}쿠키로 살까요?") },
             confirmButton = {
                 TextButton(onClick = {
                     val target = skin
@@ -371,13 +371,13 @@ fun VisitCard(visit: Visit, repo: ProgressRepository, onClose: () -> Unit) {
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             IconText(
-                "[paw] " + greetingOf(visit.topic, visit.visitor),
+                "🐾 " + greetingOf(visit.topic, visit.visitor),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold
             )
-            IconText("[chat] " + visitLine(visit.visitor), style = MaterialTheme.typography.bodyLarge)
+            IconText("💬 " + visitLine(visit.visitor), style = MaterialTheme.typography.bodyLarge)
             if (stampShown) {
-                IconText("[cookie] +1 발도장!", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                IconText("🍪 +1 발도장!", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
             }
             TextButton(onClick = onClose) { Text("고마워!") }
         }

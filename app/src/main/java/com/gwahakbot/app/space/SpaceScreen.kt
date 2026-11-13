@@ -201,7 +201,7 @@ private fun SpaceBrowse(top: String, onBack: () -> Unit) {
                     Modifier.clip(RoundedCornerShape(14.dp)).background(SPACE_BG).clickable { openStar = s }
                 ) {
                     ConstellationDrawing(s, Modifier.fillMaxWidth().aspectRatio(4f / 3f))
-                    IconText("[star] " + s.title, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 14.sp, modifier = Modifier.padding(8.dp))
+                    IconText("⭐ " + s.title, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 14.sp, modifier = Modifier.padding(8.dp))
                 }
             }
         }

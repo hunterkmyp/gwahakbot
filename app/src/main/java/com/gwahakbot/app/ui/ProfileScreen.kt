@@ -147,13 +147,7 @@ fun ProfileScreen(
             "system" to stringResource(R.string.profile_lang_system),
             "ko" to "한국어",
             "en" to "English",
-            "ja" to "日本語",
-            "es" to "Español",
-            "fr" to "Français",
-            "de" to "Deutsch",
-            "zh" to "中文",
-            "vi" to "Tiếng Việt",
-            "hi" to "हिन्दी"
+            // 다른 언어는 번역 파일이 생기면 여기에 다시 넣는다(ja, es, fr, de, zh, vi, hi).
         )
         androidx.compose.foundation.layout.Box(modifier = Modifier.fillMaxWidth()) {
             OutlinedButton(

@@ -23,7 +23,7 @@ class WeeklyRankingTest {
 
     private val json = Json { ignoreUnknownKeys = true }
     private val cfg: WeeklyRankingConfig = GameDataRepository { lang, path ->
-        try { File("../data/$lang/$path").readText(Charsets.UTF_8) } catch (e: Exception) { File("../data/$path").readText(Charsets.UTF_8) }
+        try { File("../data/$lang/$path").readText(Charsets.UTF_8) } catch (e: Exception) { (File("../data/$path").takeIf { it.exists() } ?: File("src/main/assets/data/$path")).readText(Charsets.UTF_8) }
     }.config().weeklyRanking!!
 
     @Test
