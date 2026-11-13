@@ -57,7 +57,13 @@ class ReminderWorker(context: Context, params: WorkerParameters) : CoroutineWork
 
         val store = ProfileStore(context)
         val gradeCode = store.gradeCode.first() ?: return Result.success()
-        val repo = GameDataRepository { path -> context.assets.open(path).bufferedReader(Charsets.UTF_8).use { it.readText() } }
+        val repo = GameDataRepository { lang, path -> 
+            try {
+                context.assets.open("data/$lang/$path").bufferedReader(Charsets.UTF_8).use { it.readText() } 
+            } catch (e: Exception) {
+                context.assets.open("data/$path").bufferedReader(Charsets.UTF_8).use { it.readText() } 
+            }
+        }
         val info = repo.config().grades.firstOrNull { it.code == gradeCode } ?: return Result.success()
         val progress = ProgressRepository(GwahakDatabase.get(context))
         val due = progress.dueReviewIds(LocalDate.now(), repo.grade(info.file).questions.keys)

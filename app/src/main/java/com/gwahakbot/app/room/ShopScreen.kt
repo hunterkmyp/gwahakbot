@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
+import com.gwahakbot.app.ui.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -27,10 +28,10 @@ import java.time.LocalDate
 // 한정 탭: 달마다 한 달 동안만, 특별한 날(광복절·국군의 날·할로윈)에만 하루 동안 파는 유니크 소품(방 소품, 마스코트 소품).
 // 한정 소품은 판매 기간 밖이면 살 수 없다. 산 소품은 "가진 것"에 쌓인다. 방에 놓는 것은 방 화면에서 한다.
 
-private enum class ShopTab(val label: String) {
-    ROOM("방 소품"),
-    MASCOT("마스코트 소품"),
-    LIMITED("한정"),
+private enum class ShopTab(val labelRes: Int) {
+    ROOM(com.gwahakbot.app.R.string.shop_tab_room),
+    MASCOT(com.gwahakbot.app.R.string.shop_tab_mascot),
+    LIMITED(com.gwahakbot.app.R.string.shop_tab_limited),
 }
 
 @Composable
@@ -78,7 +79,7 @@ fun ShopScreen() {
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text("상점", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text(androidx.compose.ui.res.stringResource(com.gwahakbot.app.R.string.shop_title), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
             com.gwahakbot.app.ui.StatPill(com.gwahakbot.app.R.drawable.ic_stat_cookie, "$cookies")
         }
         ShopOwnerHeader(line = ownerLine, overlayId = overlayId, onTapOwner = {
@@ -88,7 +89,7 @@ fun ShopScreen() {
             say(pool)
         })
         Text(
-            "쿠키로 소품을 살 수 있어요. 일반은 100쿠키, 레어는 300쿠키, 한정(유니크)은 1000쿠키예요.",
+            androidx.compose.ui.res.stringResource(com.gwahakbot.app.R.string.shop_desc),
             style = MaterialTheme.typography.bodyMedium,
         )
 
@@ -101,7 +102,7 @@ fun ShopScreen() {
                         say(if (t == ShopTab.LIMITED) OwnerLines.event else OwnerLines.rare)
                     },
                     label = {
-                        Text(t.label, maxLines = 1, fontWeight = FontWeight.Bold, modifier = Modifier.fillMaxWidth(), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                        Text(androidx.compose.ui.res.stringResource(t.labelRes), maxLines = 1, fontWeight = FontWeight.Bold, modifier = Modifier.fillMaxWidth(), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
                     },
                     modifier = Modifier.weight(1f).height(44.dp)
                 )

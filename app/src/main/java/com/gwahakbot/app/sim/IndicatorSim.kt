@@ -11,7 +11,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import com.gwahakbot.app.ui.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -126,13 +126,13 @@ fun IndicatorSim(initialKind: IndicatorKind, preselect: String?) {
                 val sh = 100.dp.toPx()
                 drawRect(blueStrip, Offset(cx - sw - 14.dp.toPx(), top + 10.dp.toPx()), Size(sw, sh))
                 drawRect(redStrip, Offset(cx + 14.dp.toPx(), top + 10.dp.toPx()), Size(sw, sh))
-                val l1 = measurer.measure("푸른 종이", TextStyle(color = androidx.compose.ui.graphics.Color(0xFFE2E8F0), fontSize = 12.sp))
+                val l1 = measurer.measure(com.gwahakbot.app.ui.L.t("푸른 종이"), TextStyle(color = androidx.compose.ui.graphics.Color(0xFFE2E8F0), fontSize = 12.sp))
                 drawText(l1, topLeft = Offset(cx - sw / 2f - 14.dp.toPx() - l1.size.width / 2f, top + sh + 14.dp.toPx()))
-                val l2 = measurer.measure("붉은 종이", TextStyle(color = androidx.compose.ui.graphics.Color(0xFFE2E8F0), fontSize = 12.sp))
+                val l2 = measurer.measure(com.gwahakbot.app.ui.L.t("붉은 종이"), TextStyle(color = androidx.compose.ui.graphics.Color(0xFFE2E8F0), fontSize = 12.sp))
                 drawText(l2, topLeft = Offset(cx + sw / 2f + 14.dp.toPx() - l2.size.width / 2f, top + sh + 14.dp.toPx()))
             }
         }
-        val cap = measurer.measure(indicatorName(kind) + if (added) " + ${liquid.label}" else "", TextStyle(color = androidx.compose.ui.graphics.Color(0xFFE2E8F0), fontSize = 12.sp))
+        val cap = measurer.measure(com.gwahakbot.app.ui.L.t(indicatorName(kind) + if (added) " + ${liquid.label}" else ""), TextStyle(color = androidx.compose.ui.graphics.Color(0xFFE2E8F0), fontSize = 12.sp))
         drawText(cap, topLeft = Offset(cx - cap.size.width / 2f, size.height - cap.size.height.toFloat()))
     }
     Spacer(Modifier.height(4.dp))

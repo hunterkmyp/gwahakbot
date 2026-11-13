@@ -34,7 +34,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Text
+import com.gwahakbot.app.ui.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -48,6 +48,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -113,8 +114,8 @@ fun QuizScreen(
 
     if (questions.isEmpty()) {
         Column(Modifier.fillMaxSize().padding(24.dp)) {
-            Text("이 스테이지에는 문제가 없어요")
-            Button(onClick = onClose) { Text("돌아가기") }
+            Text(stringResource(R.string.quiz_no_questions))
+            Button(onClick = onClose) { Text(stringResource(R.string.quiz_go_back)) }
         }
         return
     }
@@ -132,7 +133,8 @@ fun QuizScreen(
 
     fun speak(text: String) {
         if (!speaker.speak(text, voice.pitch, voice.speed)) {
-            Toast.makeText(context, "이 기기에서는 읽어 주기를 쓸 수 없어요", Toast.LENGTH_SHORT).show()
+            val msg = context.getString(R.string.quiz_tts_not_supported)
+            Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -140,18 +142,13 @@ fun QuizScreen(
     if (onCardPage && needsAdult(current.question) && !adultNoticeSeen && !noticeDismissed) {
         AlertDialog(
             onDismissRequest = {},
-            title = { Text("어른과 함께 해요") },
-            text = {
-                Text(
-                    "'어른과 함께' 표시가 있는 실험은 보호자와 함께 해 주세요. " +
-                        "손전등, 물, 가위처럼 조심해서 써야 하는 물건이 나올 수 있어요."
-                )
-            },
+            title = { Text(stringResource(R.string.quiz_adult_notice_title)) },
+            text = { Text(stringResource(R.string.quiz_adult_notice_desc)) },
             confirmButton = {
                 TextButton(onClick = {
                     noticeDismissed = true
                     onAdultNoticeSeen()
-                }) { Text("알겠어요") }
+                }) { Text(stringResource(R.string.quiz_got_it)) }
             }
         )
     }
@@ -205,12 +202,12 @@ fun QuizScreen(
                     q = current.question,
                     showRead = canRead,
                     onReadQuestion = { speak(current.question.question) },
-                    onRead = { speak(cardReadAloudText(current.question)) }
+                    onRead = { speak(cardReadAloudText(current.question, context)) }
                 )
             } else {
                 if (flow.inRetry) {
                     IconText(
-                        "[replay] 틀린 문제를 한 번 더 풀어 봐요",
+                        stringResource(R.string.quiz_retry_message),
                         style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.Bold,
                         color = wrongLine
@@ -231,7 +228,7 @@ fun QuizScreen(
                         .padding(16.dp)
                 ) {
                     Text(
-                        "문제",
+                        stringResource(R.string.quiz_question_label),
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Bold,
                         color = if (darkTheme) Color(0xFFFFD54F) else Color(0xFFB3261E)
@@ -249,8 +246,8 @@ fun QuizScreen(
                     // 읽어 주기 버튼은 문제 카드와 따로, 작게 둔다.
                     Spacer(Modifier.height(8.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        SmallReadButton("문제 읽기") { speak(readAloudText(current, withChoices = false)) }
-                        SmallReadButton("보기까지 읽기") { speak(readAloudText(current, withChoices = true)) }
+                        SmallReadButton(stringResource(R.string.quiz_read_question)) { speak(readAloudText(current, withChoices = false, context = context)) }
+                        SmallReadButton(stringResource(R.string.quiz_read_with_choices)) { speak(readAloudText(current, withChoices = true, context = context)) }
                     }
                 }
                 Spacer(Modifier.height(16.dp))
@@ -273,12 +270,12 @@ fun QuizScreen(
         if (!onCardPage && (simSpec != null || (checked && (realPhotos.isNotEmpty() || spaceKey != null)))) {
             Spacer(Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                if (simSpec != null) ActionButton("실험해 보기", Color(0xFF00897B), R.drawable.ic_btn_experiment) { showSim = true }
-                if (checked && realPhotos.isNotEmpty()) ActionButton("실사 보기", Color(0xFF1E63C6), R.drawable.ic_btn_photo) { showReal = true }
-                if (checked && spaceKey != null) ActionButton("실제 사진 보기", Color(0xFFD9541E), R.drawable.ic_subject_space) { showPhoto = true }
+                if (simSpec != null) ActionButton(stringResource(R.string.quiz_do_experiment), Color(0xFF00897B), R.drawable.ic_btn_experiment) { showSim = true }
+                if (checked && realPhotos.isNotEmpty()) ActionButton(stringResource(R.string.quiz_view_real_photo), Color(0xFF1E63C6), R.drawable.ic_btn_photo) { showReal = true }
+                if (checked && spaceKey != null) ActionButton(stringResource(R.string.quiz_view_actual_photo), Color(0xFFD9541E), R.drawable.ic_subject_space) { showPhoto = true }
             }
             if (showSim && simSpec != null) ExperimentDialog(spec = simSpec, onDismiss = { showSim = false })
-            if (showReal) PhotoDialog("실제 사진", realPhotos) { showReal = false }
+            if (showReal) PhotoDialog(stringResource(R.string.quiz_actual_photo_title), realPhotos) { showReal = false }
             if (showPhoto && spaceKey != null) SpaceCardDialog(key = spaceKey, onDismiss = { showPhoto = false })
         }
 
@@ -296,7 +293,7 @@ fun QuizScreen(
                 isLast = flow.next().isDone,
                 onReport = { reason ->
                     onReport(current.question.id, reason)
-                    Toast.makeText(context, "신고했어요. 알려 줘서 고마워요!", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, context.getString(R.string.quiz_report_thanks), Toast.LENGTH_SHORT).show()
                 },
                 onNext = {
                     val moved = flow.next()
@@ -320,7 +317,7 @@ fun QuizScreen(
                 enabled = onCardPage || selected != null,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text(if (onCardPage) "문제 풀기" else "확인")
+                Text(if (onCardPage) stringResource(R.string.quiz_solve_problem) else stringResource(R.string.quiz_check_answer))
             }
         }
     }
@@ -398,7 +395,7 @@ private fun ResultPanel(
             )
             Spacer(Modifier.width(8.dp))
             Text(
-                if (right) "정답이에요!" else "아쉬워요",
+                if (right) stringResource(R.string.quiz_correct) else stringResource(R.string.quiz_incorrect),
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
                 color = accent
@@ -441,7 +438,7 @@ private fun ResultPanel(
         ) {
             if (!right) {
                 Text(
-                    "정답: $answerText",
+                    stringResource(R.string.quiz_answer_label, answerText),
                     fontSize = 22.sp,
                     lineHeight = 30.sp,
                     fontWeight = FontWeight.ExtraBold,
@@ -453,20 +450,26 @@ private fun ResultPanel(
         }
         Spacer(Modifier.height(8.dp))
         TextButton(onClick = { reportOpen = true }, enabled = !reported) {
-            IconText(if (reported) "[report] 신고했어요" else "[report] 문제 신고", color = dark)
+            IconText(if (reported) stringResource(R.string.quiz_reported) else stringResource(R.string.quiz_report_problem), color = dark)
         }
         Button(
             onClick = onNext,
             colors = ButtonDefaults.buttonColors(containerColor = accent),
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text(if (isLast) "끝내기" else "다음")
+            Text(if (isLast) stringResource(R.string.quiz_finish) else stringResource(R.string.quiz_next))
         }
         if (reportOpen) {
-            val reasons = listOf("정답이 틀린 것 같아요", "문제가 이상해요", "해설이 이상해요", "그림이나 글자가 이상해요", "그 밖의 문제")
+            val reasons = listOf(
+                stringResource(R.string.quiz_report_reason_1), 
+                stringResource(R.string.quiz_report_reason_2), 
+                stringResource(R.string.quiz_report_reason_3), 
+                stringResource(R.string.quiz_report_reason_4), 
+                stringResource(R.string.quiz_report_reason_5)
+            )
             AlertDialog(
                 onDismissRequest = { reportOpen = false },
-                title = { Text("어떤 문제가 있나요?") },
+                title = { Text(stringResource(R.string.quiz_report_title)) },
                 text = {
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         reasons.forEach { reason ->
@@ -482,7 +485,7 @@ private fun ResultPanel(
                     }
                 },
                 confirmButton = {},
-                dismissButton = { TextButton(onClick = { reportOpen = false }) { Text("닫기") } }
+                dismissButton = { TextButton(onClick = { reportOpen = false }) { Text(stringResource(R.string.quiz_close)) } }
             )
         }
     }
@@ -502,7 +505,7 @@ private fun ExperimentCardPage(q: Question, showRead: Boolean, onReadQuestion: (
         )
         Spacer(Modifier.width(8.dp))
         Text(
-            if (isLookOnly(q)) "눈으로 보는 실험" else "실험 카드",
+            if (isLookOnly(q)) stringResource(R.string.quiz_card_look_only) else stringResource(R.string.quiz_card_experiment),
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold
         )
@@ -515,7 +518,7 @@ private fun ExperimentCardPage(q: Question, showRead: Boolean, onReadQuestion: (
                     .padding(horizontal = 10.dp, vertical = 4.dp)
             ) {
                 Text(
-                    "어른과 함께",
+                    stringResource(R.string.quiz_card_with_adult),
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.Bold,
                     color = Color(0xFF202020)
@@ -535,8 +538,8 @@ private fun ExperimentCardPage(q: Question, showRead: Boolean, onReadQuestion: (
     if (showRead) {
         Spacer(Modifier.height(8.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            SmallReadButton("문제 읽기") { onReadQuestion() }
-            SmallReadButton("카드 전체 읽기") { onRead() }
+            SmallReadButton(stringResource(R.string.quiz_read_question)) { onReadQuestion() }
+            SmallReadButton(stringResource(R.string.quiz_read_card_all)) { onRead() }
         }
     }
     Spacer(Modifier.height(12.dp))
@@ -544,12 +547,12 @@ private fun ExperimentCardPage(q: Question, showRead: Boolean, onReadQuestion: (
     PrepItemsPanel(q.id)
     Spacer(Modifier.height(16.dp))
 
-    Text("준비물", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+    Text(stringResource(R.string.quiz_prep_materials), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
     Spacer(Modifier.height(4.dp))
     MaterialChips(method.materials)
     Spacer(Modifier.height(16.dp))
 
-    Text("방법", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+    Text(stringResource(R.string.quiz_method), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
     Spacer(Modifier.height(4.dp))
     method.steps.forEachIndexed { i, step ->
         Text("${i + 1}. $step", style = MaterialTheme.typography.bodyLarge)
@@ -565,7 +568,7 @@ private fun ExperimentCardPage(q: Question, showRead: Boolean, onReadQuestion: (
                 .background(safetyFill)
                 .padding(12.dp)
         ) {
-            IconText("[warn] 안전", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = Color(0xFF202020))
+            IconText(stringResource(R.string.quiz_safety), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = Color(0xFF202020))
             Spacer(Modifier.height(2.dp))
             Text(method.safety, style = MaterialTheme.typography.bodyMedium, color = Color(0xFF202020))
         }
@@ -647,16 +650,17 @@ private fun ChoiceRow(
 }
 
 // 문제와 보기를 소리 내어 읽을 글: "문제. ... 보기. 1번 ... 2번 ..."
-private fun readAloudText(q: ShuffledQuestion, withChoices: Boolean = true): String {
+private fun readAloudText(q: ShuffledQuestion, withChoices: Boolean = true, context: android.content.Context): String {
     if (!withChoices) return q.question.question
-    val options = q.choices.mapIndexed { i, c -> "${i + 1}번. $c" }.joinToString(" ")
-    return "${q.question.question} 보기. $options"
+    val options = q.choices.mapIndexed { i, c -> context.getString(R.string.quiz_tts_choice_format, i + 1, c) }.joinToString(" ")
+    return context.getString(R.string.quiz_tts_read_aloud_format, q.question.question, options)
 }
 
 // 실험 카드를 소리 내어 읽을 글: "질문. 준비물은 ... 방법. 1번 ... 안전. ..."
-private fun cardReadAloudText(q: Question): String {
+private fun cardReadAloudText(q: Question, context: android.content.Context): String {
     val m = q.method ?: return q.question
-    val steps = m.steps.mapIndexed { i, s -> "${i + 1}번. $s" }.joinToString(" ")
-    val safety = if (m.safety.isNotBlank()) " 안전. ${m.safety}" else ""
-    return "${q.question} 준비물은 ${m.materials.joinToString(", ")}. 방법. $steps$safety"
+    val steps = m.steps.mapIndexed { i, s -> context.getString(R.string.quiz_tts_choice_format, i + 1, s) }.joinToString(" ")
+    val safety = if (m.safety.isNotBlank()) context.getString(R.string.quiz_tts_safety_format, m.safety) else ""
+    val materials = m.materials.joinToString(", ")
+    return context.getString(R.string.quiz_tts_card_format, q.question, materials, steps, safety)
 }

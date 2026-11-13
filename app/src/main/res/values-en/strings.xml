@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="quiz_no_questions">There are no questions in this stage.</string>
+    <string name="quiz_go_back">Go back</string>
+    <string name="quiz_tts_not_supported">Text-to-speech is not supported on this device.</string>
+    <string name="quiz_adult_notice_title">Do it with an adult</string>
+    <string name="quiz_adult_notice_desc">Experiments with the \'Do it with an adult\' mark should be done with a guardian. There may be items that need to be used carefully, such as flashlights, water, or scissors.</string>
+    <string name="quiz_got_it">Got it</string>
+    <string name="quiz_close">Close</string>
+    <string name="quiz_retry_message">[replay] Let\'s try the wrong question one more time.</string>
+    <string name="quiz_question_label">Question</string>
+    <string name="quiz_read_with_choices">Read with choices</string>
+    <string name="quiz_do_experiment">Do Experiment</string>
+    <string name="quiz_view_real_photo">View Real Photo</string>
+    <string name="quiz_view_actual_photo">Actual Photo</string>
+    <string name="quiz_actual_photo_title">Actual Photo</string>
+    <string name="quiz_report_thanks">Reported. Thank you for letting us know!</string>
+    <string name="quiz_solve_problem">Solve Problem</string>
+    <string name="quiz_check_answer">Check</string>
+    <string name="quiz_correct">That\'s correct!</string>
+    <string name="quiz_incorrect">Not quite right</string>
+    <string name="quiz_answer_label">Answer: %1$s</string>
+    <string name="quiz_reported">[report] Reported</string>
+    <string name="quiz_report_problem">[report] Report Problem</string>
+    <string name="quiz_finish">Finish</string>
+    <string name="quiz_next">Next</string>
+
+    <string name="quiz_report_reason_1">I think the answer is wrong</string>
+    <string name="quiz_report_reason_2">The question seems weird</string>
+    <string name="quiz_report_reason_3">The explanation seems weird</string>
+    <string name="quiz_report_reason_4">The picture or text is strange</string>
+    <string name="quiz_report_reason_5">Other issues</string>
+    <string name="quiz_report_title">What is the problem?</string>
+
+    <string name="quiz_card_look_only">Look-only Experiment</string>
+    <string name="quiz_card_experiment">Experiment Card</string>
+    <string name="quiz_card_with_adult">With an adult</string>
+    <string name="quiz_read_question">Read Question</string>
+    <string name="quiz_read_card_all">Read Entire Card</string>
+
+    <string name="quiz_prep_materials">Materials</string>
+    <string name="quiz_method">Method</string>
+    <string name="quiz_safety">[warn] Safety</string>
+
+    <!-- TTS Formatting -->
+    <string name="quiz_tts_choice_format">No. %1$d. %2$s</string>
+    <string name="quiz_tts_read_aloud_format">Question %1$s. Choices: %2$s</string>
+    <string name="quiz_tts_card_format">%1$s Materials are %2$s. Method: %3$s%4$s</string>
+    <string name="quiz_tts_safety_format"> Safety: %1$s</string>
+</resources>

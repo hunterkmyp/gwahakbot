@@ -30,7 +30,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import com.gwahakbot.app.ui.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -107,7 +107,12 @@ fun SpaceScreen() {
             Text("우주 퀴즈 풀기", fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
         }
         Spacer(Modifier.height(10.dp))
-        val tops = listOf("태양계", "별과 은하", "우주 탐사", "별자리")
+        val tops = listOf(
+            androidx.compose.ui.res.stringResource(com.gwahakbot.app.R.string.space_solar_system),
+            androidx.compose.ui.res.stringResource(com.gwahakbot.app.R.string.space_stars_galaxies),
+            androidx.compose.ui.res.stringResource(com.gwahakbot.app.R.string.space_exploration),
+            androidx.compose.ui.res.stringResource(com.gwahakbot.app.R.string.space_constellations)
+        )
         LazyVerticalGrid(
             columns = GridCells.Fixed(2),
             modifier = Modifier.weight(1f),
@@ -120,7 +125,8 @@ fun SpaceScreen() {
                 Column(Modifier.clip(RoundedCornerShape(14.dp)).background(SPACE_BG).clickable { g1 = t }) {
                     if (first != null) SpacePhoto(first.key, first.emoji, Modifier.fillMaxWidth().aspectRatio(4f / 3f), 2)
                     else ConstellationDrawing(CONSTELLATIONS[0], Modifier.fillMaxWidth().aspectRatio(4f / 3f))
-                    Text("$t · ${n}가지", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 15.sp, modifier = Modifier.padding(10.dp))
+                    val nStr = androidx.compose.ui.res.stringResource(com.gwahakbot.app.R.string.space_items_count, n)
+                    Text("$t · $nStr", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 15.sp, modifier = Modifier.padding(10.dp))
                 }
             }
         }

@@ -10,7 +10,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.LocalTextStyle
-import androidx.compose.material3.Text
+import com.gwahakbot.app.ui.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -244,13 +244,14 @@ private val EMOJI_ICON = mapOf(
 
 @Composable
 fun EmojiText(
-    text: String,
+    text0: String,
     modifier: Modifier = Modifier,
     color: Color = Color.Unspecified,
     fontSize: TextUnit = TextUnit.Unspecified,
     fontWeight: FontWeight? = null,
     style: TextStyle = LocalTextStyle.current,
 ) {
+    val text = L.t(text0)
     val context = LocalContext.current
     val space = text.indexOf(' ')
     val head = if (space > 0) text.substring(0, space) else text

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="exp_predict_title">Make a prediction first!</string>
+    <string name="exp_predict_skip">Skip prediction and start experiment</string>
+    <string name="exp_predict_result_correct">My prediction: %1$s → Correct! Let\'s verify with the experiment.</string>
+    <string name="exp_predict_result_incorrect">My prediction: %1$s → Let\'s verify with the experiment!</string>
+    <string name="exp_teacher_note">Teacher\'s Note: %1$s</string>
+</resources>

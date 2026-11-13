@@ -6,7 +6,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import com.gwahakbot.app.ui.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -77,7 +77,7 @@ fun EvaporationSim(windOnly: Boolean = false) {
             val w = if (runs == 0) 1f else wetness(t, evapRate(sun, wind))
             // 날씨 표시
             val icon = (if (sun) "☀" else "☁") + (if (wind) "≋" else "")
-            val lr = measurer.measure(icon, androidx.compose.ui.text.TextStyle(color = androidx.compose.ui.graphics.Color(0xFFE2E8F0), fontSize = 22.sp))
+            val lr = measurer.measure(com.gwahakbot.app.ui.L.t(icon), androidx.compose.ui.text.TextStyle(color = androidx.compose.ui.graphics.Color(0xFFE2E8F0), fontSize = 22.sp))
             drawText(lr, topLeft = Offset(cx - lr.size.width / 2f, 8.dp.toPx()))
             // 천: 물기가 많을수록 푸르고 진하다
             val clothW = colW * 0.7f
@@ -96,7 +96,7 @@ fun EvaporationSim(windOnly: Boolean = false) {
             for (k in 0 until drops) {
                 drawCircle(Color(0xFF1E88E5), 4.dp.toPx(), Offset(cx - clothW / 4f + (k % 2) * clothW / 2f, top + clothH + 10.dp.toPx() + (k / 2) * 12.dp.toPx()))
             }
-            val tr = measurer.measure(label, androidx.compose.ui.text.TextStyle(color = androidx.compose.ui.graphics.Color(0xFFE2E8F0), fontSize = 12.sp))
+            val tr = measurer.measure(com.gwahakbot.app.ui.L.t(label), androidx.compose.ui.text.TextStyle(color = androidx.compose.ui.graphics.Color(0xFFE2E8F0), fontSize = 12.sp))
             drawText(tr, topLeft = Offset(cx - tr.size.width / 2f, size.height - tr.size.height.toFloat()))
         }
     }

@@ -20,7 +20,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Text
+import com.gwahakbot.app.ui.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -59,7 +59,7 @@ fun StageMapScreen(
     ) {
         item(key = "title") {
             if (onBack != null) {
-                androidx.compose.material3.TextButton(onClick = onBack) { EmojiText("← 마스코트 고르기") }
+                androidx.compose.material3.TextButton(onClick = onBack) { EmojiText(androidx.compose.ui.res.stringResource(com.gwahakbot.app.R.string.stage_map_back)) }
             }
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -117,7 +117,7 @@ fun StageMapScreen(
                     OutlinedButton(
                         onClick = { onPracticeClick(chapter.id) },
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
-                    ) { Text("더 풀기 · 연습 문제 5개", fontWeight = FontWeight.Bold) }
+                    ) { Text(androidx.compose.ui.res.stringResource(com.gwahakbot.app.R.string.stage_map_more_practice), fontWeight = FontWeight.Bold) }
                 }
             }
             item(key = "${chapter.id}_gap") { Spacer(Modifier.height(28.dp)) }
@@ -148,7 +148,7 @@ private fun ChapterHeader(chapter: Chapter, mascot: Character?, doneCount: Int) 
                 fontWeight = FontWeight.Bold
             )
             Text(
-                "${doneCount}/${chapter.stages.size} 스테이지 완료",
+                androidx.compose.ui.res.stringResource(com.gwahakbot.app.R.string.stage_map_stages_completed, doneCount, chapter.stages.size),
                 style = MaterialTheme.typography.bodySmall
             )
         }
@@ -176,16 +176,17 @@ private fun StageCircle(
         StageStatus.LOCKED -> colors.outline
     }
     val label = when (status) {
-        StageStatus.DONE -> "완료"
-        StageStatus.OPEN -> "열림"
-        StageStatus.LOCKED -> "잠김"
+        StageStatus.DONE -> androidx.compose.ui.res.stringResource(com.gwahakbot.app.R.string.quiz_finish) // "완료" -> "Finish" / "Done"
+        StageStatus.OPEN -> androidx.compose.ui.res.stringResource(com.gwahakbot.app.R.string.stage_status_open)
+        StageStatus.LOCKED -> androidx.compose.ui.res.stringResource(com.gwahakbot.app.R.string.stage_status_locked)
     }
+    val desc = androidx.compose.ui.res.stringResource(com.gwahakbot.app.R.string.stage_status_desc, number, label)
     val d = if (status == StageStatus.OPEN) 70.dp else 60.dp
     Box(
         modifier = modifier
             .size(width = d, height = d + 6.dp)
             .clickable(enabled = status != StageStatus.LOCKED, onClick = onClick)
-            .semantics { contentDescription = "스테이지 $number, $label" }
+            .semantics { contentDescription = desc }
     ) {
         Box(Modifier.align(Alignment.BottomCenter).size(d).clip(CircleShape).background(rim))
         Box(

@@ -16,7 +16,21 @@ data class RankMember(
     val id: String,
     @SerialName("name_ko") val nameKo: String,
     val base: Int
-)
+) {
+    val displayName: String
+        get() = if (java.util.Locale.getDefault().language == "en") {
+            when (id) {
+                "photy" -> "Photy"
+                "elec" -> "Elec"
+                "celly" -> "Celly"
+                "volt" -> "Volt"
+                "boyle" -> "Boyle"
+                "luna" -> "Luna"
+                "king" -> "Experiment King"
+                else -> nameKo
+            }
+        } else nameKo
+}
 
 @Serializable
 data class WeeklyRankingConfig(
@@ -65,7 +79,7 @@ fun weekRangeMillis(weekStart: LocalDate, zone: ZoneId = SEOUL): Pair<Long, Long
 /** 가상 친구 이름표: 기기마다 한 번 정한 seed로 앞말을 섞어, 같은 기기에서는 항상 같은 이름. */
 fun friendNames(seed: String, cfg: WeeklyRankingConfig): Map<String, String> {
     val pool = cfg.namePool.sortedWith(compareBy<String>({ fnv1a("$seed|$it") }, { it }))
-    return cfg.members.withIndex().associate { (i, m) -> m.key to "${pool[i]} ${m.nameKo}" }
+    return cfg.members.withIndex().associate { (i, m) -> m.key to "${pool[i]} ${m.displayName}" }
 }
 
 /** 가상 친구의 이번 주 점수: 기준값에 주마다 다른 흔들림. 반올림은 파이썬 round와 같게 짝수 쪽으로. */

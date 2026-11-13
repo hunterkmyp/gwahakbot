@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Profile Screen -->
+    <string name="profile_tab_title">프로필</string>
+    <string name="profile_change_name">이름 바꾸기</string>
+    <string name="profile_attendance">출석</string>
+    <string name="profile_attendance_days">이번 달 출석 %1$d일</string>
+    <string name="profile_study_settings">공부 설정</string>
+    <string name="profile_change_grade">학년 바꾸기 (지금: %1$s)</string>
+    <string name="profile_sound_settings">소리 설정</string>
+    <string name="profile_sfx">효과음</string>
+    <string name="profile_bgm">배경음</string>
+    <string name="profile_bgm_volume">배경음 크기</string>
+
+    <string name="profile_language_settings">언어 설정 (Language)</string>
+    <string name="profile_language_desc">앱과 문제의 언어를 바꿀 수 있어요. 바꾸고 나면 앱이 다시 시작돼요.</string>
+    <string name="profile_lang_system">기기 설정 (System Default)</string>
+
+    <string name="profile_data_transfer">기록 옮기기</string>
+    <string name="profile_data_transfer_desc">이 앱은 인터넷에 기록을 보내지 않아요. 기록은 이 휴대폰 안에만 있어요. 휴대폰을 바꿀 때는 파일로 내보내서 새 휴대폰에서 불러오세요.</string>
+    <string name="profile_export_data">기록 내보내기</string>
+    <string name="profile_import_data">기록 불러오기</string>
+
+    <string name="profile_report">문제 신고</string>
+    <string name="profile_report_desc">문제나 정답이 이상하면 문제 화면의 \'문제 신고\'를 눌러 알려 주세요. 모은 신고는 파일로 내보낼 수 있어요.</string>
+    <string name="profile_export_reports">신고 목록 내보내기</string>
+
+    <string name="profile_info">정보</string>
+    <string name="profile_photo_attribution">사진 출처</string>
+    <string name="profile_app_version">실험콩 %1$s</string>
+</resources>

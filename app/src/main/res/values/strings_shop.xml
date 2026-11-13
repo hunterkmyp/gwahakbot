@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shop_owner_prefix">쿠키봉: </string>
+    <string name="owner_greet_1">어서 와! 쿠키 실험실 상점이야!</string>
+    <string name="owner_greet_2">오늘은 어떤 멋진 물건을 찾아볼까?</string>
+    <string name="owner_greet_3">실험 열심히 했구나! 쿠키 냄새가 솔솔 나!</string>
+    <string name="owner_greet_4">또 왔구나! 보고 싶었어!</string>
+    <string name="owner_greet_5">천천히 구경해도 돼. 서두르지 않아도 괜찮아!</string>
+
+    <string name="owner_bought_1">좋은 선택이야! 방이 더 멋져지겠다!</string>
+    <string name="owner_bought_2">고마워! 소중히 쓰면 좋겠어!</string>
+    <string name="owner_bought_3">와, 새 물건이 생겼네! 방에 꾸며 봐!</string>
+    <string name="owner_bought_4">이 물건은 이름이 정말 멋지지?</string>
+    <string name="owner_bought_5">사고 나서 방에 올려 보는 거 잊지 마!</string>
+
+    <string name="owner_short_1">아이고, 쿠키가 조금 모자라네...</string>
+    <string name="owner_short_2">다음에 쿠키를 모아서 또 와! 기다릴게!</string>
+    <string name="owner_short_3">쿠키는 실험하고 문제를 풀면 모여!</string>
+    <string name="owner_short_4">모자라도 속상해하지 마. 구경은 공짜야!</string>
+    <string name="owner_short_5">미안, 아직은 쿠키가 모자라서 줄 수 없어.</string>
+
+    <string name="owner_rare_1">이번 주 특별 진열이야! 다음 주엔 다른 게 나와!</string>
+    <string name="owner_rare_2">오늘 못 사도 괜찮아. 언젠가 또 돌아와!</string>
+    <string name="owner_rare_3">다음 주엔 어떤 물건이 나올지 궁금하지?</string>
+    <string name="owner_rare_4">이 물건은 몇 주 뒤에 다시 만날 수 있어!</string>
+
+    <string name="owner_event_1">오늘은 특별한 날이라 가게를 꾸몄어!</string>
+    <string name="owner_event_2">이달에만 파는 물건이 있어! 구경해 봐!</string>
+    <string name="owner_event_3">창밖을 봐! 계절이 바뀌고 있어!</string>
+    <string name="owner_event_4">오늘 날씨도 실험하기 좋은걸!</string>
+
+    <string name="owner_info_1">이건 이미 가지고 있네! 도감에서 볼 수 있어.</string>
+    <string name="owner_info_2">방은 마음에 들게 꾸몄어?</string>
+    <string name="owner_info_3">소품은 가구 위에 세 개까지 올릴 수 있어!</string>
+    <string name="owner_info_4">마스코트 친구들에게도 멋진 모자를 씌워 줘!</string>
+
+    <string name="owner_idle_1">졸려... 쿠키 한 입 먹고 힘내야겠다!</string>
+    <string name="owner_bye_1">또 놀러 와! 잘 가!</string>
+    <string name="owner_owned_1">이미 가지고 있어!</string>
+    <string name="owner_closed_1">지금은 팔 수 없는 물건이야. 때가 되면 또 와!</string>
+
+    <string name="home_welcome_first">친구 10명이 널 기다렸어요!</string>
+    <string name="home_welcome_again">오늘도 같이 실험해요!</string>
+</resources>

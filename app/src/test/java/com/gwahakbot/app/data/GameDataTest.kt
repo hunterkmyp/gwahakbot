@@ -9,7 +9,9 @@ import java.io.File
 // 문항 수는 문항을 늘릴 때마다 바뀌므로, 바뀌면 아래 EXPECTED 표만 고친다(2026-10-25: 손 문항 513개 추가).
 class GameDataTest {
 
-    private val repo = GameDataRepository { path -> File("../$path").readText(Charsets.UTF_8) }
+    private val repo = GameDataRepository { lang, path ->
+        try { File("../data/$lang/$path").readText(Charsets.UTF_8) } catch (e: Exception) { File("../data/$path").readText(Charsets.UTF_8) }
+    }
 
     private val expected = mapOf("K" to 665, "P12" to 694, "E34" to 1368, "E56" to 968)
 

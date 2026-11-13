@@ -95,12 +95,15 @@ data class Speech(
 data class Character(
     val id: String,
     @SerialName("name_ko") val nameKo: String,
-    @SerialName("name_en") val nameEn: String,
+    @SerialName("name_en") val nameEn: String = "",
     val field: String,
     val expressions: Map<String, String>,
     val speech: Speech = Speech(),
     val personality: Personality? = null
-)
+) {
+    val displayName: String
+        get() = if (nameEn.isNotBlank() && java.util.Locale.getDefault().language == "en") nameEn else nameKo
+}
 
 // 도감 친구들 설명에 쓰는 성격(키워드 몇 개와 한두 문장 소개).
 @Serializable
@@ -127,17 +130,20 @@ data class DialogueFile(
  * 데이터 파일을 읽는 창구. 읽는 방법(assets 또는 파일)만 바깥에서 받는다.
  * 앱에서는 assets를, 단위 시험에서는 폴더의 파일을 읽는다.
  *
- * @param readText "data/app_config.json"처럼 data 폴더 기준 경로를 받아 글자 내용을 돌려준다.
+ * @param readText "app_config.json"처럼 기준 경로를 받아 글자 내용을 돌려준다.
  */
-class GameDataRepository(private val readText: (String) -> String) {
+class GameDataRepository(
+    private val lang: String = java.util.Locale.getDefault().language,
+    private val readText: (String, String) -> String
+) {
 
     private val json = Json { ignoreUnknownKeys = true }
 
-    fun config(): AppConfig = json.decodeFromString(readText("data/app_config.json"))
+    fun config(): AppConfig = json.decodeFromString(readText(lang, "app_config.json").trimStart('\uFEFF'))
 
-    fun grade(file: String): GradeFile = json.decodeFromString(readText("data/$file"))
+    fun grade(file: String): GradeFile = json.decodeFromString(readText(lang, file).trimStart('\uFEFF'))
 
-    fun characters(): CharacterFile = json.decodeFromString(readText("data/characters.json"))
+    fun characters(): CharacterFile = json.decodeFromString(readText(lang, "characters.json").trimStart('\uFEFF'))
 
-    fun dialogue(): DialogueFile = json.decodeFromString(readText("data/dialogue.json"))
+    fun dialogue(): DialogueFile = json.decodeFromString(readText(lang, "dialogue.json").trimStart('\uFEFF'))
 }

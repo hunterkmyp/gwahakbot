@@ -8,7 +8,9 @@ import java.io.File
 // 단위 시험 5: 실험 카드와 '어른과 함께' 표시가 데이터대로 나오는지 확인한다.
 class ExperimentCardTest {
 
-    private val repo = GameDataRepository { path -> File("../$path").readText(Charsets.UTF_8) }
+    private val repo = GameDataRepository { lang, path ->
+        try { File("../data/$lang/$path").readText(Charsets.UTF_8) } catch (e: Exception) { File("../data/$path").readText(Charsets.UTF_8) }
+    }
 
     private fun allQuestions(): List<Question> =
         repo.config().grades.flatMap { repo.grade(it.file).questions.values }

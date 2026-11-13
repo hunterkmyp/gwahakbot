@@ -9,7 +9,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import com.gwahakbot.app.ui.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -95,14 +95,14 @@ fun FrictionSim() {
         drawRect(Color(0xFF8D6E63), Offset(bx, y1 - boxH), Size(boxW, boxH))
         if (loaded) drawCircle(Color(0xFFFFCA28), 7.dp.toPx(), Offset(bx + boxW / 2f, y1 - boxH - 6.dp.toPx()))
         val reading = if (runs > 0) force else 0
-        val sc = measurer.measure("끄는 힘: $reading", TextStyle(color = androidx.compose.ui.graphics.Color(0xFFE2E8F0), fontSize = 14.sp, fontWeight = FontWeight.Bold))
+        val sc = measurer.measure(com.gwahakbot.app.ui.L.t("끄는 힘: $reading"), TextStyle(color = androidx.compose.ui.graphics.Color(0xFFE2E8F0), fontSize = 14.sp, fontWeight = FontWeight.Bold))
         drawText(sc, topLeft = Offset(pad, 6.dp.toPx()))
         drawLine(Color(0xFFE53935), Offset(bx + boxW, y1 - boxH / 2f), Offset(bx + boxW + 10.dp.toPx() + reading * 6.dp.toPx(), y1 - boxH / 2f), 3.dp.toPx())
         // 공 줄(아래): 같은 힘으로 민 공이 굴러간 거리
         drawRect(surface.color, Offset(pad, y2), Size(trackW, 10.dp.toPx()))
         val ballX = pad + 20.dp.toPx() + (trackW - 40.dp.toPx()) * (dist / 10f) * t
         drawCircle(Color(0xFF1E88E5), 9.dp.toPx(), Offset(ballX, y2 - 9.dp.toPx()))
-        val rl = measurer.measure("공이 굴러간 거리: ${if (runs > 0) (dist * t).toInt() else 0}", TextStyle(color = androidx.compose.ui.graphics.Color(0xFFE2E8F0), fontSize = 12.sp))
+        val rl = measurer.measure(com.gwahakbot.app.ui.L.t("공이 굴러간 거리: ${if (runs > 0) (dist * t).toInt() else 0}"), TextStyle(color = androidx.compose.ui.graphics.Color(0xFFE2E8F0), fontSize = 12.sp))
         drawText(rl, topLeft = Offset(pad, y2 + 14.dp.toPx()))
     }
     Spacer(Modifier.height(4.dp))

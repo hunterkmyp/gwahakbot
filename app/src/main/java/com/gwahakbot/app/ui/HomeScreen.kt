@@ -19,12 +19,14 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import com.gwahakbot.app.ui.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.gwahakbot.app.data.Chapter
@@ -52,7 +54,7 @@ fun HomeScreen(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 20.dp)
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text("과학 탐험", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
+            Text(stringResource(com.gwahakbot.app.R.string.home_title), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
             StatRow(studyDays, cookies)
         }
         // 학년은 프로필 탭에서만 바꾼다. 지금 학년 이름만 작게 보여 준다.
@@ -91,8 +93,8 @@ private fun MascotCard(c: Character, total: Int, done: Int, modifier: Modifier, 
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
     ) {
         Column(Modifier.padding(10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            MascotAvatar(mascotId = c.id, nameKo = c.nameKo, size = 84.dp)
-            Text(c.nameKo, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
+            MascotAvatar(mascotId = c.id, nameKo = c.displayName, size = 84.dp)
+            Text(c.displayName, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
             Text(
                 c.field, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis
             )
@@ -101,7 +103,7 @@ private fun MascotCard(c: Character, total: Int, done: Int, modifier: Modifier, 
                 LinearProgressIndicator(progress = { done / total.toFloat() }, modifier = Modifier.fillMaxWidth())
                 Text("$done/$total", style = MaterialTheme.typography.labelSmall)
             } else {
-                Text("준비 중", style = MaterialTheme.typography.labelSmall)
+                Text(stringResource(com.gwahakbot.app.R.string.home_preparing), style = MaterialTheme.typography.labelSmall)
             }
         }
     }

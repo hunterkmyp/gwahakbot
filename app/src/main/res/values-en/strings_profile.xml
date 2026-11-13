@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Profile Screen -->
+    <string name="profile_tab_title">Profile</string>
+    <string name="profile_change_name">Change Name</string>
+    <string name="profile_attendance">Attendance</string>
+    <string name="profile_attendance_days">%1$d days this month</string>
+    <string name="profile_study_settings">Study Settings</string>
+    <string name="profile_change_grade">Change Grade (Current: %1$s)</string>
+    <string name="profile_sound_settings">Sound Settings</string>
+    <string name="profile_sfx">Sound Effects</string>
+    <string name="profile_bgm">Background Music</string>
+    <string name="profile_bgm_volume">Music Volume</string>
+
+    <string name="profile_language_settings">Language (언어)</string>
+    <string name="profile_language_desc">You can change the app and question language. The app will restart after the change.</string>
+    <string name="profile_lang_system">System Default</string>
+
+    <string name="profile_data_transfer">Data Transfer</string>
+    <string name="profile_data_transfer_desc">This app doesn\'t send your data to the internet. Your data stays only on this phone. When changing phones, export your data to a file and import it on the new phone.</string>
+    <string name="profile_export_data">Export Data</string>
+    <string name="profile_import_data">Import Data</string>
+
+    <string name="profile_report">Report an Issue</string>
+    <string name="profile_report_desc">If you find any problem with the questions or answers, please let us know using the \'Report\' button on the question screen. You can export the collected reports to a file.</string>
+    <string name="profile_export_reports">Export Reports</string>
+
+    <string name="profile_info">Information</string>
+    <string name="profile_photo_attribution">Photo Attribution</string>
+    <string name="profile_app_version">ScienceBean %1$s</string>
+</resources>

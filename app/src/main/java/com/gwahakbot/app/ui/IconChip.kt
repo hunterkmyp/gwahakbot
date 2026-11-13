@@ -56,7 +56,7 @@ fun StatPill(@DrawableRes icon: Int, value: String, modifier: Modifier = Modifie
     ) {
         Image(painter = painterResource(icon), contentDescription = null, modifier = Modifier.size(22.dp))
         androidx.compose.foundation.layout.Spacer(Modifier.width(4.dp))
-        androidx.compose.material3.Text(
+        com.gwahakbot.app.ui.Text(
             value,
             style = androidx.compose.material3.MaterialTheme.typography.labelLarge,
             fontWeight = androidx.compose.ui.text.font.FontWeight.Bold
@@ -68,7 +68,7 @@ fun StatPill(@DrawableRes icon: Int, value: String, modifier: Modifier = Modifie
 @Composable
 fun StatRow(studyDays: Int, cookies: Int, modifier: Modifier = Modifier) {
     androidx.compose.foundation.layout.Row(modifier, verticalAlignment = Alignment.CenterVertically) {
-        StatPill(com.gwahakbot.app.R.drawable.ic_stat_streak, "${studyDays}일")
+        StatPill(com.gwahakbot.app.R.drawable.ic_stat_streak, androidx.compose.ui.res.stringResource(com.gwahakbot.app.R.string.stat_days_format, studyDays))
         androidx.compose.foundation.layout.Spacer(Modifier.width(6.dp))
         StatPill(com.gwahakbot.app.R.drawable.ic_stat_cookie, "$cookies")
     }
@@ -109,14 +109,14 @@ fun ChoiceCard(
                 androidx.compose.foundation.layout.Spacer(Modifier.width(12.dp))
             }
             androidx.compose.foundation.layout.Column(Modifier.weight(1f)) {
-                androidx.compose.material3.Text(
+                com.gwahakbot.app.ui.Text(
                     title,
                     style = androidx.compose.material3.MaterialTheme.typography.bodyLarge,
                     fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
                     color = if (warn) cs.error else cs.onSurface
                 )
                 if (subtitle != null) {
-                    androidx.compose.material3.Text(
+                    com.gwahakbot.app.ui.Text(
                         subtitle,
                         style = androidx.compose.material3.MaterialTheme.typography.bodySmall,
                         color = if (warn) cs.error else cs.onSurfaceVariant
@@ -183,7 +183,7 @@ fun IconText(
             Image(painterResource(res), null, Modifier.fillMaxSize())
         }
     }
-    androidx.compose.material3.Text(
+    com.gwahakbot.app.ui.Text(
         annotated,
         modifier = modifier,
         color = color,

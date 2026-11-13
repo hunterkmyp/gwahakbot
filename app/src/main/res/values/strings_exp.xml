@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="exp_predict_title">먼저 예상해 봐요!</string>
+    <string name="exp_predict_skip">예상 건너뛰고 바로 실험하기</string>
+    <string name="exp_predict_result_correct">내 예상: %1$s → 맞았어요! 실험으로 확인해 봐요.</string>
+    <string name="exp_predict_result_incorrect">내 예상: %1$s → 실험으로 확인해 봐요!</string>
+    <string name="exp_teacher_note">선생님 노트: %1$s</string>
+</resources>

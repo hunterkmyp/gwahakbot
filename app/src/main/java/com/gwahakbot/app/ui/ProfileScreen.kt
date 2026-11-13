@@ -20,7 +20,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Text
+import com.gwahakbot.app.ui.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -31,9 +31,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.gwahakbot.app.SoundManager
+import com.gwahakbot.app.R
 import com.gwahakbot.app.data.GradeInfo
+import com.gwahakbot.app.SoundManager
 import java.time.LocalDate
 import java.time.YearMonth
 
@@ -46,6 +48,8 @@ fun ProfileScreen(
     studyDays: Int,
     stamps: Set<String> = emptySet(),
     cookies: Int,
+    currentLanguage: String = "system",
+    onChangeLanguage: (String) -> Unit = {},
     message: String?,
     pendingImportSummary: String?,
     onChangeGrade: (String) -> Unit,
@@ -68,7 +72,7 @@ fun ProfileScreen(
             .verticalScroll(rememberScrollState())
             .padding(16.dp)
     ) {
-        Text("프로필", style = MaterialTheme.typography.headlineSmall)
+        Text(stringResource(R.string.profile_tab_title), style = MaterialTheme.typography.headlineSmall)
         Spacer(Modifier.height(12.dp))
         Column(
             modifier = Modifier
@@ -83,29 +87,29 @@ fun ProfileScreen(
                 fontWeight = FontWeight.Bold
             )
             Text(currentName, style = MaterialTheme.typography.bodyLarge)
-            TextButton(onClick = { nameDialog = true }) { Text("이름 바꾸기") }
+            TextButton(onClick = { nameDialog = true }) { Text(stringResource(R.string.profile_change_name)) }
             Spacer(Modifier.height(6.dp))
             StatRow(studyDays, cookies)
         }
 
         Spacer(Modifier.height(20.dp))
-        SectionTitle("출석")
+        SectionTitle(stringResource(R.string.profile_attendance))
         val today = remember { LocalDate.now() }
         var month by remember { mutableStateOf(YearMonth.from(today)) }
         AttendanceCalendar(stamps = stamps, today = today, month = month, onMonthChange = { month = it })
         Spacer(Modifier.height(12.dp))
-        SectionTitle("공부 설정")
+        SectionTitle(stringResource(R.string.profile_study_settings))
         OutlinedButton(onClick = { gradeDialog = true }, modifier = Modifier.fillMaxWidth()) {
-            Text("학년 바꾸기 (지금: $currentName)")
+            Text(stringResource(R.string.profile_change_grade, currentName))
         }
 
         Spacer(Modifier.height(20.dp))
-        SectionTitle("소리 설정")
+        SectionTitle(stringResource(R.string.profile_sound_title))
         var sfxOn by remember { mutableStateOf(SoundManager.sfxOn) }
         var bgmOn by remember { mutableStateOf(SoundManager.bgmOn) }
         var bgmVolume by remember { mutableStateOf(SoundManager.volume) }
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text("효과음", modifier = Modifier.weight(1f))
+            Text(stringResource(R.string.profile_sfx), modifier = Modifier.weight(1f))
             Switch(checked = sfxOn, onCheckedChange = {
                 sfxOn = it
                 SoundManager.sfxOn = it
@@ -113,14 +117,14 @@ fun ProfileScreen(
         }
         Spacer(Modifier.height(4.dp))
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text("배경음", modifier = Modifier.weight(1f))
+            Text(stringResource(R.string.profile_bgm_label), modifier = Modifier.weight(1f))
             Switch(checked = bgmOn, onCheckedChange = {
                 bgmOn = it
                 SoundManager.bgmOn = it
             })
         }
         Spacer(Modifier.height(4.dp))
-        Text("배경음 크기", style = MaterialTheme.typography.bodyMedium)
+        Text(stringResource(R.string.profile_bgm_volume), style = MaterialTheme.typography.bodyMedium)
         Slider(
             value = bgmVolume,
             onValueChange = {
@@ -132,43 +136,86 @@ fun ProfileScreen(
         )
 
         Spacer(Modifier.height(20.dp))
-        SectionTitle("기록 옮기기")
+        SectionTitle(stringResource(R.string.profile_language_settings))
         Text(
-            "이 앱은 인터넷에 기록을 보내지 않아요. 기록은 이 휴대폰 안에만 있어요. " +
-                "휴대폰을 바꿀 때는 파일로 내보내서 새 휴대폰에서 불러오세요.",
+            stringResource(R.string.profile_language_desc),
             style = MaterialTheme.typography.bodyMedium
         )
         Spacer(Modifier.height(8.dp))
-        Button(onClick = onExport, modifier = Modifier.fillMaxWidth()) { Text("기록 내보내기") }
-        Spacer(Modifier.height(8.dp))
-        OutlinedButton(onClick = onImport, modifier = Modifier.fillMaxWidth()) { Text("기록 불러오기") }
+        var langExpanded by remember { mutableStateOf(false) }
+        val langNames = mapOf(
+            "system" to stringResource(R.string.profile_lang_system),
+            "ko" to "한국어",
+            "en" to "English",
+            "ja" to "日本語",
+            "es" to "Español",
+            "fr" to "Français",
+            "de" to "Deutsch",
+            "zh" to "中文",
+            "vi" to "Tiếng Việt",
+            "hi" to "हिन्दी"
+        )
+        androidx.compose.foundation.layout.Box(modifier = Modifier.fillMaxWidth()) {
+            OutlinedButton(
+                onClick = { langExpanded = true },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(langNames[currentLanguage] ?: stringResource(R.string.profile_lang_system))
+            }
+            androidx.compose.material3.DropdownMenu(
+                expanded = langExpanded,
+                onDismissRequest = { langExpanded = false },
+                modifier = Modifier.fillMaxWidth(0.9f)
+            ) {
+                langNames.forEach { (code, name) ->
+                    androidx.compose.material3.DropdownMenuItem(
+                        text = { Text(name) },
+                        onClick = {
+                            langExpanded = false
+                            if (code != currentLanguage) onChangeLanguage(code)
+                        }
+                    )
+                }
+            }
+        }
 
         Spacer(Modifier.height(20.dp))
-        SectionTitle("문제 신고")
+        SectionTitle(stringResource(R.string.profile_data_transfer))
         Text(
-            "문제나 정답이 이상하면 문제 화면의 '문제 신고'를 눌러 알려 주세요. 모은 신고는 파일로 내보낼 수 있어요.",
+            stringResource(R.string.profile_data_transfer_desc),
             style = MaterialTheme.typography.bodyMedium
         )
         Spacer(Modifier.height(8.dp))
-        OutlinedButton(onClick = onExportReports, modifier = Modifier.fillMaxWidth()) { Text("신고 목록 내보내기") }
+        Button(onClick = onExport, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.profile_export_data)) }
+        Spacer(Modifier.height(8.dp))
+        OutlinedButton(onClick = onImport, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.profile_import_data)) }
+
+        Spacer(Modifier.height(20.dp))
+        SectionTitle(stringResource(R.string.profile_report))
+        Text(
+            stringResource(R.string.profile_report_desc),
+            style = MaterialTheme.typography.bodyMedium
+        )
+        Spacer(Modifier.height(8.dp))
+        OutlinedButton(onClick = onExportReports, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.profile_export_reports)) }
 
         if (message != null) {
             Spacer(Modifier.height(16.dp))
             Text(message, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
         }
         Spacer(Modifier.height(20.dp))
-        SectionTitle("정보")
+        SectionTitle(stringResource(R.string.profile_info))
         var photoCredits by remember { mutableStateOf(false) }
-        OutlinedButton(onClick = { photoCredits = true }, modifier = Modifier.fillMaxWidth()) { Text("사진 출처") }
+        OutlinedButton(onClick = { photoCredits = true }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.profile_photo_attribution)) }
         if (photoCredits) PhotoAttributionDialog { photoCredits = false }
         Spacer(Modifier.height(24.dp))
-        Text("실험콩 0.1.0", style = MaterialTheme.typography.bodySmall)
+        Text(stringResource(R.string.profile_app_version, "0.1.0"), style = MaterialTheme.typography.bodySmall)
     }
 
     if (gradeDialog) {
         AlertDialog(
             onDismissRequest = { gradeDialog = false },
-            title = { Text("어느 학년으로 바꿀까요?") },
+            title = { Text(stringResource(R.string.profile_grade_title)) },
             text = {
                 Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     grades.forEach { g ->
@@ -178,48 +225,51 @@ fun ProfileScreen(
                                 if (g.code != currentCode) pendingGrade = g
                             },
                             modifier = Modifier.fillMaxWidth()
-                        ) { Text(if (g.code == currentCode) "${g.name} (지금)" else g.name) }
+                        ) { Text(if (g.code == currentCode) stringResource(R.string.profile_grade_now, g.name) else g.name) }
                     }
                 }
             },
             confirmButton = {},
-            dismissButton = { TextButton(onClick = { gradeDialog = false }) { Text("닫기") } }
+            dismissButton = { TextButton(onClick = { gradeDialog = false }) { Text(stringResource(R.string.profile_cancel)) } }
         )
     }
     pendingGrade?.let { g ->
         AlertDialog(
             onDismissRequest = { pendingGrade = null },
-            title = { Text("${g.name}(으)로 바꿀까요?") },
+            title = { Text(stringResource(R.string.profile_grade_confirm_title, g.name)) },
             text = {
                 Text(
-                    "푼 기록과 쿠키는 그대로 남아요. 학년마다 진도가 따로 저장돼서, 다시 돌아오면 이어서 할 수 있어요. " +
-                        "이미 맞힌 문제와 같은 문제는 건너뛰어요."
+                    stringResource(R.string.profile_grade_confirm_desc)
                 )
             },
             confirmButton = {
                 TextButton(onClick = {
                     pendingGrade = null
                     onChangeGrade(g.code)
-                }) { Text("바꿀래요") }
+                }) { Text(stringResource(R.string.profile_change)) }
             },
-            dismissButton = { TextButton(onClick = { pendingGrade = null }) { Text("그만둘래요") } }
+            dismissButton = { TextButton(onClick = { pendingGrade = null }) { Text(stringResource(R.string.profile_cancel)) } }
         )
     }
     if (nameDialog) {
         var text by remember { mutableStateOf(nickname) }
-        val ideas = listOf("호기심 탐험가", "실험왕", "과학 박사", "별똥별", "번개 연구원", "꼬마 과학자")
+        val ideas = if (java.util.Locale.getDefault().language == "en") {
+            listOf("Curious Explorer", "Experiment King", "Science Dr.", "Shooting Star", "Lightning Researcher", "Little Scientist")
+        } else {
+            listOf("호기심 탐험가", "실험왕", "과학 박사", "별똥별", "번개 연구원", "꼬마 과학자")
+        }
         AlertDialog(
             onDismissRequest = { nameDialog = false },
-            title = { Text("이름을 바꿔요") },
+            title = { Text(stringResource(R.string.profile_name_dialog_title)) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(
                         value = text,
                         onValueChange = { if (it.length <= 12) text = it },
                         singleLine = true,
-                        label = { Text("이름 (12자까지)") }
+                        label = { Text(stringResource(R.string.profile_name_dialog_label)) }
                     )
-                    Text("이런 이름은 어때요?", style = MaterialTheme.typography.bodySmall)
+                    Text(stringResource(R.string.profile_name_dialog_ideas), style = MaterialTheme.typography.bodySmall)
                     ideas.chunked(2).forEach { pair ->
                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             pair.forEach { n ->
@@ -235,9 +285,9 @@ fun ProfileScreen(
                 TextButton(onClick = {
                     nameDialog = false
                     onNicknameChange(text.trim())
-                }) { Text("저장") }
+                }) { Text(stringResource(R.string.profile_save)) }
             },
-            dismissButton = { TextButton(onClick = { nameDialog = false }) { Text("닫기") } }
+            dismissButton = { TextButton(onClick = { nameDialog = false }) { Text(stringResource(R.string.profile_cancel)) } }
         )
     }
     if (pendingImportSummary != null) {

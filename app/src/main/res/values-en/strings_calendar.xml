@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Calendar and Tabs -->
+    <string name="tab_learn">Learn</string>
+    <string name="tab_dex">Dex</string>
+    <string name="tab_lab">Lab</string>
+    <string name="tab_shop">Shop</string>
+    <string name="tab_profile">Profile</string>
+
+    <!-- Year first or month first depends on region, but let's provide a generic english format -->
+    <string name="calendar_year_month_format">%2$d / %1$d</string>
+
+    <string-array name="calendar_week_names">
+        <item>Sun</item>
+        <item>Mon</item>
+        <item>Tue</item>
+        <item>Wed</item>
+        <item>Thu</item>
+        <item>Fri</item>
+        <item>Sat</item>
+    </string-array>
+</resources>

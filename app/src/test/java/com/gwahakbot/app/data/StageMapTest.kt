@@ -55,7 +55,9 @@ class StageMapTest {
 
     @Test
     fun real_data_has_exactly_one_open_stage_and_it_is_the_first() {
-        val repo = GameDataRepository { path -> File("../$path").readText(Charsets.UTF_8) }
+        val repo = GameDataRepository { lang, path ->
+        try { File("../data/$lang/$path").readText(Charsets.UTF_8) } catch (e: Exception) { File("../data/$path").readText(Charsets.UTF_8) }
+    }
         for (info in repo.config().grades) {
             val grade = repo.grade(info.file)
             val s = stageStatuses(grade.chapters, emptySet())

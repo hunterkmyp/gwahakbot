@@ -6,7 +6,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import com.gwahakbot.app.ui.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -104,9 +104,9 @@ fun SeparationSim(mixKey: String?) {
         val rightX = size.width * 0.52f
         drawRoundRect(Color(0xFF546E7A), Offset(leftX, top), Size(boxW, boxH), CornerRadius(8.dp.toPx()), style = Stroke(3.dp.toPx()))
         drawRoundRect(Color(0xFF2E7D32), Offset(rightX, top), Size(boxW, boxH), CornerRadius(8.dp.toPx()), style = Stroke(3.dp.toPx()))
-        val l = measurer.measure("섞여 있는 것", TextStyle(color = androidx.compose.ui.graphics.Color(0xFFE2E8F0), fontSize = 12.sp, fontWeight = FontWeight.Bold))
+        val l = measurer.measure(com.gwahakbot.app.ui.L.t("섞여 있는 것"), TextStyle(color = androidx.compose.ui.graphics.Color(0xFFE2E8F0), fontSize = 12.sp, fontWeight = FontWeight.Bold))
         drawText(l, topLeft = Offset(leftX + boxW / 2f - l.size.width / 2f, 4.dp.toPx()))
-        val r = measurer.measure("갈라낸 것", TextStyle(color = androidx.compose.ui.graphics.Color(0xFFE2E8F0), fontSize = 12.sp, fontWeight = FontWeight.Bold))
+        val r = measurer.measure(com.gwahakbot.app.ui.L.t("갈라낸 것"), TextStyle(color = androidx.compose.ui.graphics.Color(0xFFE2E8F0), fontSize = 12.sp, fontWeight = FontWeight.Bold))
         drawText(r, topLeft = Offset(rightX + boxW / 2f - r.size.width / 2f, 4.dp.toPx()))
         var seed = 0
         mix.parts.forEachIndexed { pi, part ->
@@ -125,7 +125,7 @@ fun SeparationSim(mixKey: String?) {
             }
         }
         val legend = mix.parts.joinToString("  ") { "● ${it.name}" }
-        val lg = measurer.measure(legend, TextStyle(color = androidx.compose.ui.graphics.Color(0xFFE2E8F0), fontSize = 11.sp))
+        val lg = measurer.measure(com.gwahakbot.app.ui.L.t(legend), TextStyle(color = androidx.compose.ui.graphics.Color(0xFFE2E8F0), fontSize = 11.sp))
         drawText(lg, topLeft = Offset(leftX, top + boxH + 8.dp.toPx()))
     }
     Spacer(Modifier.height(4.dp))

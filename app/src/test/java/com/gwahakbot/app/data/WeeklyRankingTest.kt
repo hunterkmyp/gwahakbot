@@ -22,8 +22,9 @@ import java.time.ZonedDateTime
 class WeeklyRankingTest {
 
     private val json = Json { ignoreUnknownKeys = true }
-    private val cfg: WeeklyRankingConfig = GameDataRepository { path -> File("../$path").readText(Charsets.UTF_8) }
-        .config().weeklyRanking!!
+    private val cfg: WeeklyRankingConfig = GameDataRepository { lang, path ->
+        try { File("../data/$lang/$path").readText(Charsets.UTF_8) } catch (e: Exception) { File("../data/$path").readText(Charsets.UTF_8) }
+    }.config().weeklyRanking!!
 
     @Test
     fun fnv1a_matches_known_values() {

@@ -21,7 +21,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Text
+import com.gwahakbot.app.ui.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -45,17 +45,17 @@ private val expressionOrder = listOf("default", "happy", "cheer", "surprised", "
 // 분류 번호: 0 친구들, 1 실사, 2 우주. null이면 분류 고르기 화면.
 // icon이 있으면 그림 아이콘을, 없으면 제목 앞 이모지를 쓴다.
 private data class CollectionCategory(
-    val index: Int, val title: String, val desc: String, val color: Color, val icon: Int? = null
+    val index: Int, val titleRes: Int, val descRes: Int, val color: Color, val icon: Int? = null
 )
 
 private val COLLECTION_CATEGORIES = listOf(
-    CollectionCategory(0, "친구들", "마스코트 10명을 만나 봐요", Color(0xFFD9558B), com.gwahakbot.app.R.drawable.ic_dex_friends),
-    CollectionCategory(4, "동물", "포유류·새·물고기… 종류별로 찾아봐요", Color(0xFFB8641E), com.gwahakbot.app.R.drawable.ic_dex_animal),
-    CollectionCategory(3, "곤충", "나비·딱정벌레·벌… 갈래별로 찾아봐요", Color(0xFF2E8B57), com.gwahakbot.app.R.drawable.ic_dex_insect),
-    CollectionCategory(5, "식물", "꽃·나무·채소·과일", Color(0xFF3C9A3C), com.gwahakbot.app.R.drawable.ic_dex_plant),
-    CollectionCategory(6, "광물", "암석과 보석", Color(0xFF7A6A58), com.gwahakbot.app.R.drawable.ic_dex_mineral),
-    CollectionCategory(2, "우주", "별과 행성, 우주 이야기", Color(0xFF3B3F9E), com.gwahakbot.app.R.drawable.ic_subject_space),
-    CollectionCategory(7, "자연·생활", "날씨·빛·소리·전기·세균", Color(0xFF1E63C6), com.gwahakbot.app.R.drawable.ic_dex_nature),
+    CollectionCategory(0, com.gwahakbot.app.R.string.dex_cat_friends, com.gwahakbot.app.R.string.dex_cat_friends_desc, Color(0xFFD9558B), com.gwahakbot.app.R.drawable.ic_dex_friends),
+    CollectionCategory(4, com.gwahakbot.app.R.string.dex_cat_animal, com.gwahakbot.app.R.string.dex_cat_animal_desc, Color(0xFFB8641E), com.gwahakbot.app.R.drawable.ic_dex_animal),
+    CollectionCategory(3, com.gwahakbot.app.R.string.dex_cat_insect, com.gwahakbot.app.R.string.dex_cat_insect_desc, Color(0xFF2E8B57), com.gwahakbot.app.R.drawable.ic_dex_insect),
+    CollectionCategory(5, com.gwahakbot.app.R.string.dex_cat_plant, com.gwahakbot.app.R.string.dex_cat_plant_desc, Color(0xFF3C9A3C), com.gwahakbot.app.R.drawable.ic_dex_plant),
+    CollectionCategory(6, com.gwahakbot.app.R.string.dex_cat_mineral, com.gwahakbot.app.R.string.dex_cat_mineral_desc, Color(0xFF7A6A58), com.gwahakbot.app.R.drawable.ic_dex_mineral),
+    CollectionCategory(2, com.gwahakbot.app.R.string.dex_cat_space, com.gwahakbot.app.R.string.dex_cat_space_desc, Color(0xFF3B3F9E), com.gwahakbot.app.R.drawable.ic_subject_space),
+    CollectionCategory(7, com.gwahakbot.app.R.string.dex_cat_nature, com.gwahakbot.app.R.string.dex_cat_nature_desc, Color(0xFF1E63C6), com.gwahakbot.app.R.drawable.ic_dex_nature),
 )
 
 @Composable
@@ -78,13 +78,13 @@ fun CollectionScreen(
 
     val pickerScroll = androidx.compose.foundation.rememberScrollState()
     Column(modifier = Modifier.fillMaxSize().then(if (tab == null) Modifier.verticalScroll(pickerScroll) else Modifier).padding(horizontal = 16.dp, vertical = 16.dp)) {
-        Text("도감", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+        Text(androidx.compose.ui.res.stringResource(com.gwahakbot.app.R.string.dex_title), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
         Spacer(Modifier.height(8.dp))
 
         val current = tab
         if (current == null) {
             // 1단계: 큰 분류 고르기
-            Text("어떤 도감을 볼까요?", style = MaterialTheme.typography.bodyLarge)
+            Text(androidx.compose.ui.res.stringResource(com.gwahakbot.app.R.string.dex_subtitle), style = MaterialTheme.typography.bodyLarge)
             Spacer(Modifier.height(4.dp))
             COLLECTION_CATEGORIES.forEach { c ->
                 Button(
@@ -102,8 +102,8 @@ fun CollectionScreen(
                             Spacer(Modifier.width(16.dp))
                         }
                         Column(horizontalAlignment = Alignment.Start, modifier = Modifier.weight(1f)) {
-                            Text(c.title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-                            Text(c.desc, style = MaterialTheme.typography.bodyLarge)
+                            Text(androidx.compose.ui.res.stringResource(c.titleRes), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+                            Text(androidx.compose.ui.res.stringResource(c.descRes), style = MaterialTheme.typography.bodyLarge)
                         }
                     }
                 }
@@ -153,13 +153,13 @@ fun CollectionScreen(
                 ) {
                     MascotAvatar(
                         mascotId = selected.id,
-                        nameKo = selected.nameKo,
+                        nameKo = selected.displayName,
                         size = 120.dp,
                         expression = expressionOrder[expressionIndex]
                     )
                 }
                 Spacer(Modifier.height(4.dp))
-                Text(selected.nameKo, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Text(selected.displayName, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 Text(selected.field, style = MaterialTheme.typography.bodySmall)
                 selected.personality?.let { p ->
                     Spacer(Modifier.height(8.dp))
@@ -221,9 +221,9 @@ fun CollectionScreen(
                         .padding(10.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    MascotAvatar(mascotId = c.id, nameKo = c.nameKo, size = 64.dp)
+                    MascotAvatar(mascotId = c.id, nameKo = c.displayName, size = 64.dp)
                     Spacer(Modifier.height(4.dp))
-                    Text(c.nameKo, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                    Text(c.displayName, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                     Text(c.field, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
                 }
             }

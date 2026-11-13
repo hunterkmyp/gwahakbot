@@ -7,7 +7,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import com.gwahakbot.app.ui.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -72,7 +72,7 @@ fun ThermometerSim(from: Int, to: Int) {
         for (c in 0..50 step 10) {
             val y = bottom - (bottom - top - 10.dp.toPx()) * c / maxC
             drawLine(Color(0xFF546E7A), Offset(tubeX + tubeW / 2f, y), Offset(tubeX + tubeW / 2f + 10.dp.toPx(), y), 2.dp.toPx())
-            val tl = measurer.measure("$c", TextStyle(color = androidx.compose.ui.graphics.Color(0xFFE2E8F0), fontSize = 11.sp))
+            val tl = measurer.measure(com.gwahakbot.app.ui.L.t("$c"), TextStyle(color = androidx.compose.ui.graphics.Color(0xFFE2E8F0), fontSize = 11.sp))
             drawText(tl, topLeft = Offset(tubeX + tubeW / 2f + 14.dp.toPx(), y - tl.size.height / 2f))
         }
         val level = bottom - (bottom - top - 10.dp.toPx()) * cur / maxC
@@ -86,7 +86,7 @@ fun ThermometerSim(from: Int, to: Int) {
             drawLine(Color(0xFFFFB300), Offset(sx + (32 * Math.cos(a)).toFloat().dp.toPx(), top + 40.dp.toPx() + (32 * Math.sin(a)).toFloat().dp.toPx()),
                 Offset(sx + (42 * Math.cos(a)).toFloat().dp.toPx(), top + 40.dp.toPx() + (42 * Math.sin(a)).toFloat().dp.toPx()), 3.dp.toPx())
         }
-        val rd = measurer.measure("${cur.toInt()} ℃", TextStyle(color = androidx.compose.ui.graphics.Color(0xFFE2E8F0), fontSize = 22.sp, fontWeight = FontWeight.Bold))
+        val rd = measurer.measure(com.gwahakbot.app.ui.L.t("${cur.toInt()} ℃"), TextStyle(color = androidx.compose.ui.graphics.Color(0xFFE2E8F0), fontSize = 22.sp, fontWeight = FontWeight.Bold))
         drawText(rd, topLeft = Offset(sx - rd.size.width / 2f, top + 100.dp.toPx()))
     }
     Spacer(Modifier.height(4.dp))

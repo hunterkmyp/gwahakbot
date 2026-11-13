@@ -7,7 +7,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import com.gwahakbot.app.ui.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -35,7 +35,7 @@ fun AttendanceCalendar(
     val leadBlanks = firstDay.dayOfWeek.let { if (it == DayOfWeek.SUNDAY) 0 else it.value }
     val daysInMonth = month.lengthOfMonth()
     val stampCount = (1..daysInMonth).count { day -> month.atDay(day).toString() in stamps }
-    val weekNames = listOf("일", "월", "화", "수", "목", "금", "토")
+    val weekNames = androidx.compose.ui.res.stringArrayResource(com.gwahakbot.app.R.array.calendar_week_names)
     val cells: List<Int?> = List(leadBlanks) { null } + (1..daysInMonth).toList()
     val rows = cells.chunked(7).map { row -> row + List(7 - row.size) { null } }
 
@@ -54,7 +54,7 @@ fun AttendanceCalendar(
                 fontSize = 26.sp,
             )
             Text(
-                "${month.year}년 ${month.monthValue}월",
+                androidx.compose.ui.res.stringResource(com.gwahakbot.app.R.string.calendar_year_month_format, month.year, month.monthValue),
                 modifier = Modifier.weight(1f),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
@@ -119,7 +119,7 @@ fun AttendanceCalendar(
         }
 
         Text(
-            "이번 달 출석 ${stampCount}일",
+            androidx.compose.ui.res.stringResource(com.gwahakbot.app.R.string.profile_attendance_days, stampCount),
             modifier = Modifier.fillMaxWidth(),
             style = MaterialTheme.typography.bodyMedium,
             fontWeight = FontWeight.Bold,

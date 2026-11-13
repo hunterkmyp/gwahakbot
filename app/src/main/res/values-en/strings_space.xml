@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="space_items_count">%1$d items</string>
+    <string name="space_solar_system">Solar System</string>
+    <string name="space_stars_galaxies">Stars &amp; Galaxies</string>
+    <string name="space_exploration">Space Exploration</string>
+    <string name="space_constellations">Constellations</string>
+</resources>

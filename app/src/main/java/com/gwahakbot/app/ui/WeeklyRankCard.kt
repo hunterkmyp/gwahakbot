@@ -11,7 +11,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import com.gwahakbot.app.ui.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -26,9 +26,9 @@ import com.gwahakbot.app.data.RankResult
 // 지도 위쪽의 '이번 주 탐험대' 카드. 가상 친구와의 순위를 보여 준다(친구는 앱이 만든 마스코트 친구).
 // 0점이면 등수를 숨기고 격려 문구만 보여 준다. 누르면 전체 순서가 펼쳐진다.
 class RankView(
-    val label: String,
-    val disclaimer: String,
-    val zeroMessage: String,
+    val labelRes: Int = com.gwahakbot.app.R.string.weekly_expedition_label,
+    val disclaimerRes: Int = com.gwahakbot.app.R.string.weekly_expedition_disclaimer,
+    val zeroMessageRes: Int = com.gwahakbot.app.R.string.weekly_expedition_zero,
     val result: RankResult,
     /** 가상 친구 key → 이름표(앞말 + 마스코트 이름). */
     val names: Map<String, String>
@@ -50,11 +50,11 @@ fun WeeklyRankCard(rank: RankView, modifier: Modifier = Modifier) {
         Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
             IconChip(com.gwahakbot.app.R.drawable.ic_icon_trophy, 28.dp)
             androidx.compose.foundation.layout.Spacer(Modifier.padding(start = 8.dp))
-            Text(rank.label, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+            Text(androidx.compose.ui.res.stringResource(rank.labelRes), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
         }
         Spacer(Modifier.height(4.dp))
         if (place == null) {
-            Text(rank.zeroMessage, style = MaterialTheme.typography.bodyLarge)
+            Text(androidx.compose.ui.res.stringResource(rank.zeroMessageRes), style = MaterialTheme.typography.bodyLarge)
         } else {
             Text(
                 "${result.rows.size}명 중 ${place}번째",
@@ -95,9 +95,9 @@ fun WeeklyRankCard(rank: RankView, modifier: Modifier = Modifier) {
                 }
             }
         }
-        if (rank.disclaimer.isNotEmpty()) {
+        if (rank.disclaimerRes != 0) {
             Spacer(Modifier.height(6.dp))
-            Text(rank.disclaimer, style = MaterialTheme.typography.bodySmall)
+            Text(androidx.compose.ui.res.stringResource(rank.disclaimerRes), style = MaterialTheme.typography.bodySmall)
         }
     }
 }

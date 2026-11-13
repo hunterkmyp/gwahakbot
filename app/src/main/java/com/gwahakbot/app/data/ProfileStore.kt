@@ -23,6 +23,15 @@ class ProfileStore(private val context: Context) {
         val adultNoticeSeen = booleanPreferencesKey("adult_notice_seen")
         val reviewSkippedOn = stringPreferencesKey("review_skipped_on")
         val notificationAsked = booleanPreferencesKey("notification_asked")
+        val appLanguage = stringPreferencesKey("app_language")
+    }
+
+    /** 사용자가 선택한 언어 (기본값: "system"). */
+    val appLanguage: Flow<String> =
+        context.profileDataStore.data.map { it[Keys.appLanguage] ?: "system" }
+
+    suspend fun setAppLanguage(lang: String) {
+        context.profileDataStore.edit { it[Keys.appLanguage] = lang }
     }
 
     /** 첫 실행 화면을 이미 마쳤는지. */

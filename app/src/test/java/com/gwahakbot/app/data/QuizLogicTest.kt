@@ -49,7 +49,9 @@ class QuizLogicTest {
 
     @Test
     fun every_real_question_keeps_its_correct_answer_after_shuffle() {
-        val repo = GameDataRepository { path -> File("../$path").readText(Charsets.UTF_8) }
+        val repo = GameDataRepository { lang, path ->
+        try { File("../data/$lang/$path").readText(Charsets.UTF_8) } catch (e: Exception) { File("../data/$path").readText(Charsets.UTF_8) }
+    }
         for (info in repo.config().grades) {
             val grade = repo.grade(info.file)
             for (q in grade.questions.values) {

@@ -26,7 +26,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import com.gwahakbot.app.ui.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -111,7 +111,7 @@ fun SplashScreen(
             )
             Spacer(Modifier.height(4.dp))
             Text(
-                if (firstRun) "친구 10명이 널 기다렸어요!" else "오늘도 같이 실험해요!",
+                if (firstRun) androidx.compose.ui.res.stringResource(com.gwahakbot.app.R.string.home_welcome_first) else androidx.compose.ui.res.stringResource(com.gwahakbot.app.R.string.home_welcome_again),
                 style = MaterialTheme.typography.titleMedium,
                 textAlign = TextAlign.Center
             )
@@ -131,7 +131,7 @@ fun SplashScreen(
                             onClick = {
                                 expressions[c.id] = nextSplashExpression(expressions[c.id] ?: "default")
                                 val lines = dialogue[c.id]?.get("touch").orEmpty()
-                                bubble = c.nameKo to (lines.randomOrNull() ?: "안녕!")
+                                bubble = c.displayName to (lines.randomOrNull() ?: "안녕!")
                                 touches += 1
                             }
                         )
@@ -223,12 +223,12 @@ private fun SplashMascot(
     ) {
         MascotAvatar(
             mascotId = character.id,
-            nameKo = character.nameKo,
+            nameKo = character.displayName,
             size = size,
             expression = expression
         )
         Text(
-            character.nameKo,
+            character.displayName,
             style = MaterialTheme.typography.labelMedium,
             fontWeight = FontWeight.Bold
         )

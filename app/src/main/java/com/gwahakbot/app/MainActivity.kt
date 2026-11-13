@@ -33,7 +33,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.material3.Surface
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.Text
+import com.gwahakbot.app.ui.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -114,13 +114,45 @@ class MainActivity : ComponentActivity() {
         super.onDestroy()
     }
 
+    override fun attachBaseContext(newBase: android.content.Context) {
+        val store = ProfileStore(newBase)
+        val userLang = kotlinx.coroutines.runBlocking { store.appLanguage.first() }
+        val sysLang = java.util.Locale.getDefault().language
+        val activeLang = if (userLang == "system") sysLang else userLang
+
+        val locale = java.util.Locale(activeLang)
+        java.util.Locale.setDefault(locale)
+        val config = android.content.res.Configuration(newBase.resources.configuration)
+        config.setLocale(locale)
+        super.attachBaseContext(newBase.createConfigurationContext(config))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         SoundManager.init(applicationContext)
-        val repo = GameDataRepository { path ->
-            assets.open(path).bufferedReader(Charsets.UTF_8).use { it.readText() }
-        }
+
         val store = ProfileStore(applicationContext)
+        val userLang = kotlinx.coroutines.runBlocking { store.appLanguage.first() }
+        val sysLang = java.util.Locale.getDefault().language
+        val activeLang = if (userLang == "system") sysLang else userLang
+
+        // 코드 속 한글 화면 글자 사전(data/<언어>/ui_strings.json). 한국어이거나 파일이 없으면 원문 그대로 보인다.
+        com.gwahakbot.app.ui.L.load(
+            if (activeLang == "ko") null
+            else try { assets.open("data/$activeLang/ui_strings.json").bufferedReader(Charsets.UTF_8).use { it.readText() } } catch (e: Exception) { null }
+        )
+        val repo = GameDataRepository(activeLang) { lang, path ->
+            try {
+                android.util.Log.d("GameData", "Trying to read data/$lang/$path")
+                val text = assets.open("data/$lang/$path").bufferedReader(Charsets.UTF_8).use { it.readText() }
+                android.util.Log.d("GameData", "Successfully read data/$lang/$path")
+                text
+            } catch (e: Exception) {
+                android.util.Log.e("GameData", "Failed to read data/$lang/$path, falling back to data/$path", e)
+                assets.open("data/$path").bufferedReader(Charsets.UTF_8).use { it.readText() }
+            }
+        }
+        
         // 화면을 시스템 바 뒤까지 쓰고, 여백은 Compose 쪽에서 직접 준다(상태 표시줄·내비게이션 바 여백이 정확히 계산되게).
         androidx.core.view.WindowCompat.setDecorFitsSystemWindows(window, false)
         setContent {
@@ -213,8 +245,11 @@ private fun parseRecent(text: String): List<Int> =
 
 // 아래 탭 바: 학습 / 도감 / 실험실 / 상점 / 프로필. 문제를 풀거나 복습하는 동안에는 탭 바를 숨긴다.
 private val tabs = listOf(
-    "학습" to R.drawable.ic_tab_learn, "도감" to R.drawable.ic_tab_cards, "실험실" to R.drawable.ic_tab_lab,
-    "상점" to R.drawable.ic_tab_shop, "프로필" to R.drawable.ic_tab_profile
+    R.string.tab_learn to R.drawable.ic_tab_learn, 
+    R.string.tab_dex to R.drawable.ic_tab_cards, 
+    R.string.tab_lab to R.drawable.ic_tab_lab,
+    R.string.tab_shop to R.drawable.ic_tab_shop, 
+    R.string.tab_profile to R.drawable.ic_tab_profile
 )
 
 @Composable
@@ -295,7 +330,7 @@ private fun HomeShell(repo: GameDataRepository, store: ProfileStore) {
                                     .then(if (sel) Modifier else Modifier.alpha(0.8f))
                             )
                         },
-                        label = { Text(label, fontWeight = if (sel) FontWeight.Bold else FontWeight.Medium) },
+                        label = { Text(androidx.compose.ui.res.stringResource(label), fontWeight = if (sel) FontWeight.Bold else FontWeight.Medium) },
                         colors = androidx.compose.material3.NavigationBarItemDefaults.colors(
                             indicatorColor = MaterialTheme.colorScheme.primaryContainer,
                             selectedTextColor = MaterialTheme.colorScheme.primary
@@ -379,6 +414,7 @@ private fun ProfileTab(repo: GameDataRepository, store: ProfileStore) {
         }
     }
 
+    val currentLang by store.appLanguage.collectAsState(initial = "system")
     val attendanceContext = LocalContext.current
     val stamps = remember { AttendanceStore.days(attendanceContext) }
     ProfileScreen(
@@ -388,6 +424,14 @@ private fun ProfileTab(repo: GameDataRepository, store: ProfileStore) {
         studyDays = studyDays,
         stamps = stamps,
         cookies = cookies,
+        currentLanguage = currentLang,
+        onChangeLanguage = { lang ->
+            scope.launch {
+                store.setAppLanguage(lang)
+                // 언어가 바뀌면 액티비티를 다시 시작하여 리소스와 JSON 설정을 새로고침한다.
+                (attendanceContext as? ComponentActivity)?.recreate()
+            }
+        },
         message = message,
         pendingImportSummary = pending?.let { summarize(it) },
         onChangeGrade = { code ->
@@ -699,9 +743,6 @@ private fun LearnTab(repo: GameDataRepository, store: ProfileStore, onBusyChange
                     null
                 } else {
                     RankView(
-                        label = cfg.label,
-                        disclaimer = cfg.disclaimer,
-                        zeroMessage = cfg.zeroMessage,
                         result = rank(weekEarned, weekStart.toString(), cfg),
                         names = friendNames(seed, cfg)
                     )
@@ -736,7 +777,7 @@ private fun LearnTab(repo: GameDataRepository, store: ProfileStore, onBusyChange
                     if (stageKey(chapterId, index) in completed) {
                         // 다시 풀기: 모든 문제를 낸다.
                         skipIds = emptySet()
-                        if (Hearts.consume(context)) openStage = chapterId to index else Toast.makeText(context, "하트가 모두 떨어졌어요. ${Hearts.minutesToNext(context)}분 뒤에 다시 올 수 있어요.", Toast.LENGTH_LONG).show()
+                        if (Hearts.consume(context)) openStage = chapterId to index else Toast.makeText(context, com.gwahakbot.app.ui.L.t("하트가 모두 떨어졌어요. ${Hearts.minutesToNext(context)}분 뒤에 다시 올 수 있어요."), Toast.LENGTH_LONG).show()
                     } else {
                         scope.launch {
                             // 처음 푸는 스테이지: 이미 맞힌 문제와 같은 문제는 건너뛴다(초1~2 ↔ 초3~4/5~6).
@@ -753,10 +794,10 @@ private fun LearnTab(repo: GameDataRepository, store: ProfileStore, onBusyChange
                             val skip = skippableIds(stageQuestions, known, twins)
                             if (stageQuestions.isNotEmpty() && skip.size == stageQuestions.size) {
                                 progress.skipStage(data.gradeCode, chapterId, index)
-                                Toast.makeText(context, "이미 아는 문제만 있어서 건너뛰었어요!", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, com.gwahakbot.app.ui.L.t("이미 아는 문제만 있어서 건너뛰었어요!"), Toast.LENGTH_SHORT).show()
                             } else {
                                 skipIds = skip
-                                if (Hearts.consume(context)) openStage = chapterId to index else Toast.makeText(context, "하트가 모두 떨어졌어요. ${Hearts.minutesToNext(context)}분 뒤에 다시 올 수 있어요.", Toast.LENGTH_LONG).show()
+                                if (Hearts.consume(context)) openStage = chapterId to index else Toast.makeText(context, com.gwahakbot.app.ui.L.t("하트가 모두 떨어졌어요. ${Hearts.minutesToNext(context)}분 뒤에 다시 올 수 있어요."), Toast.LENGTH_LONG).show()
                             }
                         }
                     }

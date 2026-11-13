@@ -8,7 +8,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import com.gwahakbot.app.ui.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -79,7 +79,7 @@ fun SeesawSim() {
                 val x = cx + (if (left) -1 else 1) * half * dist / 3.2f
                 val r = (9 + weight * 3).dp.toPx()
                 drawCircle(color, r, Offset(x, pivotY - 4.dp.toPx() - r))
-                val t = measurer.measure("${weight}", TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.White))
+                val t = measurer.measure(com.gwahakbot.app.ui.L.t("${weight}"), TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.White))
                 drawText(t, topLeft = Offset(x - t.size.width / 2f, pivotY - 4.dp.toPx() - r - t.size.height / 2f))
             }
             kid(ld, lw, true, Color(0xFFE53935))

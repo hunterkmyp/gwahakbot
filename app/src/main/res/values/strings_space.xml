@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="space_items_count">%1$d가지</string>
+    <string name="space_solar_system">태양계</string>
+    <string name="space_stars_galaxies">별과 은하</string>
+    <string name="space_exploration">우주 탐사</string>
+    <string name="space_constellations">별자리</string>
+</resources>

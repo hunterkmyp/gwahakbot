@@ -23,7 +23,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import com.gwahakbot.app.ui.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -92,7 +92,7 @@ fun ExperimentDialog(spec: SimSpec, onDismiss: () -> Unit) {
                         Spacer(Modifier.height(10.dp))
                     }
                     if (picked == null) {
-                        Text("먼저 예상해 봐요!", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                        Text(androidx.compose.ui.res.stringResource(com.gwahakbot.app.R.string.exp_predict_title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                         Spacer(Modifier.height(6.dp))
                         Text(prediction.question, style = MaterialTheme.typography.bodyLarge)
                         Spacer(Modifier.height(12.dp))
@@ -104,13 +104,13 @@ fun ExperimentDialog(spec: SimSpec, onDismiss: () -> Unit) {
                             )
                         }
                         Spacer(Modifier.height(4.dp))
-                        TextButton(onClick = { picked = -1; simStartedAt = System.currentTimeMillis() }) { Text("예상 건너뛰고 바로 해보기") }
+                        TextButton(onClick = { picked = -1; simStartedAt = System.currentTimeMillis() }) { Text(androidx.compose.ui.res.stringResource(com.gwahakbot.app.R.string.exp_predict_skip)) }
                     } else {
                         val p = picked ?: -1
                         if (p >= 0) {
                             Text(
-                                if (p == prediction.correctIndex) "내 예상: ${prediction.options[p]} → 맞았어요! 실험으로 확인해 봐요."
-                                else "내 예상: ${prediction.options[p]} → 실험으로 확인해 봐요!",
+                                if (p == prediction.correctIndex) androidx.compose.ui.res.stringResource(com.gwahakbot.app.R.string.exp_predict_result_correct, prediction.options[p])
+                                else androidx.compose.ui.res.stringResource(com.gwahakbot.app.R.string.exp_predict_result_incorrect, prediction.options[p]),
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.Bold,
                             )
@@ -203,7 +203,80 @@ fun ExperimentDialog(spec: SimSpec, onDismiss: () -> Unit) {
     }
 }
 
-private fun titleOf(spec: SimSpec): String = when (spec) {
+private fun titleOf(spec: SimSpec): String {
+    val isEn = java.util.Locale.getDefault().language == "en"
+    if (isEn) {
+        return when (spec) {
+            is SimSpec.Circuit -> when (spec.mode) {
+                CircuitMode.SWITCH -> "Turn on the bulb"
+                CircuitMode.SERIES -> "Connect two bulbs in series"
+                CircuitMode.PARALLEL -> "Connect two bulbs in parallel"
+            }
+            is SimSpec.Conductor -> "Find conductive objects"
+            is SimSpec.Candle -> "What happens if we cover it?"
+            is SimSpec.SunPaper -> "Expose to sunlight"
+            is SimSpec.Heat -> "How is heat transferred?"
+            SimSpec.Convection -> "How does warm water move?"
+            is SimSpec.Magnet -> "Find magnetic objects"
+            is SimSpec.Floating -> "What happens when put in water?"
+            is SimSpec.Sound -> "How is sound produced?"
+            is SimSpec.SpringStretch -> "Hang weights on a spring"
+            is SimSpec.Shadow -> "How does the shadow change?"
+            SimSpec.Evaporation -> "Where does wet cloth dry faster?"
+            SimSpec.EvaporationWind -> "Where does a wet towel dry faster?"
+            SimSpec.Vinyl -> "How does vinyl change bottle temperature?"
+            SimSpec.Moon -> "Why do moon phases change?"
+            is SimSpec.Ice -> "Where does ice melt faster?"
+            SimSpec.Season -> "How does the sun differ by season?"
+            SimSpec.Condensation -> "Why do water drops form on cups?"
+            SimSpec.WaterCycle -> "How does water circulate?"
+            is SimSpec.Rotation -> if (spec.mode == RotationMode.ROTATE) "Why do day and night alternate?" else "How often does Earth orbit the Sun?"
+            is SimSpec.Speed -> "How fast is the car?"
+            SimSpec.SpeedRace -> "Who is faster?"
+            is SimSpec.Dissolve -> "What happens when put in water?"
+            is SimSpec.SolutionMass -> "What is the mass of sugar water?"
+            is SimSpec.Indicator -> "Indicator color changes"
+            is SimSpec.Ramp -> if (spec.mode == RampMode.ROLL) "Roll marble down ramp" else "Pull object up ramp"
+            is SimSpec.Germination -> "Count germinated seeds"
+            is SimSpec.Energy -> "How does energy transform?"
+            is SimSpec.Separation -> "Separate the mixture"
+            SimSpec.Saturation -> "How much will dissolve?"
+            SimSpec.Cloud -> "Make a cloud"
+            is SimSpec.Rocks -> "Examine rocks"
+            SimSpec.Dew -> "Dew and frost at night"
+            SimSpec.Electromagnet -> "Make an electromagnet"
+            SimSpec.Prism -> "Light splits"
+            SimSpec.Pulse -> "Count your pulse"
+            SimSpec.Filings -> "Iron filings around magnet"
+            SimSpec.Celery -> "Water travels up the stem"
+            SimSpec.Freeze -> "What happens when water freezes?"
+            SimSpec.MeltMass -> "Is mass the same after melting?"
+            is SimSpec.WaterAbsorb -> "Will water absorb?"
+            is SimSpec.Fall -> if (spec.bounce) "How high does the ball bounce?" else "Compare falling speeds"
+            is SimSpec.Tilt -> if (spec.tilted) "Do seasons form if Earth tilts?" else "Untilted Earth"
+            SimSpec.State -> "Three states of water"
+            is SimSpec.Air -> "Observe air and gas"
+            SimSpec.Echo -> "Where echoes happen"
+            SimSpec.Breath -> "Count breathing rate"
+            SimSpec.FoodChain -> "Examine the food chain"
+            SimSpec.Combustion -> "Conditions for fire"
+            SimSpec.Photosynthesis -> "How plants make food"
+            is SimSpec.Strata -> if (spec.fossil) "Fossil formation process" else "Build rock strata"
+            SimSpec.Volcano -> "Will volcano erupt as magma rises?"
+            SimSpec.StrataPress -> "Press and harden sediment"
+            is SimSpec.Erosion -> "Pour water on soil hill"
+            SimSpec.VolcanoModel -> "Erupt a volcano model"
+            SimSpec.Quake -> "What happens when ground shakes?"
+            is SimSpec.Thermometer -> "Read thermometer temperature"
+            is SimSpec.MagnetPole -> if (spec.compass) "Direction compass points" else "Attraction and repulsion of poles"
+            SimSpec.GermCond -> "Conditions for seed germination"
+            SimSpec.Seesaw -> "Balance the seesaw"
+            SimSpec.Friction -> "Friction on different surfaces"
+            is SimSpec.Lens -> if (spec.mode == LensMode.FOCUS) "Focus sunlight" else "Magnify with lens"
+            is SimSpec.Mirror -> if (spec.mode == MirrorMode.WRITING) "View reflection in mirror" else "Shine light on mirror"
+        }
+    }
+    return when (spec) {
     is SimSpec.Circuit -> when (spec.mode) {
         CircuitMode.SWITCH -> "전구를 켜 봐요"
         CircuitMode.SERIES -> "전구 두 개를 한 줄로 이어 봐요"
@@ -271,4 +344,5 @@ private fun titleOf(spec: SimSpec): String = when (spec) {
     SimSpec.Friction -> "바닥에 따라 달라지는 마찰"
     is SimSpec.Lens -> if (spec.mode == LensMode.FOCUS) "햇빛을 모아 봐요" else "돋보기로 확대해 봐요"
     is SimSpec.Mirror -> if (spec.mode == MirrorMode.WRITING) "거울 속 모습을 봐요" else "거울에 빛을 비춰 봐요"
+    }
 }

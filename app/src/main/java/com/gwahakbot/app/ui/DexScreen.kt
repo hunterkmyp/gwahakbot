@@ -1,5 +1,6 @@
 package com.gwahakbot.app.ui
 
+import kotlinx.coroutines.flow.first
 import android.content.Context
 import android.graphics.Bitmap
 import androidx.compose.foundation.Image
@@ -23,7 +24,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import com.gwahakbot.app.ui.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -60,8 +61,17 @@ object Dex {
 
     @Synchronized
     fun load(context: Context, key: String): DexFile = cache.getOrPut(key) {
+        val store = com.gwahakbot.app.data.ProfileStore(context)
+        val userLang = kotlinx.coroutines.runBlocking { store.appLanguage.first() }
+        val sysLang = java.util.Locale.getDefault().language
+        val lang = if (userLang == "system") sysLang else userLang
+
         try {
-            context.assets.open("data/dex/$key.json").use { json.decodeFromString<DexFile>(it.readBytes().decodeToString().trimStart('﻿')) }
+            try {
+                context.assets.open("data/$lang/dex/$key.json").use { json.decodeFromString<DexFile>(it.readBytes().decodeToString().trimStart('\uFEFF')) }
+            } catch (e: Exception) {
+                context.assets.open("data/dex/$key.json").use { json.decodeFromString<DexFile>(it.readBytes().decodeToString().trimStart('\uFEFF')) }
+            }
         } catch (e: Exception) {
             DexFile()
         }
@@ -75,12 +85,25 @@ object DexExtra {
 
     @Synchronized
     fun get(context: Context, key: String, name: String): Info? {
+        val store = com.gwahakbot.app.data.ProfileStore(context)
+        val userLang = kotlinx.coroutines.runBlocking { store.appLanguage.first() }
+        val sysLang = java.util.Locale.getDefault().language
+        val lang = if (userLang == "system") sysLang else userLang
         val m = map ?: HashMap<String, Info>().also { mm ->
             try {
-                context.assets.open("data/dex/extra.tsv").use { s ->
-                    s.readBytes().decodeToString().trimStart('﻿').lineSequence().forEach { line ->
-                        val p = line.split('\t')
-                        if (p.size >= 3) mm[p[0].trim() + "|" + p[1].trim()] = Info(p[2].trim(), p.getOrElse(3) { "" }.trim())
+                try {
+                    context.assets.open("data/$lang/dex/extra.tsv").use { s ->
+                        s.readBytes().decodeToString().trimStart('\uFEFF').lineSequence().forEach { line ->
+                            val p = line.split('\t')
+                            if (p.size >= 3) mm[p[0].trim() + "|" + p[1].trim()] = Info(p[2].trim(), p.getOrElse(3) { "" }.trim())
+                        }
+                    }
+                } catch (e: Exception) {
+                    context.assets.open("data/dex/extra.tsv").use { s ->
+                        s.readBytes().decodeToString().trimStart('\uFEFF').lineSequence().forEach { line ->
+                            val p = line.split('\t')
+                            if (p.size >= 3) mm[p[0].trim() + "|" + p[1].trim()] = Info(p[2].trim(), p.getOrElse(3) { "" }.trim())
+                        }
                     }
                 }
             } catch (e: Exception) { }

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="quiz_back_to_question">Back to Question</string>
+    <string name="lab_done_format">%1$d Experiments · %2$d Done</string>
+    <string name="stage_map_stages_completed">%1$d/%2$d Stages Completed</string>
+    <string name="stage_map_more_practice">More Questions · 5 Practice Questions</string>
+    <string name="stage_map_back">← Choose Mascot</string>
+    <string name="stage_status_open">Open</string>
+    <string name="stage_status_locked">Locked</string>
+    <string name="stage_status_desc">Stage %1$d, %2$s</string>
+</resources>

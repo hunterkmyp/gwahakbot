@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Calendar and Tabs -->
+    <string name="tab_learn">학습</string>
+    <string name="tab_dex">도감</string>
+    <string name="tab_lab">실험실</string>
+    <string name="tab_shop">상점</string>
+    <string name="tab_profile">프로필</string>
+
+    <string name="calendar_year_month_format">%1$d년 %2$d월</string>
+
+    <!-- Using array for days of week to easily extract them -->
+    <string-array name="calendar_week_names">
+        <item>일</item>
+        <item>월</item>
+        <item>화</item>
+        <item>수</item>
+        <item>목</item>
+        <item>금</item>
+        <item>토</item>
+    </string-array>
+</resources>

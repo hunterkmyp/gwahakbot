@@ -1,4 +1,4 @@
-package com.gwahakbot.app.ui
+﻿package com.gwahakbot.app.ui
 
 import android.content.Context
 import android.graphics.Bitmap
@@ -25,7 +25,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import com.gwahakbot.app.ui.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -48,12 +48,12 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
-// 실사 사진: assets/data/real_photos.json(종 목록 + 문항 연결표), assets/real_photos/ (사진 파일).
+// 실사 Photo: assets/data/real_photos.json(종 목록 + 문항 연결표), assets/real_photos/ (사진 파일).
 @Serializable
 data class PhotoFile(
     val file: String,
     val caption: String = "",
-    val author: String = "출처 정보 없음",
+    val author: String = "No attribution info",
     val license: String = "",
     val lines: List<String> = emptyList()
 )
@@ -114,8 +114,8 @@ object RealPhotos {
 }
 
 private fun sourceLine(author: String, license: String): String {
-    if (license.startsWith("예상") || license.contains("AI")) return "AI 예상 그림 · AI로 그린 그림이에요. 실제 사진이 아니에요."
-    val a = if (author.isBlank() || author == "출처 정보 없음") "출처 정보 없음" else "사진: $author"
+    if (license.startsWith("예상") || license.contains("AI")) return "AI Predicted Image · This is drawn by AI. Not a real photo."
+    val a = if (author.isBlank() || author == "No attribution info") "No attribution info" else "Photo: $author"
     return if (license.isBlank()) a else "$a · $license · Wikimedia Commons"
 }
 
@@ -128,7 +128,7 @@ private fun PhotoImage(file: String, maxPx: Int, modifier: Modifier, scale: Cont
     else Box(modifier.background(MaterialTheme.colorScheme.surfaceVariant))
 }
 
-// 큰 사진 팝업. 사진이 여러 장이면 "다음 사진"으로 넘긴다.
+// 큰 사진 팝업. 사진이 여러 장이면 "Next photo"으로 넘긴다.
 @Composable
 fun PhotoDialog(title: String, photos: List<PhotoFile>, lines: List<String> = emptyList(), extra: (@Composable () -> Unit)? = null, onDismiss: () -> Unit) {
     if (photos.isEmpty()) return
@@ -166,7 +166,7 @@ fun PhotoDialog(title: String, photos: List<PhotoFile>, lines: List<String> = em
             val isAi = p.license.startsWith("예상") || p.license.contains("AI")
             if (isAi) {
                 Text(
-                    "AI 예상 그림", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold,
+                    "AI Predicted Image", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onTertiaryContainer,
                     modifier = Modifier.clip(RoundedCornerShape(50)).background(MaterialTheme.colorScheme.tertiaryContainer)
                         .padding(horizontal = 12.dp, vertical = 4.dp)
@@ -177,11 +177,11 @@ fun PhotoDialog(title: String, photos: List<PhotoFile>, lines: List<String> = em
             Spacer(Modifier.height(2.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                 if (photos.size > 1) {
-                    TextButton(onClick = { index = (index - 1 + photos.size) % photos.size }) { Text("◀ 이전") }
+                    TextButton(onClick = { index = (index - 1 + photos.size) % photos.size }) { Text("◀ Prev") }
                     Text("${index + 1}/${photos.size}", style = MaterialTheme.typography.labelMedium)
-                    TextButton(onClick = { index = (index + 1) % photos.size }) { Text("다음 ▶") }
+                    TextButton(onClick = { index = (index + 1) % photos.size }) { Text("Next ▶") }
                 } else Spacer(Modifier.weight(1f))
-                TextButton(onClick = onDismiss) { Text("닫기") }
+                TextButton(onClick = onDismiss) { Text("Close") }
             }
         }
     }
@@ -237,10 +237,10 @@ fun RealPhotoScreen() {
                 var grp by remember(o.id) { mutableStateOf<String?>(null) }
                 val shown = if (grp == null) vs else vs.filter { it.group == grp }
                 Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    IconText("[paw] ${o.name}의 여러 종류 (${vs.size})", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                    IconText("[paw] ${o.name} variations (${vs.size})", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                     if (groups.isNotEmpty()) {
                         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            FilterChip(selected = grp == null, onClick = { grp = null }, label = { Text("전체 ${vs.size}") })
+                            FilterChip(selected = grp == null, onClick = { grp = null }, label = { Text("All ${vs.size}") })
                             groups.forEach { g ->
                                 FilterChip(selected = grp == g, onClick = { grp = g }, label = { Text("$g ${vs.count { it.group == g }}") })
                             }
@@ -269,3 +269,6 @@ fun RealPhotoScreen() {
     val v = variant
     if (v != null) PhotoDialog(v.name, listOf(PhotoFile(v.file, "", v.author, v.license)), v.lines) { variant = null }
 }
+
+
+

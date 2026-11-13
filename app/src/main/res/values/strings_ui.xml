@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="weekly_expedition_label">이번 주 탐험대</string>
+    <string name="weekly_expedition_zero">첫 쿠키를 모으면 탐험대 순위가 보여요.</string>
+    <string name="weekly_expedition_disclaimer">함께 공부하는 친구들은 앱이 만든 가상의 마스코트 친구예요.</string>
+
+    <string name="dex_title">도감</string>
+    <string name="dex_subtitle">어떤 도감을 볼까요?</string>
+    <string name="dex_cat_friends">친구들</string>
+    <string name="dex_cat_friends_desc">마스코트 10명을 만나 봐요</string>
+    <string name="dex_cat_animal">동물</string>
+    <string name="dex_cat_animal_desc">포유류·새·물고기… 종류별로 찾아봐요</string>
+    <string name="dex_cat_insect">곤충</string>
+    <string name="dex_cat_insect_desc">나비·딱정벌레·벌… 갈래별로 찾아봐요</string>
+    <string name="dex_cat_plant">식물</string>
+    <string name="dex_cat_plant_desc">꽃·나무·채소·과일</string>
+    <string name="dex_cat_mineral">광물</string>
+    <string name="dex_cat_mineral_desc">암석과 보석</string>
+    <string name="dex_cat_space">우주</string>
+    <string name="dex_cat_space_desc">별과 행성, 우주 이야기</string>
+    <string name="dex_cat_nature">자연·생활</string>
+    <string name="dex_cat_nature_desc">날씨·빛·소리·전기·세균</string>
+
+    <string name="lab_title">실험실</string>
+    <string name="lab_subtitle">어떤 과목의 실험을 해 볼까요?</string>
+    <string name="lab_physics">⚡ 물리</string>
+    <string name="lab_chemistry">🧪 화학</string>
+    <string name="lab_biology">🌱 생물</string>
+    <string name="lab_earth">🌍 지구과학</string>
+    <string name="lab_decorate_my_lab">내 실험실 꾸미기</string>
+
+    <string name="shop_title">상점</string>
+    <string name="shop_tab_room">방 소품</string>
+    <string name="shop_tab_mascot">마스코트 소품</string>
+    <string name="shop_tab_limited">한정소품</string>
+    <string name="shop_desc">쿠키로 소품을 살 수 있어요. 일반은 100쿠키, 레어는 300쿠키, 한정(유니크)은 1000쿠키예요.</string>
+
+    <string name="profile_sound_title">소리 설정</string>
+    <string name="profile_bgm_label">배경음</string>
+    <string name="profile_grade_now">%1$s (지금)</string>
+    <string name="profile_grade_title">어느 학년으로 바꿀까요?</string>
+    <string name="profile_grade_confirm_title">%1$s(으)로 바꿀까요?</string>
+    <string name="profile_grade_confirm_desc">푼 기록과 쿠키는 그대로 남아요. 학년마다 진도가 따로 저장돼서, 다시 돌아오면 이어서 할 수 있어요. 이미 맞힌 문제와 같은 문제는 건너뛰어요.</string>
+    <string name="profile_change">바꿀래요</string>
+    <string name="profile_cancel">그만둘래요</string>
+    <string name="profile_name_dialog_title">이름을 바꿔요</string>
+    <string name="profile_name_dialog_label">이름 (12자까지)</string>
+    <string name="profile_name_dialog_ideas">이런 이름은 어때요?</string>
+    <string name="profile_save">저장</string>
+    <string name="home_title">과학 탐험</string>
+    <string name="home_preparing">준비 중</string>
+</resources>

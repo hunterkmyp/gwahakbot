@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shop_owner_prefix">CookieBong: </string>
+    <string name="owner_greet_1">Welcome! This is the Cookie Lab Shop!</string>
+    <string name="owner_greet_2">What cool items shall we look for today?</string>
+    <string name="owner_greet_3">You\'ve been experimenting hard! I smell cookies!</string>
+    <string name="owner_greet_4">You\'re back! I missed you!</string>
+    <string name="owner_greet_5">Take your time looking around. No need to rush!</string>
+
+    <string name="owner_bought_1">Great choice! Your room is going to look awesome!</string>
+    <string name="owner_bought_2">Thank you! Please take good care of it!</string>
+    <string name="owner_bought_3">Wow, a new item! Go decorate your room with it!</string>
+    <string name="owner_bought_4">This item has a really cool name, doesn\'t it?</string>
+    <string name="owner_bought_5">Don\'t forget to put it up in your room!</string>
+
+    <string name="owner_short_1">Oh dear, you\'re a bit short on cookies...</string>
+    <string name="owner_short_2">Collect more cookies and come back later! I\'ll wait!</string>
+    <string name="owner_short_3">You gather cookies by doing experiments and solving questions!</string>
+    <string name="owner_short_4">Don\'t be sad if you\'re short on cookies. Browsing is free!</string>
+    <string name="owner_short_5">Sorry, I can\'t give it to you just yet because you need more cookies.</string>
+
+    <string name="owner_rare_1">This is this week\'s special display! Different items next week!</string>
+    <string name="owner_rare_2">It\'s okay if you can\'t buy it today. It\'ll come back someday!</string>
+    <string name="owner_rare_3">Aren\'t you curious what items will come out next week?</string>
+    <string name="owner_rare_4">You can meet this item again in a few weeks!</string>
+
+    <string name="owner_event_1">Today is a special day, so I decorated the shop!</string>
+    <string name="owner_event_2">There are items available only this month! Check them out!</string>
+    <string name="owner_event_3">Look out the window! The seasons are changing!</string>
+    <string name="owner_event_4">Today\'s weather is perfect for doing experiments!</string>
+
+    <string name="owner_info_1">You already own this! You can view it in the Dex.</string>
+    <string name="owner_info_2">Did you decorate your room the way you like?</string>
+    <string name="owner_info_3">You can place up to three props on top of furniture!</string>
+    <string name="owner_info_4">Put cool hats on your mascot friends too!</string>
+
+    <string name="owner_idle_1">I\'m sleepy... I should eat a cookie to cheer up!</string>
+    <string name="owner_bye_1">Come visit again! Bye!</string>
+    <string name="owner_owned_1">You already own this!</string>
+    <string name="owner_closed_1">This item isn\'t available right now. Come back when it\'s time!</string>
+
+    <string name="home_welcome_first">10 friends were waiting for you!</string>
+    <string name="home_welcome_again">Let\'s experiment together today too!</string>
+</resources>

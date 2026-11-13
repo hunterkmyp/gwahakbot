@@ -1,0 +1,114 @@
+package com.gwahakbot.app.ui
+
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import java.util.concurrent.ConcurrentHashMap
+
+/**
+ * 코드에 한글로 적힌 화면 글자를 다른 언어로 바꿔 주는 사전.
+ *
+ * 사전 파일은 data/<언어>/ui_strings.json 이고 {"한글 원문": "번역"} 모양이다.
+ * 원문에 값이 끼어드는 자리는 {0}, {1} … 로 적는다(예: "싹이 튼 씨앗: {0}개").
+ * 한국어일 때와 사전이 없을 때는 원문을 그대로 돌려준다.
+ */
+object L {
+    private class Template(val regex: Regex, val out: String, val weight: Int)
+
+    @Volatile private var exact: Map<String, String> = emptyMap()
+    @Volatile private var templates: List<Template> = emptyList()
+    @Volatile var active: Boolean = false
+        private set
+    private val cache = ConcurrentHashMap<String, String>()
+    private val placeholder = Regex("\\{(\\d+)\\}")
+    private val particles = listOf("이(가)", "은(는)", "을(를)", "와(과)", "으로", "에서", "에게", "이", "가", "은", "는", "을", "를", "와", "과", "의", "도", "로", "에")
+    private val sentenceEnd = Regex("(?<=[.!?…])\\s+")
+
+    fun load(jsonText: String?) {
+        cache.clear()
+        if (jsonText.isNullOrBlank()) {
+            exact = emptyMap(); templates = emptyList(); active = false
+            return
+        }
+        val ex = HashMap<String, String>()
+        val tp = ArrayList<Template>()
+        try {
+            val obj = Json.parseToJsonElement(jsonText.trimStart('﻿')).jsonObject
+            for ((k, v) in obj) {
+                val out = v.jsonPrimitive.content
+                if (out.isEmpty()) continue
+                if (placeholder.containsMatchIn(k)) tp.add(Template(toRegex(k), out, placeholder.replace(k, "").length))
+                else ex[k] = out
+            }
+        } catch (e: Exception) {
+            exact = emptyMap(); templates = emptyList(); active = false
+            return
+        }
+        exact = ex
+        templates = tp.sortedByDescending { it.weight }
+        active = ex.isNotEmpty() || tp.isNotEmpty()
+    }
+
+    private fun toRegex(key: String): Regex {
+        val sb = StringBuilder("^")
+        var last = 0
+        for (m in placeholder.findAll(key)) {
+            sb.append(Regex.escape(key.substring(last, m.range.first))).append("(.*?)")
+            last = m.range.last + 1
+        }
+        sb.append(Regex.escape(key.substring(last))).append("$")
+        return Regex(sb.toString(), RegexOption.DOT_MATCHES_ALL)
+    }
+
+    private fun hasHangul(s: String): Boolean {
+        for (c in s) if (c in '가'..'힣') return true
+        return false
+    }
+
+    /** 한글 원문을 현재 언어로 바꾼다. 사전에 없으면 원문 그대로. */
+    fun t(s: String): String {
+        if (!active || s.isEmpty() || !hasHangul(s)) return s
+        cache[s]?.let { return it }
+        val r = translate(s, 0)
+        if (cache.size < 8000) cache[s] = r
+        return r
+    }
+
+    private fun lookup(s: String, depth: Int): String? {
+        exact[s]?.let { return it }
+        for (tpl in templates) {
+            val m = tpl.regex.matchEntire(s) ?: continue
+            // 글자가 거의 없는 틀("{0}도", "{0}개")은 숫자 같은 값에만 맞춘다. 낱말 끝과 헷갈리지 않게.
+            if (tpl.weight <= 2 && m.groupValues.drop(1).any { hasHangul(it) }) continue
+            return placeholder.replace(tpl.out) { ph ->
+                val i = ph.groupValues[1].toInt() + 1
+                if (i < m.groupValues.size) translate(m.groupValues[i], depth + 1) else ""
+            }
+        }
+        return null
+    }
+
+    private fun translate(s: String, depth: Int): String {
+        if (!hasHangul(s)) return s
+        lookup(s, depth)?.let { return it }
+        if (depth > 3) return s
+        // 앞뒤 공백·기호(이모지 등)를 떼고 다시 찾는다.
+        val start = s.indexOfFirst { it.isLetterOrDigit() }
+        val end = s.indexOfLast { it.isLetterOrDigit() || it == '.' || it == '!' || it == '?' || it == ')' || it == '…' || it == '%' }
+        if (start >= 0 && end >= start && (start > 0 || end < s.length - 1)) {
+            val core = s.substring(start, end + 1)
+            lookup(core, depth)?.let { return s.substring(0, start) + it + s.substring(end + 1) }
+        }
+        // 이름 뒤에 붙은 조사(이/가, 은/는 …)를 떼고 찾는다.
+        for (p in particles) {
+            if (s.length > p.length && s.endsWith(p)) {
+                lookup(s.substring(0, s.length - p.length), depth)?.let { return it }
+            }
+        }
+        // 줄·문장 단위로 나눠서 찾는다.
+        if (s.contains('\n')) return s.split('\n').joinToString("\n") { translate(it, depth + 1) }
+        val parts = s.split(sentenceEnd)
+        if (parts.size > 1) return parts.joinToString(" ") { translate(it, depth + 1) }
+        return s
+    }
+}

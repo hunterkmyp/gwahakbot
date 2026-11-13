@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="weekly_expedition_label">Weekly Expedition</string>
+    <string name="weekly_expedition_zero">Collect your first cookie to see the expedition rank!</string>
+    <string name="weekly_expedition_disclaimer">Friends studying together are virtual mascot friends created by the app.</string>
+
+    <string name="dex_title">Dex</string>
+    <string name="dex_subtitle">Which dex would you like to view?</string>
+    <string name="dex_cat_friends">Friends</string>
+    <string name="dex_cat_friends_desc">Meet the 10 mascots</string>
+    <string name="dex_cat_animal">Animals</string>
+    <string name="dex_cat_animal_desc">Mammals, birds, fish... search by type</string>
+    <string name="dex_cat_insect">Insects</string>
+    <string name="dex_cat_insect_desc">Butterflies, beetles, bees... search by type</string>
+    <string name="dex_cat_plant">Plants</string>
+    <string name="dex_cat_plant_desc">Flowers, trees, vegetables, fruits</string>
+    <string name="dex_cat_mineral">Minerals</string>
+    <string name="dex_cat_mineral_desc">Rocks and gems</string>
+    <string name="dex_cat_space">Space</string>
+    <string name="dex_cat_space_desc">Stars, planets, space stories</string>
+    <string name="dex_cat_nature">Nature &amp; Life</string>
+    <string name="dex_cat_nature_desc">Weather, light, sound, electricity, bacteria</string>
+
+    <string name="lab_title">Lab</string>
+    <string name="lab_subtitle">Which subject\'s experiment shall we do?</string>
+    <string name="lab_physics">⚡ Physics</string>
+    <string name="lab_chemistry">🧪 Chemistry</string>
+    <string name="lab_biology">🌱 Biology</string>
+    <string name="lab_earth">🌍 Earth Science</string>
+    <string name="lab_decorate_my_lab">Decorate My Lab</string>
+
+    <string name="shop_title">Shop</string>
+    <string name="shop_tab_room">Room Props</string>
+    <string name="shop_tab_mascot">Mascot Props</string>
+    <string name="shop_tab_limited">Limited Props</string>
+    <string name="shop_desc">You can buy props with cookies. Normal is 100 cookies, Rare is 300 cookies, and Limited (Unique) is 1000 cookies.</string>
+
+    <string name="profile_sound_title">Sound Settings</string>
+    <string name="profile_bgm_label">Background Music</string>
+    <string name="profile_grade_now">%1$s (Current)</string>
+    <string name="profile_grade_title">Which grade would you like to change to?</string>
+    <string name="profile_grade_confirm_title">Change to %1$s?</string>
+    <string name="profile_grade_confirm_desc">Your solved history and cookies will remain as they are. Progress is saved separately for each grade, so you can continue when you come back. Questions you have already answered correctly will be skipped.</string>
+    <string name="profile_change">Change</string>
+    <string name="profile_cancel">Cancel</string>
+    <string name="profile_name_dialog_title">Change Name</string>
+    <string name="profile_name_dialog_label">Name (up to 12 chars)</string>
+    <string name="profile_name_dialog_ideas">How about these names?</string>
+    <string name="profile_save">Save</string>
+    <string name="home_title">Science Exploration</string>
+    <string name="home_preparing">Coming Soon</string>
+</resources>

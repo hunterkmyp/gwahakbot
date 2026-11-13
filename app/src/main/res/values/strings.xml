@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Quiz Screen -->
+    <string name="quiz_no_questions">이 스테이지에는 문제가 없어요</string>
+    <string name="quiz_go_back">돌아가기</string>
+    <string name="quiz_tts_not_supported">이 기기에서는 읽어 주기를 쓸 수 없어요</string>
+    <string name="quiz_adult_notice_title">어른과 함께 해요</string>
+    <string name="quiz_adult_notice_desc">\'어른과 함께\' 표시가 있는 실험은 보호자와 함께 해 주세요. 손전등, 물, 가위처럼 조심해서 써야 하는 물건이 나올 수 있어요.</string>
+    <string name="quiz_got_it">알겠어요</string>
+    <string name="quiz_close">닫기</string>
+    <string name="quiz_retry_message">[replay] 틀린 문제를 한 번 더 풀어 봐요</string>
+    <string name="quiz_question_label">문제</string>
+    <string name="quiz_read_with_choices">보기까지 읽기</string>
+    <string name="quiz_do_experiment">실험해 보기</string>
+    <string name="quiz_view_real_photo">실사 보기</string>
+    <string name="quiz_view_actual_photo">실제 사진 보기</string>
+    <string name="quiz_actual_photo_title">실제 사진</string>
+    <string name="quiz_report_thanks">신고했어요. 알려 줘서 고마워요!</string>
+    <string name="quiz_solve_problem">문제 풀기</string>
+    <string name="quiz_check_answer">확인</string>
+    <string name="quiz_correct">정답이에요!</string>
+    <string name="quiz_incorrect">아쉬워요</string>
+    <string name="quiz_answer_label">정답: %1$s</string>
+    <string name="quiz_reported">[report] 신고했어요</string>
+    <string name="quiz_report_problem">[report] 문제 신고</string>
+    <string name="quiz_finish">끝내기</string>
+    <string name="quiz_next">다음</string>
+
+    <string name="quiz_report_reason_1">정답이 틀린 것 같아요</string>
+    <string name="quiz_report_reason_2">문제가 이상해요</string>
+    <string name="quiz_report_reason_3">해설이 이상해요</string>
+    <string name="quiz_report_reason_4">그림이나 글자가 이상해요</string>
+    <string name="quiz_report_reason_5">그 밖의 문제</string>
+    <string name="quiz_report_title">어떤 문제가 있나요?</string>
+
+    <string name="quiz_card_look_only">눈으로 보는 실험</string>
+    <string name="quiz_card_experiment">실험 카드</string>
+    <string name="quiz_card_with_adult">어른과 함께</string>
+    <string name="quiz_read_question">문제 읽기</string>
+    <string name="quiz_read_card_all">카드 전체 읽기</string>
+
+    <string name="quiz_prep_materials">준비물</string>
+    <string name="quiz_method">방법</string>
+    <string name="quiz_safety">[warn] 안전</string>
+
+    <!-- TTS Formatting -->
+    <string name="quiz_tts_choice_format">%1$d번. %2$s</string>
+    <string name="quiz_tts_read_aloud_format">%1$s 보기. %2$s</string>
+    <string name="quiz_tts_card_format">%1$s 준비물은 %2$s. 방법. %3$s%4$s</string>
+    <string name="quiz_tts_safety_format"> 안전. %1$s</string>
+</resources>

@@ -24,7 +24,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.graphics.Color
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Text
+import com.gwahakbot.app.ui.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -51,8 +51,8 @@ fun LabSubject.iconRes(): Int = when (this) {
     LabSubject.EARTH -> R.drawable.ic_subject_earth
 }
 
-enum class LabSubject(val title: String) {
-    PHYSICS("⚡ 물리"), CHEMISTRY("🧪 화학"), BIOLOGY("🌱 생물"), EARTH("🌍 지구과학")
+enum class LabSubject(val titleRes: Int) {
+    PHYSICS(R.string.lab_physics), CHEMISTRY(R.string.lab_chemistry), BIOLOGY(R.string.lab_biology), EARTH(R.string.lab_earth)
 }
 
 private val LAB_GROUPS: List<Pair<LabSubject, List<Pair<String, SimSpec>>>> = listOf(
@@ -191,13 +191,13 @@ fun LabScreen() {
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("실험실", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+        Text(androidx.compose.ui.res.stringResource(com.gwahakbot.app.R.string.lab_title), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
         visit?.let { v -> VisitCard(visit = v, repo = repo, onClose = { visit = null }) }
 
         val current = subject
         if (current == null) {
             // 1단계: 과목 고르기 (학습 탭의 마스코트 고르기처럼 큰 카드)
-            Text("어떤 과목의 실험을 해 볼까요?", style = MaterialTheme.typography.bodyLarge)
+            Text(androidx.compose.ui.res.stringResource(com.gwahakbot.app.R.string.lab_subtitle), style = MaterialTheme.typography.bodyLarge)
             LAB_GROUPS.forEach { (s, items) ->
                 val doneCount = items.count { specKey(it.second) in done }
                 Button(
@@ -211,7 +211,7 @@ fun LabScreen() {
                         Spacer(Modifier.width(16.dp))
                         Column(horizontalAlignment = Alignment.Start, modifier = Modifier.weight(1f)) {
                             // 제목 앞의 이모지는 그림 아이콘으로 바꿨으므로 글자만 쓴다.
-                            Text(s.title.substringAfter(' '), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+                            Text(androidx.compose.ui.res.stringResource(s.titleRes), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
                             Text("실험 ${items.size}개 · 완료 $doneCount", style = MaterialTheme.typography.bodyLarge)
                         }
                     }
@@ -223,7 +223,7 @@ fun LabScreen() {
                 modifier = Modifier.fillMaxWidth().height(56.dp),
                 shape = RoundedCornerShape(16.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF7B4FD0), contentColor = Color.White),
-            ) { Text("내 실험실 꾸미기", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold) }
+            ) { Text(androidx.compose.ui.res.stringResource(com.gwahakbot.app.R.string.lab_decorate_my_lab), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold) }
         } else {
             // 2단계: 고른 과목의 실험 목록
             val items = LAB_GROUPS.firstOrNull { it.first == current }?.second.orEmpty()
@@ -232,7 +232,7 @@ fun LabScreen() {
                 IconChip(current.iconRes(), 44.dp)
                 Spacer(Modifier.width(10.dp))
                 Text(
-                    "${current.title.substringAfter(' ')}  ${items.count { specKey(it.second) in done }}/${items.size}",
+                    "${androidx.compose.ui.res.stringResource(current.titleRes)}  ${items.count { specKey(it.second) in done }}/${items.size}",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                 )

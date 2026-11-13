@@ -79,7 +79,13 @@ class DialogueHistoryTest {
 
     @Test
     fun real_data_has_enough_correct_and_wrong_lines_for_every_mascot() {
-        val repo = GameDataRepository { path -> File("../$path").readText(Charsets.UTF_8) }
+        val repo = GameDataRepository { lang, path ->
+        try {
+            File("../data/$lang/$path").readText(Charsets.UTF_8)
+        } catch (e: Exception) {
+            File("../data/$path").readText(Charsets.UTF_8)
+        }
+    }
         val dialogue = repo.dialogue()
         val characters = repo.characters().characters
         assertEquals(10, characters.size)

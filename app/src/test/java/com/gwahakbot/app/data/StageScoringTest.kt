@@ -74,7 +74,9 @@ class StageScoringTest {
 
     @Test
     fun cookie_amounts_come_from_the_real_config() {
-        val repo = GameDataRepository { path -> File("../$path").readText(Charsets.UTF_8) }
+        val repo = GameDataRepository { lang, path ->
+        try { File("../data/$lang/$path").readText(Charsets.UTF_8) } catch (e: Exception) { File("../data/$path").readText(Charsets.UTF_8) }
+    }
         val realEarn = repo.config().rewards.earn
         val award = scoreStage(
             listOf(Attempt("a", true), Attempt("b", true)),
