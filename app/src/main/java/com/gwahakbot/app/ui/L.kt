@@ -24,21 +24,23 @@ object L {
     private val particles = listOf("이(가)", "은(는)", "을(를)", "와(과)", "으로", "에서", "에게", "이", "가", "은", "는", "을", "를", "와", "과", "의", "도", "로", "에")
     private val sentenceEnd = Regex("(?<=[.!?…])\\s+")
 
-    fun load(jsonText: String?) {
+    fun load(jsonText: String?) = loadAll(listOf(jsonText))
+
+    /** 여러 사전을 합친다. 뒤에 오는 사전이 같은 원문을 덮어쓴다. */
+    fun loadAll(jsonTexts: List<String?>) {
         cache.clear()
-        if (jsonText.isNullOrBlank()) {
-            exact = emptyMap(); templates = emptyList(); active = false
-            return
-        }
         val ex = HashMap<String, String>()
         val tp = ArrayList<Template>()
         try {
-            val obj = Json.parseToJsonElement(jsonText.trimStart('﻿')).jsonObject
-            for ((k, v) in obj) {
-                val out = v.jsonPrimitive.content
-                if (out.isEmpty()) continue
-                if (placeholder.containsMatchIn(k)) tp.add(Template(toRegex(k), out, placeholder.replace(k, "").length))
-                else ex[k] = out
+            for (jsonText in jsonTexts) {
+                if (jsonText.isNullOrBlank()) continue
+                val obj = Json.parseToJsonElement(jsonText.trimStart('﻿')).jsonObject
+                for ((k, v) in obj) {
+                    val out = v.jsonPrimitive.content
+                    if (out.isEmpty()) continue
+                    if (placeholder.containsMatchIn(k)) tp.add(Template(toRegex(k), out, placeholder.replace(k, "").length))
+                    else ex[k] = out
+                }
             }
         } catch (e: Exception) {
             exact = emptyMap(); templates = emptyList(); active = false

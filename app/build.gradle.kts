@@ -56,7 +56,7 @@ ksp {
 val copyGameData = tasks.register<Copy>("copyGameData") {
     from(rootProject.file("data")) {
         include("app_config.json", "characters.json", "dialogue.json", "curriculum_map.json", "questions/*.json",
-            "en/ui_strings.json", "en/app_config.json", "en/characters.json", "en/curriculum_map.json")
+            "en/ui_strings.json", "en/dict/*.json", "en/app_config.json", "en/characters.json", "en/curriculum_map.json")
     }
     into(layout.projectDirectory.dir("src/main/assets/data"))
 }

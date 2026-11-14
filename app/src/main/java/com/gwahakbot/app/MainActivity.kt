@@ -137,9 +137,13 @@ class MainActivity : ComponentActivity() {
         val activeLang = if (userLang == "system") sysLang else userLang
 
         // 코드 속 한글 화면 글자 사전(data/<언어>/ui_strings.json). 한국어이거나 파일이 없으면 원문 그대로 보인다.
-        com.gwahakbot.app.ui.L.load(
-            if (activeLang == "ko") null
-            else try { assets.open("data/$activeLang/ui_strings.json").bufferedReader(Charsets.UTF_8).use { it.readText() } } catch (e: Exception) { null }
+        com.gwahakbot.app.ui.L.loadAll(
+            if (activeLang == "ko") emptyList()
+            else {
+                fun rd(p: String): String? = try { assets.open(p).bufferedReader(Charsets.UTF_8).use { it.readText() } } catch (e: Exception) { null }
+                val dicts = try { assets.list("data/$activeLang/dict")?.filter { it.endsWith(".json") }?.sorted() ?: emptyList() } catch (e: Exception) { emptyList() }
+                dicts.map { rd("data/$activeLang/dict/$it") } + rd("data/$activeLang/ui_strings.json")
+            }
         )
         val repo = GameDataRepository(activeLang) { lang, path ->
             try {
