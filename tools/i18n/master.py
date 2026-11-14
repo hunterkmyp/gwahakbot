@@ -33,6 +33,7 @@ for d in ["animal", "insect", "plant", "mineral", "nature"]: DATA["dex_" + d] = 
 
 LIT = re.compile(r'"((?:[^"\\\n]|\\.)*)"')
 SKIP_LINE = re.compile(r'\b(Log\.[a-z]|println|throw |error\(|require\(|check\(|assert)')
+PARTICLES = {"이", "가", "과", "와", "은", "는", "을", "를"}
 SKIP_FILE = ("L.kt", "ToolIcons.kt")
 # 따옴표가 중첩된 템플릿(${if (x) "가" else "나"})이나 정규식 조각은 한 글자열로 못 뽑는다. 따로 모아 코드를 고친다.
 BROKEN = re.compile(r"\$\{[^}]*$|^[)}\]]|\}\}|s\*|\\\\d|\(d\+\)|^gwahakbot_|\(\?:")
@@ -48,18 +49,22 @@ def norm(s):
     return re.sub(r"\$\{[^}]*\}|\$[A-Za-z_]\w*", rep, s)
 
 def kotlin_literals():
-    """(파일, 줄, 정규화된 원문) 목록. 주석·로그·테스트 제외."""
+    """(파일, 줄, 정규화된 원문) 목록. 주석·로그·테스트·정규식 제외. 중첩 따옴표 글자도 정확히 뽑는다."""
+    import ktparse
     out = []
     for f in glob.glob("app/src/main/java/**/*.kt", recursive=True):
         if os.path.basename(f) in SKIP_FILE: continue
-        for i, l in enumerate(open(f, encoding="utf-8-sig"), 1):
-            s = l.strip()
-            if s.startswith(("//", "*", "/*")) or SKIP_LINE.search(l): continue
-            for m in LIT.finditer(l):
-                t = m.group(1)
-                if not KO.search(t): continue
-                if BROKEN.search(t) or len(t) < 2: NESTED.append((f.replace("\\", "/"), i, l.strip()[:120])); continue
-                out.append((f.replace("\\", "/"), i, norm(unesc(t))))
+        text = open(f, encoding="utf-8-sig").read(); lines = text.split("\n")
+        for ln, tpl in ktparse.parse(text):
+            if not KO.search(tpl): continue
+            if SKIP_LINE.search(lines[ln - 1]): continue
+            s = unesc(tpl)
+            k = [0]
+            def rep(m):
+                r = "{%d}" % k[0]; k[0] += 1; return r
+            s = re.sub("\x00", rep, s)
+            if s in PARTICLES or s.startswith("gwahakbot_") or re.search(r"\\[sd]|\(\?:", s): continue
+            out.append((f.replace("\\", "/"), ln, s))
     return out
 
 def sets():
