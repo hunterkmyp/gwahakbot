@@ -137,14 +137,19 @@ class MainActivity : ComponentActivity() {
         val activeLang = if (userLang == "system") sysLang else userLang
 
         // 코드 속 한글 화면 글자 사전(data/<언어>/ui_strings.json). 한국어이거나 파일이 없으면 원문 그대로 보인다.
+        fun rdAsset(p: String): String? = try { assets.open(p).bufferedReader(Charsets.UTF_8).use { it.readText() } } catch (e: Exception) { null }
+        val dictFiles = if (activeLang == "ko") emptyList() else try { assets.list("data/$activeLang/dict")?.filter { it.endsWith(".json") }?.sorted() ?: emptyList() } catch (e: Exception) { emptyList() }
+        // 큰 사전(문제·도감·사진·우주카드)은 시작을 늦추지 않도록 뒤에서 불러온다.
+        val heavyDicts = dictFiles.filter { it.startsWith("q_") || it.startsWith("dex_") || it.startsWith("photos") || it.startsWith("spacecode") }
         com.gwahakbot.app.ui.L.loadAll(
             if (activeLang == "ko") emptyList()
-            else {
-                fun rd(p: String): String? = try { assets.open(p).bufferedReader(Charsets.UTF_8).use { it.readText() } } catch (e: Exception) { null }
-                val dicts = try { assets.list("data/$activeLang/dict")?.filter { it.endsWith(".json") }?.sorted() ?: emptyList() } catch (e: Exception) { emptyList() }
-                dicts.map { rd("data/$activeLang/dict/$it") } + rd("data/$activeLang/ui_strings.json")
-            }
+            else dictFiles.filter { it !in heavyDicts }.map { rdAsset("data/$activeLang/dict/$it") } + rdAsset("data/$activeLang/ui_strings.json")
         )
+        if (heavyDicts.isNotEmpty()) {
+            Thread {
+                for (h in heavyDicts) com.gwahakbot.app.ui.L.addAll(listOf(rdAsset("data/$activeLang/dict/$h")))
+            }.apply { priority = Thread.NORM_PRIORITY - 1; start() }
+        }
         val repo = GameDataRepository(activeLang) { lang, path ->
             try {
                 android.util.Log.d("GameData", "Trying to read data/$lang/$path")

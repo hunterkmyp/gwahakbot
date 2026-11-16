@@ -51,6 +51,33 @@ object L {
         active = ex.isNotEmpty() || tp.isNotEmpty()
     }
 
+    /** 이미 불러온 사전에 큰 사전(문제·도감 등)을 뒤늦게 더한다. 백그라운드 스레드에서 불러도 된다. 기존 항목이 우선한다. */
+    @Synchronized
+    fun addAll(jsonTexts: List<String?>) {
+        val ex = HashMap<String, String>()
+        val tp = ArrayList<Template>()
+        try {
+            for (jsonText in jsonTexts) {
+                if (jsonText.isNullOrBlank()) continue
+                val obj = Json.parseToJsonElement(jsonText.trimStart('﻿')).jsonObject
+                for ((k, v) in obj) {
+                    val out = v.jsonPrimitive.content
+                    if (out.isEmpty()) continue
+                    if (placeholder.containsMatchIn(k)) tp.add(Template(toRegex(k), out, placeholder.replace(k, "").length))
+                    else ex[k] = out
+                }
+            }
+        } catch (e: Exception) { return }
+        if (ex.isEmpty() && tp.isEmpty()) return
+        val merged = HashMap<String, String>(ex.size + exact.size)
+        merged.putAll(ex); merged.putAll(exact)
+        val allTp = (templates + tp).sortedByDescending { it.weight }
+        cache.clear()
+        exact = merged
+        templates = allTp
+        active = true
+    }
+
     private fun toRegex(key: String): Regex {
         val sb = StringBuilder("^")
         var last = 0
