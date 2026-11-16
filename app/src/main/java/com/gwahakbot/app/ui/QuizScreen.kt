@@ -162,7 +162,7 @@ fun QuizScreen(
             androidx.compose.material3.IconButton(onClick = onClose) {
                 androidx.compose.foundation.Image(
                     painter = androidx.compose.ui.res.painterResource(com.gwahakbot.app.R.drawable.ic_nav_close),
-                    contentDescription = "닫기", modifier = Modifier.size(28.dp)
+                    contentDescription = L.t("닫기"), modifier = Modifier.size(28.dp)
                 )
             }
             LinearProgressIndicator(

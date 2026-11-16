@@ -35,7 +35,7 @@ fun QuestionImage(questionId: String, modifier: Modifier = Modifier) {
     if (image != null) {
         Image(
             bitmap = image,
-            contentDescription = "문제 그림",
+            contentDescription = L.t("문제 그림"),
             contentScale = ContentScale.Fit,
             modifier = modifier
                 .fillMaxWidth()
