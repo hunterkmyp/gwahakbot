@@ -7,3 +7,9 @@ build/
 .idea/
 *.iml
 __pycache__/
+
+# 번역 작업 파일(메인컴 전용 중간 산출물)
+_sheets/
+# copyGameData 가 빌드 때 data/en/dict 에서 복사하는 사본
+app/src/main/assets/data/en/dict/
+t5_review.jpg

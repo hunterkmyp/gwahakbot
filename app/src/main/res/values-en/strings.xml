@@ -47,4 +47,5 @@
     <string name="quiz_tts_read_aloud_format">Question %1$s. Choices: %2$s</string>
     <string name="quiz_tts_card_format">%1$s Materials are %2$s. Method: %3$s%4$s</string>
     <string name="quiz_tts_safety_format"> Safety: %1$s</string>
+    <string name="app_name">Lab Bean</string>
 </resources>
