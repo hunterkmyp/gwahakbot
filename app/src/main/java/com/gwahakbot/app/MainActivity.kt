@@ -140,14 +140,15 @@ class MainActivity : ComponentActivity() {
         fun rdAsset(p: String): String? = try { assets.open(p).bufferedReader(Charsets.UTF_8).use { it.readText() } } catch (e: Exception) { null }
         val dictFiles = if (activeLang == "ko") emptyList() else try { assets.list("data/$activeLang/dict")?.filter { it.endsWith(".json") }?.sorted() ?: emptyList() } catch (e: Exception) { emptyList() }
         // 큰 사전(문제·도감·사진·우주카드)은 시작을 늦추지 않도록 뒤에서 불러온다.
-        val heavyDicts = dictFiles.filter { it.startsWith("q_") || it.startsWith("dex_") || it.startsWith("photos") || it.startsWith("spacecode") }
+        val heavyDicts = dictFiles.filter { it.startsWith("q_") || it.startsWith("dex_") || it.startsWith("photos") || it.startsWith("spacecode") || it.startsWith("spacequiz") }
         com.gwahakbot.app.ui.L.loadAll(
             if (activeLang == "ko") emptyList()
             else dictFiles.filter { it !in heavyDicts }.map { rdAsset("data/$activeLang/dict/$it") } + rdAsset("data/$activeLang/ui_strings.json")
         )
         if (heavyDicts.isNotEmpty()) {
             Thread {
-                for (h in heavyDicts) com.gwahakbot.app.ui.L.addAll(listOf(rdAsset("data/$activeLang/dict/$h")))
+                // 문제 사전을 먼저(전체 사전에서는 먼저 들어간 번역이 이긴다). 화면별 세트 사전으로도 따로 둔다.
+                for (h in heavyDicts.sortedBy { if (it.startsWith("q_")) 0 else 1 }) com.gwahakbot.app.ui.L.addSet(h.removeSuffix(".json"), rdAsset("data/$activeLang/dict/$h"))
             }.apply { priority = Thread.NORM_PRIORITY - 1; start() }
         }
         val repo = GameDataRepository(activeLang) { lang, path ->

@@ -51,6 +51,28 @@ object L {
         active = ex.isNotEmpty() || tp.isNotEmpty()
     }
 
+    // 세트별 사전(q_E34, dex_animal …). 같은 한글 낱말이라도 화면마다 뜻이 다를 수 있어서
+    // (예: 염소 = 동물 goat / 화학 chlorine, 배 = 과일 / 배(ship) / 배(belly)) 지금 화면의 세트를 먼저 찾는다.
+    private val sets = ConcurrentHashMap<String, Map<String, String>>()
+    @Volatile private var scopeList: List<String> = emptyList()
+
+    /** 지금 화면이 쓰는 세트 이름들(앞쪽이 먼저). 화면을 떠날 때 비운다. */
+    var scopes: List<String>
+        get() = scopeList
+        set(v) { scopeList = v }
+
+    /** 큰 사전 하나를 세트 이름과 함께 더한다(전체 사전에도 합친다). */
+    fun addSet(name: String, jsonText: String?) {
+        if (jsonText.isNullOrBlank()) return
+        try {
+            val obj = Json.parseToJsonElement(jsonText.trimStart('﻿')).jsonObject
+            val m = HashMap<String, String>(obj.size)
+            for ((k, v) in obj) { val o = v.jsonPrimitive.content; if (o.isNotEmpty() && !placeholder.containsMatchIn(k)) m[k] = o }
+            sets[name] = m
+        } catch (e: Exception) { }
+        addAll(listOf(jsonText))
+    }
+
     /** 이미 불러온 사전에 큰 사전(문제·도감 등)을 뒤늦게 더한다. 백그라운드 스레드에서 불러도 된다. 기존 항목이 우선한다. */
     @Synchronized
     fun addAll(jsonTexts: List<String?>) {
@@ -97,13 +119,16 @@ object L {
     /** 한글 원문을 현재 언어로 바꾼다. 사전에 없으면 원문 그대로. */
     fun t(s: String): String {
         if (!active || s.isEmpty() || !hasHangul(s)) return s
-        cache[s]?.let { return it }
+        val sc = scopeList
+        val key = if (sc.isEmpty()) s else sc.joinToString(",") + "\u0001" + s
+        cache[key]?.let { return it }
         val r = translate(s, 0)
-        if (cache.size < 8000) cache[s] = r
+        if (cache.size < 8000) cache[key] = r
         return r
     }
 
     private fun lookup(s: String, depth: Int): String? {
+        for (name in scopeList) sets[name]?.get(s)?.let { return it }
         exact[s]?.let { return it }
         for (tpl in templates) {
             val m = tpl.regex.matchEntire(s) ?: continue

@@ -89,6 +89,9 @@ private fun rememberCredit(key: String): String {
 /** 우주 도감: 태양계·별과 은하·우주 탐사 카드(NASA 사진)와 별자리 카드(그림). */
 @Composable
 fun SpaceScreen() {
+    // 번역: 우주 카드 사전을 먼저 찾는다.
+    com.gwahakbot.app.ui.L.scopes = listOf("spacecode", "spacequiz")
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { com.gwahakbot.app.ui.L.scopes = emptyList() } }
     var g1 by remember { mutableStateOf<String?>(null) }
     var showQuiz by remember { mutableStateOf(false) }
     val top = g1

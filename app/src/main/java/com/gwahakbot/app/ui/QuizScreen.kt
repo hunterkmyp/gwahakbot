@@ -124,6 +124,9 @@ fun QuizScreen(
     val current: ShuffledQuestion = remember(stageKey, flow.position) {
         shuffleChoices(byId.getValue(flow.currentId))
     }
+    // 번역: 이 문제의 학년 사전(q_E34 등)을 먼저 찾는다. 같은 낱말이 다른 화면에서 다른 뜻으로 번역된 것과 섞이지 않게.
+    L.scopes = listOf("q_" + current.question.chapter.substringBefore('_'))
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { L.scopes = emptyList() } }
     val phaseDone = flow.phaseIndex + if (checked) 1 else 0
     val progress = phaseDone.toFloat() / flow.phaseTotal
     // 다시 풀기에서는 실험 카드를 또 보여 주지 않는다.

@@ -124,6 +124,9 @@ private fun DexImage(file: String, maxPx: Int, modifier: Modifier) {
 // 1단계: 대분류 카드(개·말·소 / 나비·나방…) → 2단계: 소분류(품종·종) 카드. 윗줄 칩은 큰 갈래(포유류·조류…)로 거른다.
 @Composable
 fun DexScreen(key: String) {
+    // 번역: 이 도감의 사전을 먼저 찾는다(예: 도감의 "염소"는 goat, 화학 문제의 "염소"는 chlorine).
+    L.scopes = listOf("dex_$key", "dex_extra", "photos")
+    androidx.compose.runtime.DisposableEffect(key) { onDispose { L.scopes = emptyList() } }
     val context = LocalContext.current
     val data = remember(key) { Dex.load(context, key) }
     var sel by remember(key) { mutableStateOf<String?>(null) }
