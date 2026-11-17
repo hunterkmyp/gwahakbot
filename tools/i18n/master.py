@@ -75,6 +75,12 @@ def sets():
         if name == "qitems":
             for k in data.get("info", {}).keys(): seen.setdefault(k, len(seen))
         res[name] = list(seen)
+    # dex_extra = 도감 서식지·분포(assets/data/dex/extra.tsv 넷째 칸)
+    ex = {}
+    for l in open(A + "data/dex/extra.tsv", encoding="utf-8-sig"):
+        c = l.rstrip("\r\n").split("\t")
+        if len(c) >= 4 and KO.search(c[3]): ex.setdefault(c[3].strip(), 1)
+    res["dex_extra"] = list(ex)
     # ui1 = 1차로 모은 코드 속 글자(data/en/ui_strings.json 의 원문 목록, 고정). ui2/spacecode = 그 뒤에 새로 발견된 코드 글자.
     ui1 = list(json.loads(rd("data/en/ui_strings.json")).keys())
     res["ui1"] = ui1; have = set(ui1)

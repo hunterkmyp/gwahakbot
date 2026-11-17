@@ -211,7 +211,8 @@ fun DexScreen(key: String) {
             if (info != null && info.place.isNotEmpty()) add((if (key == "mineral") "분포: " else if (key == "nature") "어디서: " else "서식지: ") + info.place)
         }
         val tail = if (o.sci.isNotEmpty()) listOf("학명: ${o.sci}") else emptyList()
-        val title = if (info != null && info.en.isNotEmpty()) "${o.name} (${info.en})" else o.name
+        // 한국어 모드: "한글명 (영문명)", 다른 언어 모드: 영문명만(한글 이름을 보이지 않는다).
+        val title = if (info != null && info.en.isNotEmpty()) (if (L.active) info.en else "${o.name} (${info.en})") else o.name
         PhotoDialog(title, listOf(PhotoFile(o.file, "", o.author, o.license)), head + o.lines + tail) { open = null }
     }
 }
