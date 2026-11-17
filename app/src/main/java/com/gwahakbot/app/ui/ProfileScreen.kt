@@ -154,7 +154,7 @@ fun ProfileScreen(
                 onClick = { langExpanded = true },
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text(langNames[currentLanguage] ?: stringResource(R.string.profile_lang_system))
+                androidx.compose.material3.Text(langNames[currentLanguage] ?: stringResource(R.string.profile_lang_system))
             }
             androidx.compose.material3.DropdownMenu(
                 expanded = langExpanded,
@@ -163,7 +163,8 @@ fun ProfileScreen(
             ) {
                 langNames.forEach { (code, name) ->
                     androidx.compose.material3.DropdownMenuItem(
-                        text = { Text(name) },
+                        // 언어 이름은 번역하지 않고 그 나라 글자로 보여 준다(잘못 바꾼 사람도 찾을 수 있게).
+                        text = { androidx.compose.material3.Text(name) },
                         onClick = {
                             langExpanded = false
                             if (code != currentLanguage) onChangeLanguage(code)
