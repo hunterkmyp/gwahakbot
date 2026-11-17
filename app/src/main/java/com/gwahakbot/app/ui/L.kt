@@ -109,13 +109,25 @@ object L {
             val m = tpl.regex.matchEntire(s) ?: continue
             // 글자가 거의 없는 틀("{0}도", "{0}개")은 숫자 같은 값에만 맞춘다. 낱말 끝과 헷갈리지 않게.
             if (tpl.weight <= 2 && m.groupValues.drop(1).any { hasHangul(it) }) continue
-            return placeholder.replace(tpl.out) { ph ->
+            return fixPlural(placeholder.replace(tpl.out) { ph ->
                 val i = ph.groupValues[1].toInt() + 1
                 if (i < m.groupValues.size) translate(m.groupValues[i], depth + 1) else ""
-            }
+            })
         }
         return null
     }
+
+    // 영어 틀에 숫자 1이 들어가면 "1 cookies" 가 되므로 단수로 고친다(자주 쓰는 낱말만).
+    private val singular = mapOf(
+        "cookies" to "cookie", "items" to "item", "days" to "day", "study days" to "study day", "questions" to "question",
+        "experiments" to "experiment", "layers" to "layer", "batteries" to "battery", "weights" to "weight", "seeds" to "seed",
+        "coil turns" to "coil turn", "clips" to "clip", "types" to "type", "kinds" to "kind", "times" to "time",
+        "seconds" to "second", "minutes" to "minute", "hours" to "hour", "spoonfuls" to "spoonful", "stages" to "stage",
+        "varieties" to "variety", "friends" to "friend", "points" to "point", "stages finished" to "stage finished"
+    )
+    private val pluralAfterOne = Regex("(?<![\\d.,])1 (" + singular.keys.sortedByDescending { it.length }.joinToString("|") { Regex.escape(it) } + ")\\b")
+    private fun fixPlural(s: String): String =
+        if (!s.contains("1 ")) s else pluralAfterOne.replace(s) { "1 " + singular.getValue(it.groupValues[1]) }
 
     private fun translate(s: String, depth: Int): String {
         if (!hasHangul(s)) return s

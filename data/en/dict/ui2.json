@@ -1,7 +1,7 @@
 {
  "📅 오늘": "📅 Today",
  "✅ 지금 쓰고 있어요": "✅ Using it now",
- "🍪 {0}쿠키로 살까요?": "🍪 Buy with {0} cookie?",
+ "🍪 {0}쿠키로 살까요?": "🍪 Buy for {0} cookies?",
  "🍪 +1 발도장!": "🍪 +1 paw print!",
  "✅ 이미 가지고 있어요": "✅ Already have it",
  "(따뜻한 물)": "(Warm water)",
@@ -63,7 +63,7 @@
  "광물": "Mineral",
  "🐾 {0}의 여러 종류 ({1})": "🐾 Various types of {0} ({1})",
  "복습 시간!": "Review time!",
- "전에 헷갈렸던 문제 {0}개를 다시 만나요": "Meet {0} questions you got confused about before again",
+ "전에 헷갈렸던 문제 {0}개를 다시 만나요": "Let us review {0} questions you found tricky before",
  "복습 시작": "Start review",
  "쉬어 가기": "Take a break",
  "쉬어도 괜찮아요. 오늘은 다시 묻지 않을게요.": "It is okay to rest. I won't ask again today.",
