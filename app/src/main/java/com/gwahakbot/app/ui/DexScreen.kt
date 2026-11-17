@@ -172,13 +172,13 @@ fun DexScreen(key: String) {
             val all = remember(key, sel) { data.entries.filter { it.g1 == sel } }
             val subs = remember(key, sel) { all.map { it.g2 }.filter { it.isNotEmpty() }.distinct() }
             androidx.compose.material3.TextButton(onClick = { sel = null; sub = null }) { EmojiText("← 도감 목록", fontWeight = FontWeight.Bold) }
-            Text("$sel ${all.size}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text("${L.t(sel ?: "")} ${all.size}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             if (subs.size > 1) {
                 Spacer(Modifier.height(6.dp))
                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     FilterChip(selected = sub == null, onClick = { sub = null }, label = { Text("모두 ${all.size}") })
                     subs.forEach { s ->
-                        FilterChip(selected = sub == s, onClick = { sub = s }, label = { Text("$s ${all.count { it.g2 == s }}") })
+                        FilterChip(selected = sub == s, onClick = { sub = s }, label = { Text("${L.t(s)} ${all.count { it.g2 == s }}") })
                     }
                 }
             }
