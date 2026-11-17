@@ -146,6 +146,8 @@ object L {
                 lookup(s.substring(0, s.length - p.length), depth)?.let { return it }
             }
         }
+        // "열정 · 의욕 · 따뜻함" 처럼 가운뎃점으로 이은 목록은 하나씩 번역한다.
+        if (s.contains(" · ")) return s.split(" · ").joinToString(" · ") { translate(it, depth + 1) }
         // "제목: 내용" 모양으로 이어 붙인 글자는 앞뒤를 따로 찾는다. 앞 열쇠는 "제목: "(콜론+공백 포함)과 "제목" 둘 다 본다.
         val ci = s.indexOf(": ")
         if (ci > 0 && ci < s.length - 2) {

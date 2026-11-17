@@ -281,7 +281,7 @@ private fun ExperimentRow(label: String, tint: Color, done: Boolean, onClick: ()
                 painter = androidx.compose.ui.res.painterResource(
                     if (done) com.gwahakbot.app.R.drawable.ic_mark_correct else com.gwahakbot.app.R.drawable.ic_nav_play
                 ),
-                contentDescription = if (done) "완료" else "시작",
+                contentDescription = com.gwahakbot.app.ui.L.t(if (done) "완료" else "시작"),
                 modifier = Modifier.size(28.dp)
             )
         }

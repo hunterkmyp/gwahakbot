@@ -124,7 +124,7 @@ fun ChoiceCard(
                 }
             }
             if (checked) {
-                Image(painterResource(com.gwahakbot.app.R.drawable.ic_mark_correct), "가짐", Modifier.size(28.dp))
+                Image(painterResource(com.gwahakbot.app.R.drawable.ic_mark_correct), L.t("가짐"), Modifier.size(28.dp))
             } else if (price != null) {
                 StatPill(com.gwahakbot.app.R.drawable.ic_stat_cookie, "$price")
             }
@@ -164,6 +164,8 @@ fun IconText(
     maxLines: Int = Int.MAX_VALUE,
     textAlign: androidx.compose.ui.text.style.TextAlign? = null
 ) {
+    @Suppress("NAME_SHADOWING")
+    val text = L.t(text) // 번역 모드에서는 글자를 먼저 번역한다([cookie] 같은 그림 표시는 그대로 남는다).
     val base = if (fontSize != TextUnit.Unspecified) fontSize else if (style.fontSize != TextUnit.Unspecified) style.fontSize else 16.sp
     val box = base * 1.3f
     val used = LinkedHashMap<String, Int>()

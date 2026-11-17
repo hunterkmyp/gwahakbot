@@ -163,8 +163,12 @@ fun DexScreen(key: String) {
                     ) {
                         DexImage(list[0].file, 300, Modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(8.dp)))
                         Spacer(Modifier.height(4.dp))
-                        Text(g, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, maxLines = 1)
-                        if (list.size > 1) Text("${list.size}가지", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
+                        // 영어 이름은 길어서 두 줄까지 보여 준다(한국어는 거의 한 줄).
+                        Text(g, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, maxLines = 2,
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                        // "12가지" 같은 낱말이 문제 사전에 "12"로 들어 있어 틀("{0}가지")로 직접 번역한다.
+                        if (list.size > 1) Text(L.t("{0}가지").replace("{0}", list.size.toString()), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
                     }
                 }
             }

@@ -17,7 +17,8 @@ class Speaker(context: Context) {
     init {
         tts = TextToSpeech(context.applicationContext) { status ->
             if (status == TextToSpeech.SUCCESS) {
-                val result = tts?.setLanguage(Locale.KOREAN)
+                // 영어 등 번역 모드에서는 영어 음성으로 읽는다(글자도 번역해서 넘긴다).
+                val result = tts?.setLanguage(if (L.active) Locale.US else Locale.KOREAN)
                 isReady = result != null &&
                     result != TextToSpeech.LANG_MISSING_DATA &&
                     result != TextToSpeech.LANG_NOT_SUPPORTED
@@ -31,7 +32,7 @@ class Speaker(context: Context) {
         if (!isReady || engine == null) return false
         engine.setPitch(pitch)
         engine.setSpeechRate(speed)
-        engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, "gwahakbot_question")
+        engine.speak(L.t(text), TextToSpeech.QUEUE_FLUSH, null, "gwahakbot_question")
         return true
     }
 
