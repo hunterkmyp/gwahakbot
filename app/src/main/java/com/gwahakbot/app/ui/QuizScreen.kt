@@ -130,7 +130,9 @@ fun QuizScreen(
     val phaseDone = flow.phaseIndex + if (checked) 1 else 0
     val progress = phaseDone.toFloat() / flow.phaseTotal
     // 다시 풀기에서는 실험 카드를 또 보여 주지 않는다.
-    val onCardPage = hasExperimentCard(current.question) && !cardDone && !flow.inRetry
+    // 사용자 의견: 실험 카드 단계가 직관적이지 않아 문제만 이어서 풀게 한다(카드 단계 끔). 다시 켜려면 true.
+    val showCardPage = false
+    val onCardPage = showCardPage && hasExperimentCard(current.question) && !cardDone && !flow.inRetry
     // 마스코트 목소리: 모든 학년에서 읽어 주기 버튼을 보여 준다.
     val canRead = true
 
@@ -142,7 +144,7 @@ fun QuizScreen(
     }
 
     // 처음 '어른과 함께' 카드를 볼 때 보호자 안내를 한 번만 띄운다.
-    if (onCardPage && needsAdult(current.question) && !adultNoticeSeen && !noticeDismissed) {
+    if ((onCardPage || !showCardPage) && needsAdult(current.question) && !adultNoticeSeen && !noticeDismissed) {
         AlertDialog(
             onDismissRequest = {},
             title = { Text(stringResource(R.string.quiz_adult_notice_title)) },
@@ -253,24 +255,56 @@ fun QuizScreen(
                         SmallReadButton(stringResource(R.string.quiz_read_with_choices)) { speak(readAloudText(current, withChoices = true, context = context)) }
                     }
                 }
+                // 단계별 힌트: 미리 써 둔 힌트(없으면 기본 한 줄) → 답이 아닌 보기를 하나씩 지운다(보기 2개가 남을 때까지).
+                val wrongOrder = remember(current) { current.choices.indices.filter { it != current.correctIndex }.shuffled() }
+                val written = current.question.hints.ifEmpty { listOf("문제를 천천히 다시 읽어 봐요. 무엇을 묻는지 찾아봐요!") }
+                val eliminateMax = (current.choices.size - 2).coerceAtLeast(0)
+                val hintTotal = written.size + eliminateMax
+                var hintLevel by remember(stageKey, flow.position) { mutableStateOf(0) }
+                val removed = wrongOrder.take((hintLevel - written.size).coerceIn(0, eliminateMax)).toSet()
+                if (!checked && hintLevel > 0) {
+                    Spacer(Modifier.height(10.dp))
+                    val lines = buildList {
+                        written.take(hintLevel).forEach { add(it) }
+                        removed.forEach { add("\"${current.choices[it]}\"은(는) 답이 아니에요.") }
+                    }
+                    Column(
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp))
+                            .background(if (darkTheme) Color(0xFF3A3215) else Color(0xFFFFF6D6)).padding(12.dp)
+                    ) {
+                        Text("💡 $mascotName", fontWeight = FontWeight.Bold, fontSize = 15.sp, color = if (darkTheme) Color(0xFFFFE082) else Color(0xFF7A5200))
+                        lines.forEach { Text(it, fontSize = 18.sp, lineHeight = 26.sp, color = if (darkTheme) Color(0xFFFFF8E1) else Color(0xFF3E2C00)) }
+                    }
+                }
+                if (!checked && hintLevel < hintTotal) {
+                    Spacer(Modifier.height(8.dp))
+                    androidx.compose.material3.OutlinedButton(onClick = {
+                        hintLevel += 1
+                        val nowRemoved = wrongOrder.take((hintLevel - written.size).coerceIn(0, eliminateMax))
+                        if (selected?.let { it in nowRemoved } == true) selected = null
+                    }) { Text(if (hintLevel == 0) "💡 힌트" else "💡 힌트 더 보기") }
+                }
                 Spacer(Modifier.height(16.dp))
 
                 current.choices.forEachIndexed { i, text ->
-                    ChoiceRow(
-                        index = i,
-                        text = text,
-                        isSelected = selected == i,
-                        checked = checked,
-                        isCorrectChoice = i == current.correctIndex,
-                        onClick = { if (!checked) selected = i }
-                    )
+                    val gone = !checked && i in removed
+                    androidx.compose.foundation.layout.Box(Modifier.then(if (gone) Modifier.alpha(0.3f) else Modifier)) {
+                        ChoiceRow(
+                            index = i,
+                            text = text,
+                            isSelected = selected == i,
+                            checked = checked,
+                            isCorrectChoice = i == current.correctIndex,
+                            onClick = { if (!checked && !gone) selected = i }
+                        )
+                    }
                     Spacer(Modifier.height(10.dp))
                 }
             }
         }
 
-        // 본문 아래 고정 버튼 줄: 실험(항상), 실사·실제 사진(정답 확인 뒤). 색을 달리해 눈에 띄게 한다.
-        if (!onCardPage && (simSpec != null || (checked && (realPhotos.isNotEmpty() || spaceKey != null)))) {
+        // 실험은 문제 흐름을 끊지 않도록 정답 확인 뒤에만 '더 해 보기'로 보여 준다.
+        if (!onCardPage && checked && (simSpec != null || realPhotos.isNotEmpty() || spaceKey != null)) {
             Spacer(Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                 if (simSpec != null) ActionButton(stringResource(R.string.quiz_do_experiment), Color(0xFF00897B), R.drawable.ic_btn_experiment) { showSim = true }

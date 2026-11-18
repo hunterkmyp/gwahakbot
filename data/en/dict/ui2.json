@@ -91,5 +91,9 @@
  "지금 1등이에요!": "You are number one right now!",
  "바로 위 친구까지 쿠키 {0}개": "{0} more cookies to catch the friend just above",
  "나 ★": "Me ★",
- "쿠키 {0}개": "cookie {0}"
+ "쿠키 {0}개": "cookie {0}",
+ "💡 힌트": "💡 Hint",
+ "💡 힌트 더 보기": "💡 More hints",
+ "문제를 천천히 다시 읽어 봐요. 무엇을 묻는지 찾아봐요!": "Read the question again slowly. Find out what it is asking!",
+ "\"{0}\"은(는) 답이 아니에요.": "\"{0}\" is not the answer."
 }

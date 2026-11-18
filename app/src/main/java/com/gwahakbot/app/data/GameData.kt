@@ -31,7 +31,9 @@ data class Question(
     val kind: String,
     val method: Method? = null,
     @SerialName("same_as") val sameAs: String? = null,
-    @SerialName("review_note") val reviewNote: String? = null
+    @SerialName("review_note") val reviewNote: String? = null,
+    // 단계별 힌트(미리 써 둔 것, 앞에서부터 하나씩 보여 준다). 없으면 기본 힌트와 '답 아닌 보기 지우기'만 쓴다.
+    val hints: List<String> = emptyList()
 )
 
 @Serializable

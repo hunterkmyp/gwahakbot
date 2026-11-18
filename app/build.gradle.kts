@@ -21,12 +21,12 @@ layout.buildDirectory.set(file("D:/gwahak_build/app"))
 
 android {
     namespace = "com.gwahakbot.app"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.gwahakbot.app"
         minSdk = 26
-        targetSdk = 35
+        targetSdk = 36
         versionCode = 1
         versionName = "0.1.0"
     }
