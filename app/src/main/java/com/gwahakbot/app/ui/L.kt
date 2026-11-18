@@ -148,7 +148,7 @@ object L {
         "experiments" to "experiment", "layers" to "layer", "batteries" to "battery", "weights" to "weight", "seeds" to "seed",
         "coil turns" to "coil turn", "clips" to "clip", "types" to "type", "kinds" to "kind", "times" to "time",
         "seconds" to "second", "minutes" to "minute", "hours" to "hour", "spoonfuls" to "spoonful", "stages" to "stage",
-        "varieties" to "variety", "friends" to "friend", "points" to "point", "stages finished" to "stage finished"
+        "varieties" to "variety", "friends" to "friend", "points" to "point", "stages finished" to "stage finished", "more cookies" to "more cookie"
     )
     private val pluralAfterOne = Regex("(?<![\\d.,])1 (" + singular.keys.sortedByDescending { it.length }.joinToString("|") { Regex.escape(it) } + ")\\b")
     private fun fixPlural(s: String): String =
