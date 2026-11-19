@@ -300,20 +300,19 @@ fun QuizScreen(
                     }
                     Spacer(Modifier.height(10.dp))
                 }
+            // 실험은 문제 흐름을 끊지 않도록 정답 확인 뒤에만 '더 해 보기'로 보여 준다.
+            if (!onCardPage && checked && (simSpec != null || realPhotos.isNotEmpty() || spaceKey != null)) {
+                Spacer(Modifier.height(8.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                    if (simSpec != null) ActionButton(stringResource(R.string.quiz_do_experiment), Color(0xFF00897B), R.drawable.ic_btn_experiment) { showSim = true }
+                    if (checked && realPhotos.isNotEmpty()) ActionButton(stringResource(R.string.quiz_view_real_photo), Color(0xFF1E63C6), R.drawable.ic_btn_photo) { showReal = true }
+                    if (checked && spaceKey != null) ActionButton(stringResource(R.string.quiz_view_actual_photo), Color(0xFFD9541E), R.drawable.ic_subject_space) { showPhoto = true }
+                }
+                if (showSim && simSpec != null) ExperimentDialog(spec = simSpec, onDismiss = { showSim = false })
+                if (showReal) PhotoDialog(stringResource(R.string.quiz_actual_photo_title), realPhotos) { showReal = false }
+                if (showPhoto && spaceKey != null) SpaceCardDialog(key = spaceKey, onDismiss = { showPhoto = false })
             }
-        }
-
-        // 실험은 문제 흐름을 끊지 않도록 정답 확인 뒤에만 '더 해 보기'로 보여 준다.
-        if (!onCardPage && checked && (simSpec != null || realPhotos.isNotEmpty() || spaceKey != null)) {
-            Spacer(Modifier.height(8.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                if (simSpec != null) ActionButton(stringResource(R.string.quiz_do_experiment), Color(0xFF00897B), R.drawable.ic_btn_experiment) { showSim = true }
-                if (checked && realPhotos.isNotEmpty()) ActionButton(stringResource(R.string.quiz_view_real_photo), Color(0xFF1E63C6), R.drawable.ic_btn_photo) { showReal = true }
-                if (checked && spaceKey != null) ActionButton(stringResource(R.string.quiz_view_actual_photo), Color(0xFFD9541E), R.drawable.ic_subject_space) { showPhoto = true }
             }
-            if (showSim && simSpec != null) ExperimentDialog(spec = simSpec, onDismiss = { showSim = false })
-            if (showReal) PhotoDialog(stringResource(R.string.quiz_actual_photo_title), realPhotos) { showReal = false }
-            if (showPhoto && spaceKey != null) SpaceCardDialog(key = spaceKey, onDismiss = { showPhoto = false })
         }
 
         Spacer(Modifier.height(12.dp))
