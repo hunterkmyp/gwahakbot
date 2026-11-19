@@ -6,6 +6,7 @@ import java.net.HttpURLConnection
 import java.net.URL
 import java.net.URLEncoder
 import java.util.Date
+import java.util.Properties
 import javax.imageio.ImageIO
 
 plugins {
@@ -19,6 +20,12 @@ plugins {
 // 'Unable to delete directory'가 반복되는 것을 피하기 위해서다. 소스 코드와 데이터는 그대로 프로젝트 안에 있다.
 layout.buildDirectory.set(file("D:/gwahak_build/app"))
 
+// 출시용 서명: 키와 비밀번호는 저장소 밖(D:/Data/Bot/Gwahak2/keys/keystore.properties)에 둔다.
+// 파일이 없으면 release 빌드는 서명 없이 만들어진다(디버그 빌드에는 영향 없음).
+val keyPropsFile = File("D:/Data/Bot/Gwahak2/keys/keystore.properties")
+val keyProps = Properties()
+if (keyPropsFile.exists()) keyPropsFile.inputStream().use { keyProps.load(it) }
+
 android {
     namespace = "com.gwahakbot.app"
     compileSdk = 36
@@ -29,6 +36,23 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "0.1.0"
+    }
+
+    signingConfigs {
+        if (keyProps.getProperty("storeFile") != null) {
+            create("release") {
+                storeFile = file(keyProps.getProperty("storeFile"))
+                storePassword = keyProps.getProperty("storePassword")
+                keyAlias = keyProps.getProperty("keyAlias")
+                keyPassword = keyProps.getProperty("keyPassword")
+            }
+        }
+    }
+    buildTypes {
+        getByName("release") {
+            isMinifyEnabled = false
+            signingConfigs.findByName("release")?.let { signingConfig = it }
+        }
     }
 
     buildFeatures {

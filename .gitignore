@@ -13,3 +13,7 @@ _sheets/
 # copyGameData 가 빌드 때 data/en/dict 에서 복사하는 사본
 app/src/main/assets/data/en/dict/
 t5_review.jpg
+
+# 출시 서명 키(저장소에 절대 올리지 않음)
+*.jks
+keystore.properties
