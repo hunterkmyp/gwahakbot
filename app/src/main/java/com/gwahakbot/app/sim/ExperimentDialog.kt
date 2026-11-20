@@ -109,8 +109,8 @@ fun ExperimentDialog(spec: SimSpec, onDismiss: () -> Unit) {
                         val p = picked ?: -1
                         if (p >= 0) {
                             Text(
-                                if (p == prediction.correctIndex) androidx.compose.ui.res.stringResource(com.gwahakbot.app.R.string.exp_predict_result_correct, prediction.options[p])
-                                else androidx.compose.ui.res.stringResource(com.gwahakbot.app.R.string.exp_predict_result_incorrect, prediction.options[p]),
+                                if (p == prediction.correctIndex) androidx.compose.ui.res.stringResource(com.gwahakbot.app.R.string.exp_predict_result_correct, com.gwahakbot.app.ui.L.t(prediction.options[p]))
+                                else androidx.compose.ui.res.stringResource(com.gwahakbot.app.R.string.exp_predict_result_incorrect, com.gwahakbot.app.ui.L.t(prediction.options[p])),
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.Bold,
                             )
