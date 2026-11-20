@@ -122,7 +122,7 @@ fun QuizScreen(
 
     // 문제를 낼 때마다 보기를 새로 섞는다(다시 풀기에서도 다시 섞는다).
     val current: ShuffledQuestion = remember(stageKey, flow.position) {
-        shuffleChoices(byId.getValue(flow.currentId))
+        com.gwahakbot.app.data.AnswerPositions.shuffle(byId.getValue(flow.currentId))
     }
     // 번역: 이 문제의 학년 사전(q_E34 등)을 먼저 찾는다. 같은 낱말이 다른 화면에서 다른 뜻으로 번역된 것과 섞이지 않게.
     L.scopes = listOf("q_" + current.question.chapter.substringBefore('_'))

@@ -22,3 +22,25 @@ fun shuffleChoices(question: Question, random: Random = Random()): ShuffledQuest
     order.shuffle(random)
     return ShuffledQuestion(question, order)
 }
+
+// 정답 위치가 같은 번호로 3번 넘게 이어지지 않게 한다(순수 무작위라도 아이들이 "또 2번"이라고 느끼지 않도록).
+// 최근 두 문제의 정답 위치가 같으면, 이번에는 그 위치를 피해서 섞는다.
+object AnswerPositions {
+    private val recent = ArrayDeque<Int>()
+    fun reset() = recent.clear()
+    fun shuffle(question: Question, random: Random = Random()): ShuffledQuestion {
+        val avoid = if (recent.size >= 2 && recent[0] == recent[1]) recent[0] else -1
+        var q = shuffleChoices(question, random)
+        if (q.correctIndex == avoid && question.choices.size > 1) {
+            // 정답을 피해야 할 자리에서 다른 아무 자리와 맞바꾼다.
+            val order = q.order.toMutableList()
+            var other = random.nextInt(order.size - 1)
+            if (other >= avoid) other++
+            order[avoid] = order[other].also { order[other] = order[avoid] }
+            q = ShuffledQuestion(question, order)
+        }
+        recent.addFirst(q.correctIndex)
+        while (recent.size > 2) recent.removeLast()
+        return q
+    }
+}
