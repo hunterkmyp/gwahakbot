@@ -31,7 +31,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.gwahakbot.app"
+        applicationId = "com.labbean.app"
         minSdk = 26
         targetSdk = 36
         versionCode = 1
