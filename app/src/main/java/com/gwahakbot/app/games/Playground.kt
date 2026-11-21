@@ -67,7 +67,7 @@ import kotlinx.coroutines.withContext
 // 놀이터: 머리를 쓰는 짧은 게임 3가지 (서식지 찾기, 먹이사슬 잇기, 도감 짝 맞추기).
 // 실험실 화면의 버튼으로 연다. 쿠키는 쓰지도 주지도 않는다(문제 풀기가 중심).
 
-private enum class Game { BLOCKS, HABITAT, CHAIN, MEMORY }
+private enum class Game { BLOCKS, HABITAT, MEMORY }
 
 /** 게임 한 판에 드는 쿠키. */
 const val GAME_COST = 10
@@ -96,12 +96,11 @@ fun PlaygroundScreen(onClose: () -> Unit) {
                 null -> PlaygroundMenu(
                     balance = balance,
                     // 동물 블록은 난이도를 고를 때 낸다. 나머지는 들어갈 때 낸다.
-                    onPick = { g -> if (g == Game.CHAIN) pay(g.name) { game = g } else game = g },
+                    onPick = { g -> game = g }, // 쿠키는 각 게임에서 난이도를 고를 때 낸다
                     onClose = onClose,
                 )
                 Game.BLOCKS -> AnimalBlocksGame(onExit = { game = null }, pay = { ok -> pay("BLOCKS", ok) })
                 Game.HABITAT -> HabitatGame(onExit = { game = null }, pay = { ok -> pay("HABITAT", ok) })
-                Game.CHAIN -> FoodChainGame(onExit = { game = null }, pay = { ok -> pay("CHAIN", ok) })
                 Game.MEMORY -> MemoryGame(onExit = { game = null }, pay = { ok -> pay("MEMORY", ok) })
             }
             if (noCookie) {
@@ -130,7 +129,6 @@ private fun PlaygroundMenu(balance: Int, onPick: (Game) -> Unit, onClose: () -> 
         )
         MenuCard("🐾", L.t("동물 블록"), L.t("같은 동물 3마리를 붙여서 없애요"), Color(0xFF7B4FD0)) { onPick(Game.BLOCKS) }
         MenuCard("🌍", L.t("서식지 찾기"), L.t("떨어지는 동물을 사는 곳에 넣어 줘요"), Color(0xFF1E88E5)) { onPick(Game.HABITAT) }
-        MenuCard("🦊", L.t("먹이사슬 잇기"), L.t("먹히는 쪽부터 먹는 쪽까지 차례로 눌러요"), Color(0xFF43A047)) { onPick(Game.CHAIN) }
         MenuCard("🃏", L.t("도감 짝 맞추기"), L.t("사진과 이름 카드의 짝을 찾아요"), Color(0xFFF4511E)) { onPick(Game.MEMORY) }
         Spacer(Modifier.height(4.dp))
         OutlinedButton(onClick = onClose, modifier = Modifier.fillMaxWidth()) { Text(L.t("닫기")) }
@@ -361,83 +359,6 @@ private fun Habitat.color(): Color = when (this) {
     Habitat.WATER -> Color(0xFF00897B)
     Habitat.FOREST -> Color(0xFF2E7D32)
     Habitat.SAVANNA -> Color(0xFFC58A00)
-}
-
-// ───────────── 2. 먹이사슬 잇기 ─────────────
-// 섞인 카드를 먹히는 쪽부터 먹는 쪽 순서로 누른다. 틀리면 그 카드가 흔들리고(빨갛게) 다시 고른다.
-// 한 판 5문제.
-
-private const val CHAIN_ROUND = 5
-
-@Composable
-private fun FoodChainGame(onExit: () -> Unit, pay: (onPaid: () -> Unit) -> Unit) {
-    val context = LocalContext.current
-    var seed by remember { mutableIntStateOf(0) }
-    val chains = remember(seed) { GameDex.foodChains(context).shuffled().take(CHAIN_ROUND) }
-    var index by remember(seed) { mutableIntStateOf(0) }
-    var mistakes by remember(seed) { mutableIntStateOf(0) }
-    val over = index >= chains.size
-
-    Column(Modifier.fillMaxSize()) {
-        GameHeader(L.t("먹이사슬 잇기"), "${(index + 1).coerceAtMost(chains.size)} / ${chains.size}", onExit)
-        if (over) {
-            ResultPanel(
-                L.t("먹이사슬을 모두 이었어요!"),
-                L.t("틀린 횟수") + " " + mistakes,
-                onAgain = { pay { seed++ } }, onExit = onExit,
-            )
-            return@Column
-        }
-        val chain = chains[index]
-        val shuffled = remember(seed, index) { chain.shuffled() }
-        val picked = remember(seed, index) { mutableStateListOf<Creature>() }
-        var wrong by remember(seed, index) { mutableStateOf<String?>(null) }
-        val done = picked.size == chain.size
-
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text(L.t("먹히는 쪽부터 차례로 눌러 보세요."), style = MaterialTheme.typography.titleMedium)
-            // 이어진 사슬
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                chain.indices.forEach { i ->
-                    val c = picked.getOrNull(i)
-                    Box(
-                        Modifier.weight(1f).aspectRatio(0.8f).clip(RoundedCornerShape(12.dp))
-                            .border(2.dp, Color(0xFF5B8DEF), RoundedCornerShape(12.dp)),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        if (c != null) PhotoCard(c, Modifier.fillMaxSize()) else Text("?", fontSize = 28.sp, color = Color(0xFF5B8DEF))
-                    }
-                    if (i < chain.size - 1) Text(" → ", fontWeight = FontWeight.Bold)
-                }
-            }
-            if (done) {
-                Text(
-                    L.t("잘했어요!") + " " + chain.joinToString(" → ") { L.t(it.name) },
-                    style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = Color(0xFF2E7D32),
-                )
-                Text(L.t("화살표는 '먹힌다 → 먹는다'를 뜻해요. 에너지가 이 방향으로 옮겨 가요."), style = MaterialTheme.typography.bodyMedium)
-                Button(onClick = { index++ }, modifier = Modifier.fillMaxWidth().height(52.dp)) { Text(L.t("다음"), fontSize = 18.sp) }
-            } else {
-                wrong?.let { Text(it, color = Color(0xFFE53935), fontWeight = FontWeight.Bold) }
-                // 고를 카드
-                val left = shuffled.filter { it !in picked }
-                left.chunked(2).forEach { row ->
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        row.forEach { c ->
-                            PhotoCard(
-                                c,
-                                Modifier.weight(1f).clickable {
-                                    if (c == chain[picked.size]) { picked.add(c); wrong = null }
-                                    else { mistakes++; wrong = L.t(c.name) + L.t("은(는) 아직 차례가 아니에요. 누가 먼저 먹힐까요?") }
-                                },
-                            )
-                        }
-                        if (row.size == 1) Spacer(Modifier.weight(1f))
-                    }
-                }
-            }
-        }
-    }
 }
 
 // ───────────── 3. 도감 짝 맞추기 ─────────────
