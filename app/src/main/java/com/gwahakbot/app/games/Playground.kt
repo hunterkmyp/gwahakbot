@@ -105,7 +105,8 @@ fun PlaygroundScreen(onClose: () -> Unit) {
     // 대화창은 상태 표시줄 아래에서 시작하지만 아래쪽은 시스템 버튼 막대 뒤까지 내려가므로 아래만 띄운다.
     Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = true)) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-          Box(Modifier.fillMaxSize().padding(bottom = bottomPad + 8.dp)) {
+          // S23 실제 플레이에서 0.5cm쯤 겹쳐서 그만큼(약 32dp) 더 올렸다.
+          Box(Modifier.fillMaxSize().padding(bottom = bottomPad + 40.dp)) {
             BackHandler(enabled = game != null) { game = null }
             when (game) {
                 null -> PlaygroundMenu(
