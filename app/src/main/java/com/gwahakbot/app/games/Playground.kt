@@ -81,16 +81,31 @@ fun PlaygroundScreen(onClose: () -> Unit) {
     var noCookie by remember { mutableStateOf(false) }
     var game by remember { mutableStateOf<Game?>(null) }
     // 한 판 할 때마다 쿠키를 낸다. 모자라면 안내만 띄운다.
+    // 개발용(디버그) 빌드에서는 시험하기 쉽게 쿠키를 내지 않는다. 스토어용 빌드는 늘 낸다.
+    val freeForDev = (context.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
     fun pay(ref: String, onPaid: () -> Unit) {
-        if (balance >= GAME_COST) scope.launch { repo.spendCookies(GAME_COST, reason = "game", ref = ref); onPaid() }
+        if (freeForDev) onPaid()
+        else if (balance >= GAME_COST) scope.launch { repo.spendCookies(GAME_COST, reason = "game", ref = ref); onPaid() }
         else noCookie = true
     }
     // 게임 속 동물 이름은 도감 사전으로 번역한다.
     L.scopes = listOf("dex_animal", "dex_insect", "dex_plant", "dex_extra")
     DisposableEffect(Unit) { onDispose { L.scopes = emptyList() } }
 
+    // 게임 버튼이 아래 시스템 버튼(홈·뒤로) 뒤로 숨지 않게, 앱 화면의 시스템 막대 높이를 재서 그만큼 띄운다.
+    // (대화창 안에서는 막대 높이가 전달되지 않아 바깥 화면에서 미리 잰다.)
+    val outerView = androidx.compose.ui.platform.LocalView.current
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val bars = remember {
+        androidx.core.view.ViewCompat.getRootWindowInsets(outerView)
+            ?.getInsets(androidx.core.view.WindowInsetsCompat.Type.systemBars())
+    }
+    val topPad = with(density) { (bars?.top ?: 0).toDp() }
+    val bottomPad = with(density) { (bars?.bottom ?: 0).toDp() }
+    // 대화창은 상태 표시줄 아래에서 시작하지만 아래쪽은 시스템 버튼 막대 뒤까지 내려가므로 아래만 띄운다.
     Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = true)) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+          Box(Modifier.fillMaxSize().padding(bottom = bottomPad + 8.dp)) {
             BackHandler(enabled = game != null) { game = null }
             when (game) {
                 null -> PlaygroundMenu(
@@ -118,6 +133,7 @@ fun PlaygroundScreen(onClose: () -> Unit) {
                     text = { Text(L.t("게임 한 판에 쿠키가 필요해요. 문제를 풀어서 쿠키를 모아 와요!") + "\n\uD83C\uDF6A " + balance + " / " + GAME_COST) },
                 )
             }
+          }
         }
     }
 }

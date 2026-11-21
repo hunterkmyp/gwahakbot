@@ -49,6 +49,10 @@ android {
         }
     }
     buildTypes {
+        // 개발용 빌드는 패키지 이름을 달리해 Play에서 받은 테스트 버전과 한 폰에 같이 설치된다.
+        getByName("debug") {
+            applicationIdSuffix = ".dev"
+        }
         getByName("release") {
             isMinifyEnabled = false
             signingConfigs.findByName("release")?.let { signingConfig = it }

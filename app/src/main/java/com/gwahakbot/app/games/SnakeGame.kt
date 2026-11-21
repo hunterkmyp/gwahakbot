@@ -122,7 +122,7 @@ fun SnakeGame(onExit: () -> Unit, pay: (onPaid: () -> Unit) -> Unit) {
         }
     }
     val engine = remember(seed) {
-        SnakeEngine(10, 14, lv.wrap).also { e ->
+        SnakeEngine(8, 11, lv.wrap).also { e ->
             e.placeFoods(1, lv.bad, { Random.nextInt(goods.size) }, { Random.nextInt(bads.size) })
         }
     }
