@@ -45,6 +45,12 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.gwahakbot.app.ui.L
+import com.gwahakbot.app.ui.ClayButton
+import com.gwahakbot.app.ui.ClayCard
+import com.gwahakbot.app.ui.ClayListCard
+import com.gwahakbot.app.ui.ClayPalette
+import com.gwahakbot.app.ui.ClayTopBar
+import com.gwahakbot.app.ui.clayColors
 import com.gwahakbot.app.ui.RealPhotos
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -83,39 +89,29 @@ fun AnimalBlocksGame(onExit: () -> Unit, pay: (onPaid: () -> Unit) -> Unit) {
 
 @Composable
 private fun LevelPicker(kinds: List<GameDex.BlockKind>, onPick: (BlockLevel) -> Unit, onExit: () -> Unit) {
-    Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            OutlinedButton(onClick = onExit) { Text(L.t("← 놀이터")) }
-            Spacer(Modifier.width(10.dp))
-            Text(L.t("동물 블록"), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-        }
-        Text(L.t("같은 동물 3마리를 붙이면 사라져요!"), style = MaterialTheme.typography.bodyLarge)
-        // 나오는 동물 소개
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            kinds.forEachIndexed { i, k ->
-                Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.weight(1f)) {
-                    PhotoBlock(k.photos.first(), i, 52.dp)
-                    Text(L.t(k.creature.name), fontSize = 13.sp, textAlign = TextAlign.Center, maxLines = 1)
+    val c = clayColors()
+    Column(Modifier.fillMaxSize()) {
+        ClayTopBar(L.t("동물 블록"), L.t("놀이터"), onExit)
+        Column(
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 4.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(L.t("같은 동물 3마리를 붙이면 사라져요!"), color = c.inkSoft, fontSize = 16.sp)
+            ClayCard(Modifier.fillMaxWidth()) {
+                Row(Modifier.padding(12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    kinds.forEachIndexed { i, k ->
+                        Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.weight(1f)) {
+                            PhotoBlock(k.photos.first(), i, 52.dp)
+                            Text(L.t(k.creature.name), color = c.ink, fontSize = 13.sp, textAlign = TextAlign.Center, maxLines = 1)
+                        }
+                    }
                 }
             }
-        }
-        BlockLevel.entries.forEach { l ->
-            Button(
-                onClick = { onPick(l) },
-                modifier = Modifier.fillMaxWidth().height(84.dp),
-                shape = RoundedCornerShape(18.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = when (l) { BlockLevel.EASY -> Color(0xFF43A047); BlockLevel.NORMAL -> Color(0xFF1E88E5); BlockLevel.HARD -> Color(0xFFE53935) },
-                    contentColor = Color.White,
-                ),
-            ) {
-                Column(Modifier.fillMaxWidth()) {
-                    Text(L.t(l.label) + "  ·  🍪 $GAME_COST", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                    Text(L.t(l.desc), style = MaterialTheme.typography.bodyMedium)
-                }
+            Text(L.t("난이도를 골라요"), color = c.ink, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            val pastels = listOf(ClayPalette.Easy, ClayPalette.Normal, ClayPalette.Hard)
+            val emoji = listOf("\uD83C\uDF31", "\uD83C\uDF3F", "\uD83C\uDF33")
+            BlockLevel.entries.forEachIndexed { i, l ->
+                ClayListCard(emoji[i], L.t(l.label), L.t(l.desc), pastels[i], badge = "\uD83C\uDF6A $GAME_COST") { onPick(l) }
             }
         }
     }
@@ -200,19 +196,18 @@ private fun BlocksBoard(
     Column(Modifier.fillMaxSize()) {
         // 엔진 값은 Compose 상태가 아니므로, tick을 읽어 바뀔 때마다 다시 그린다.
         if (tick < 0) return@Column
-        Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            OutlinedButton(onClick = onExit) { Text(L.t("← 놀이터")) }
-            Spacer(Modifier.width(10.dp))
-            Column(Modifier.weight(1f)) {
-                Text(L.t("동물 블록") + " · " + L.t(level.label), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                Text(L.t("점수") + " ${engine.score}  ·  " + L.t("최고") + " $best", style = MaterialTheme.typography.bodyMedium)
+        val cc = clayColors()
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.weight(1f)) {
+                ClayTopBar(L.t("동물 블록") + " · " + L.t(level.label), L.t("놀이터"), onExit, trailing = engine.score.toString())
             }
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(L.t("다음"), fontSize = 12.sp)
+            Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(end = 12.dp)) {
+                Text(L.t("다음"), color = cc.inkSoft, fontSize = 12.sp)
                 PhotoBlock(photo(engine.next.first.kind, engine.next.first.look), engine.next.first.kind, 30.dp)
                 PhotoBlock(photo(engine.next.second.kind, engine.next.second.look), engine.next.second.kind, 30.dp)
             }
         }
+        Text(L.t("최고") + " $best", color = cc.inkSoft, fontSize = 13.sp, modifier = Modifier.padding(horizontal = 16.dp))
 
         if (engine.gameOver) {
             Column(
@@ -224,8 +219,8 @@ private fun BlocksBoard(
                 Text(L.t("판이 꽉 찼어요!"), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
                 Text(L.t("점수") + " ${engine.score}  ·  " + L.t("지운 블록") + " ${engine.cleared}", style = MaterialTheme.typography.titleMedium)
                 Button(onClick = onAgain, modifier = Modifier.fillMaxWidth().height(56.dp)) { Text(L.t("한 번 더") + "  🍪 $GAME_COST", fontSize = 18.sp) }
-                OutlinedButton(onClick = onLevels, modifier = Modifier.fillMaxWidth()) { Text(L.t("난이도 다시 고르기")) }
-                OutlinedButton(onClick = onExit, modifier = Modifier.fillMaxWidth()) { Text(L.t("놀이터로 돌아가기")) }
+                ClayButton(L.t("난이도 다시 고르기"), onLevels, Modifier.fillMaxWidth(), pastel = ClayPalette.Sky)
+                ClayButton(L.t("놀이터로 돌아가기"), onExit, Modifier.fillMaxWidth(), pastel = ClayPalette.Clay)
             }
             return@Column
         }
@@ -241,8 +236,8 @@ private fun BlocksBoard(
             val p = engine.piece
             val ghost = engine.ghost()
             Column(
-                Modifier.clip(RoundedCornerShape(12.dp)).background(Color(0xFF14213A))
-                    .border(2.dp, Color(0xFF5B8DEF), RoundedCornerShape(12.dp)),
+                Modifier.clip(RoundedCornerShape(20.dp)).background(clayColors().card)
+                    .border(2.dp, clayColors().cardBorder, RoundedCornerShape(20.dp)),
             ) {
                 for (r in 0 until engine.height) {
                     Row {
@@ -257,7 +252,7 @@ private fun BlocksBoard(
                                 when {
                                     i in flash -> Text("✨", fontSize = (cell.value * 0.6f).sp)
                                     kind >= 0 -> PhotoBlock(photo(kind, look), kind, cell - 2.dp)
-                                    isGhost -> Box(Modifier.size(cell - 6.dp).clip(RoundedCornerShape(8.dp)).border(1.dp, Color(0x66FFFFFF), RoundedCornerShape(8.dp)))
+                                    isGhost -> Box(Modifier.size(cell - 6.dp).clip(RoundedCornerShape(8.dp)).border(1.dp, clayColors().inkSoft.copy(alpha = 0.5f), RoundedCornerShape(8.dp)))
                                 }
                             }
                         }
@@ -282,10 +277,7 @@ private fun BlocksBoard(
 
 @Composable
 private fun CtrlButton(label: String, modifier: Modifier, onClick: () -> Unit) {
-    Button(
-        onClick = onClick,
-        modifier = modifier.height(64.dp),
-        shape = RoundedCornerShape(16.dp),
-        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2B4C8C), contentColor = Color.White),
-    ) { Text(label, fontSize = 28.sp, fontWeight = FontWeight.Bold) }
+    ClayButton(label, onClick, modifier, pastel = ClayPalette.Sky, height = 60.dp) {
+        Text(label, color = clayColors().accent(ClayPalette.Sky), fontSize = 28.sp, fontWeight = FontWeight.Bold)
+    }
 }

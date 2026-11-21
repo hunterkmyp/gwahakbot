@@ -59,6 +59,14 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.gwahakbot.app.ui.L
+import com.gwahakbot.app.ui.ClayButton
+import com.gwahakbot.app.ui.ClayCard
+import com.gwahakbot.app.ui.ClayIcon
+import com.gwahakbot.app.ui.ClayListCard
+import com.gwahakbot.app.ui.ClayPalette
+import com.gwahakbot.app.ui.ClayTopBar
+import com.gwahakbot.app.ui.Pastel
+import com.gwahakbot.app.ui.clayColors
 import com.gwahakbot.app.ui.RealPhotos
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -104,7 +112,7 @@ fun PlaygroundScreen(onClose: () -> Unit) {
     val bottomPad = with(density) { (bars?.bottom ?: 0).toDp() }
     // 대화창은 상태 표시줄 아래에서 시작하지만 아래쪽은 시스템 버튼 막대 뒤까지 내려가므로 아래만 띄운다.
     Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = true)) {
-        Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+        Surface(Modifier.fillMaxSize(), color = clayColors().bg) {
           // S23 실제 플레이에서 0.5cm쯤 겹쳐서 그만큼(약 32dp) 더 올렸다.
           Box(Modifier.fillMaxSize().padding(bottom = bottomPad + 40.dp)) {
             BackHandler(enabled = game != null) { game = null }
@@ -141,49 +149,50 @@ fun PlaygroundScreen(onClose: () -> Unit) {
 
 @Composable
 private fun PlaygroundMenu(balance: Int, onPick: (Game) -> Unit, onClose: () -> Unit) {
+    val c = clayColors()
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text(L.t("놀이터"), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-        Text(L.t("머리를 쓰는 짧은 게임이에요. 도감 친구들과 함께 놀아요!"), style = MaterialTheme.typography.bodyLarge)
-        Text(
-            "\uD83C\uDF6A " + L.t("내 쿠키") + " " + balance + "  ·  " + L.t("한 판에") + " " + GAME_COST,
-            style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
-        )
-        MenuCard("🐾", L.t("동물 블록"), L.t("같은 동물 3마리를 붙여서 없애요"), Color(0xFF7B4FD0)) { onPick(Game.BLOCKS) }
-        MenuCard("\uD83D\uDC1B", L.t("곤충만 잡아라"), L.t("구멍에서 나오는 동물 중 정답만 톡! 눌러요"), Color(0xFF6D4C41)) { onPick(Game.WHACK) }
-        MenuCard("\uD83D\uDCA7", L.t("합치기"), L.t("같은 카드를 합쳐 다음 단계를 만들어요"), Color(0xFF0288D1)) { onPick(Game.MERGE) }
-        MenuCard("\uD83D\uDC30", L.t("먹이 찾기"), L.t("동물을 움직여 알맞은 먹이만 먹어요"), Color(0xFF2E7D32)) { onPick(Game.SNAKE) }
-        MenuCard("🌍", L.t("서식지 찾기"), L.t("떨어지는 동물을 사는 곳에 넣어 줘요"), Color(0xFF1E88E5)) { onPick(Game.HABITAT) }
-        MenuCard("🃏", L.t("도감 짝 맞추기"), L.t("사진과 이름 카드의 짝을 찾아요"), Color(0xFFF4511E)) { onPick(Game.MEMORY) }
-        MenuCard("\uD83E\uDDE9", L.t("동물 스도쿠"), L.t("가로·세로·상자마다 같은 동물이 한 번씩만!"), Color(0xFF5E35B1)) { onPick(Game.SUDOKU) }
-        MenuCard("\uD83E\uDDB4", L.t("화석 발굴"), L.t("숫자를 보고 화석이 묻힌 곳을 찾아요"), Color(0xFF8D6E63)) { onPick(Game.FOSSIL) }
-        MenuCard("\uD83E\uDD8E", L.t("위장의 달인"), L.t("풀숲에 숨은 동물을 찾아요"), Color(0xFF558B2F)) { onPick(Game.CAMO) }
-        MenuCard("\uD83D\uDD26", L.t("빛 반사"), L.t("거울로 빛을 튕겨 구름을 걷어 내요"), Color(0xFF283593)) { onPick(Game.LIGHT) }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(L.t("놀이터"), color = c.ink, fontSize = 26.sp, fontWeight = FontWeight.Bold)
+                Text(L.t("머리를 쓰는 짧은 게임이에요. 도감 친구들과 함께 놀아요!"), color = c.inkSoft, fontSize = 14.sp, lineHeight = 19.sp)
+            }
+            Spacer(Modifier.width(10.dp))
+            // 내 쿠키
+            Column(
+                Modifier.clip(RoundedCornerShape(18.dp)).background(c.tile(ClayPalette.Butter)).padding(horizontal = 12.dp, vertical = 8.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Text("🍪 $balance", color = c.accent(ClayPalette.Butter), fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                Text(L.t("한 판에") + " $GAME_COST", color = c.accent(ClayPalette.Butter), fontSize = 11.sp)
+            }
+        }
+        val badge = "🍪 $GAME_COST"
+        GAME_MENU.forEach { m ->
+            ClayListCard(m.emoji, L.t(m.title), L.t(m.sub), m.pastel, drawableName = m.icon, badge = badge) { onPick(m.game) }
+        }
         Spacer(Modifier.height(4.dp))
-        OutlinedButton(onClick = onClose, modifier = Modifier.fillMaxWidth()) { Text(L.t("닫기")) }
+        ClayButton(L.t("닫기"), onClose, Modifier.fillMaxWidth(), pastel = ClayPalette.Clay)
     }
 }
 
-@Composable
-private fun MenuCard(emoji: String, title: String, sub: String, color: Color, onClick: () -> Unit) {
-    Button(
-        onClick = onClick,
-        modifier = Modifier.fillMaxWidth().height(96.dp),
-        shape = RoundedCornerShape(20.dp),
-        colors = ButtonDefaults.buttonColors(containerColor = color, contentColor = Color.White),
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-            Text(emoji, fontSize = 40.sp)
-            Spacer(Modifier.width(14.dp))
-            Column(Modifier.weight(1f)) {
-                Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                Text(sub, style = MaterialTheme.typography.bodyMedium)
-            }
-        }
-    }
-}
+/** 놀이터 메뉴 한 칸. icon은 점토 아이콘 그림 이름(res/drawable). 그림이 아직 없으면 emoji를 쓴다. */
+private data class GameMenuItem(val game: Game, val emoji: String, val title: String, val sub: String, val pastel: Pastel, val icon: String)
+
+private val GAME_MENU = listOf(
+    GameMenuItem(Game.BLOCKS, "🐾", "동물 블록", "같은 동물 3마리를 붙여서 없애요", ClayPalette.Lavender, "clay_game_blocks"),
+    GameMenuItem(Game.WHACK, "🐛", "곤충만 잡아라", "구멍에서 나오는 동물 중 정답만 톡! 눌러요", ClayPalette.Sage, "clay_game_whack"),
+    GameMenuItem(Game.MERGE, "💧", "합치기", "같은 카드를 합쳐 다음 단계를 만들어요", ClayPalette.Sky, "clay_game_merge"),
+    GameMenuItem(Game.SNAKE, "🥕", "먹이 찾기", "동물을 움직여 알맞은 먹이만 먹어요", ClayPalette.Peach, "clay_game_snake"),
+    GameMenuItem(Game.HABITAT, "🌍", "서식지 찾기", "떨어지는 동물을 사는 곳에 넣어 줘요", ClayPalette.Mint, "clay_game_habitat"),
+    GameMenuItem(Game.MEMORY, "🃏", "도감 짝 맞추기", "사진과 이름 카드의 짝을 찾아요", ClayPalette.Coral, "clay_game_memory"),
+    GameMenuItem(Game.SUDOKU, "🧩", "동물 스도쿠", "가로·세로·상자마다 같은 동물이 한 번씩만!", ClayPalette.Butter, "clay_game_sudoku"),
+    GameMenuItem(Game.FOSSIL, "🦴", "화석 발굴", "숫자를 보고 화석이 묻힌 곳을 찾아요", ClayPalette.Clay, "clay_game_fossil"),
+    GameMenuItem(Game.CAMO, "🦎", "위장의 달인", "풀숲에 숨은 동물을 찾아요", ClayPalette.Sage, "clay_game_camo"),
+    GameMenuItem(Game.LIGHT, "🔦", "빛 반사", "거울로 빛을 튕겨 구름을 걷어 내요", ClayPalette.Sky, "clay_game_light"),
+)
 
 /** 도감 사진을 작게 불러온다. */
 @Composable
@@ -199,41 +208,43 @@ internal fun rememberPhoto(file: String, maxPx: Int = 320): ImageBitmap? {
 internal fun PhotoCard(c: Creature, modifier: Modifier = Modifier, showName: Boolean = true) {
     val bmp = rememberPhoto(c.file)
     Column(
-        modifier.clip(RoundedCornerShape(14.dp)).background(Color(0xFF1B2B45)).padding(6.dp),
+        modifier.clip(RoundedCornerShape(18.dp)).background(clayColors().card).border(1.dp, clayColors().cardBorder, RoundedCornerShape(18.dp)).padding(6.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Box(Modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(10.dp)).background(Color(0xFF2A3B57))) {
+        Box(Modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(14.dp)).background(clayColors().cardBorder)) {
             bmp?.let { Image(it, contentDescription = L.t(c.name), contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize()) }
         }
         if (showName) {
             Spacer(Modifier.height(4.dp))
-            Text(L.t(c.name), color = Color.White, fontWeight = FontWeight.Bold, fontSize = 15.sp, textAlign = TextAlign.Center, maxLines = 2)
+            Text(L.t(c.name), color = clayColors().ink, fontWeight = FontWeight.Bold, fontSize = 15.sp, textAlign = TextAlign.Center, maxLines = 2)
         }
     }
 }
 
 @Composable
 internal fun GameHeader(title: String, status: String, onExit: () -> Unit) {
-    Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-        OutlinedButton(onClick = onExit) { Text(L.t("← 놀이터")) }
-        Spacer(Modifier.width(10.dp))
-        Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-        Text(status, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-    }
+    ClayTopBar(title, L.t("놀이터"), onExit, trailing = status)
 }
 
 @Composable
 internal fun ResultPanel(title: String, line: String, onAgain: () -> Unit, onExit: () -> Unit) {
+    val c = clayColors()
     Column(
         Modifier.fillMaxSize().padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
+        verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text("🎉", fontSize = 64.sp)
-        Text(title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
-        Text(line, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
-        Button(onClick = onAgain, modifier = Modifier.fillMaxWidth().height(56.dp)) { Text(L.t("한 번 더") + "  \uD83C\uDF6A " + GAME_COST, fontSize = 18.sp) }
-        OutlinedButton(onClick = onExit, modifier = Modifier.fillMaxWidth()) { Text(L.t("놀이터로 돌아가기")) }
+        ClayCard(Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                ClayIcon("🎉", ClayPalette.Butter, 84.dp)
+                Text(title, color = c.ink, fontSize = 24.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+                Text(line, color = c.inkSoft, fontSize = 17.sp, lineHeight = 24.sp, textAlign = TextAlign.Center)
+            }
+        }
+        Spacer(Modifier.height(20.dp))
+        ClayButton(L.t("한 번 더") + "  🍪 " + GAME_COST, onAgain, Modifier.fillMaxWidth(), height = 60.dp)
+        Spacer(Modifier.height(10.dp))
+        ClayButton(L.t("놀이터로 돌아가기"), onExit, Modifier.fillMaxWidth(), pastel = ClayPalette.Clay)
     }
 }
 
@@ -242,30 +253,23 @@ internal fun ResultPanel(title: String, line: String, onAgain: () -> Unit, onExi
 internal data class LevelOption(val label: String, val desc: String, val color: Color)
 
 internal val LEVEL_COLORS = listOf(Color(0xFF43A047), Color(0xFF1E88E5), Color(0xFFE53935))
+private val LEVEL_PASTELS = listOf(ClayPalette.Easy, ClayPalette.Normal, ClayPalette.Hard)
+private val LEVEL_EMOJI = listOf("🌱", "🌿", "🌳") // 새싹 · 잎 · 나무
 
 @Composable
 internal fun LevelPickerScreen(title: String, intro: String, options: List<LevelOption>, onPick: (Int) -> Unit, onExit: () -> Unit) {
-    Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            OutlinedButton(onClick = onExit) { Text(L.t("← 놀이터")) }
-            Spacer(Modifier.width(10.dp))
-            Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-        }
-        Text(intro, style = MaterialTheme.typography.bodyLarge)
-        options.forEachIndexed { i, o ->
-            Button(
-                onClick = { onPick(i) },
-                modifier = Modifier.fillMaxWidth().height(84.dp),
-                shape = RoundedCornerShape(18.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = o.color, contentColor = Color.White),
-            ) {
-                Column(Modifier.fillMaxWidth()) {
-                    Text(L.t(o.label) + "  ·  🍪 $GAME_COST", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                    Text(L.t(o.desc), style = MaterialTheme.typography.bodyMedium)
-                }
+    val c = clayColors()
+    Column(Modifier.fillMaxSize()) {
+        ClayTopBar(title, L.t("놀이터"), onExit)
+        Column(
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 4.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(intro, color = c.inkSoft, fontSize = 16.sp, lineHeight = 22.sp)
+            Text(L.t("난이도를 골라요"), color = c.ink, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            options.forEachIndexed { i, o ->
+                val p = LEVEL_PASTELS[i % LEVEL_PASTELS.size]
+                ClayListCard(LEVEL_EMOJI[i % 3], L.t(o.label), L.t(o.desc), p, badge = "🍪 $GAME_COST") { onPick(i) }
             }
         }
     }
