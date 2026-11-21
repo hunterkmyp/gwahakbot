@@ -72,16 +72,28 @@ object GameDex {
     private val BLOCK_SPECIES = listOf("sp_dog", "sp_cat", "sp_rabbit", "sp_horse", "sp_squirrel")
 
     fun blockKinds(context: Context): List<BlockKind> {
-        val list = loadEntries(context)
-        // 사진 파일이 실제로 있는 품종만 쓴다.
-        val have = try { context.assets.list("real_photos/species/variants")?.toSet() } catch (e: Exception) { null } ?: emptySet()
-        return BLOCK_SPECIES.mapNotNull { id ->
-            val main = list.firstOrNull { it.id == id } ?: return@mapNotNull null
-            val variants = list.filter { it.id != id && it.g1 == main.g1 && it.id.startsWith("v_") }
-                .map { it.file }.filter { it.substringAfterLast('/') in have }
-            BlockKind(Creature(main.id, main.name, main.file), listOf(main.file) + variants)
-        }
+        val groups = photoGroups(context).associateBy { it.creature.id }
+        return BLOCK_SPECIES.mapNotNull { groups[it] }
     }
+
+    @Volatile private var groupsCache: List<BlockKind>? = null
+
+    /** 대표 종(sp_)마다 같은 무리의 품종 사진을 모은다. 사진 파일이 실제로 있는 품종만. */
+    fun photoGroups(context: Context): List<BlockKind> = groupsCache ?: synchronized(this) {
+        groupsCache ?: run {
+            val list = loadEntries(context)
+            val have = try { context.assets.list("real_photos/species/variants")?.toSet() } catch (e: Exception) { null } ?: emptySet()
+            list.filter { it.id.startsWith("sp_") }.map { main ->
+                val variants = list.filter { it.id.startsWith("v_") && it.g1 == main.g1 }
+                    .map { it.file }.filter { it.substringAfterLast('/') in have }
+                BlockKind(Creature(main.id, main.name, main.file), listOf(main.file) + variants)
+            }
+        }.also { groupsCache = it }
+    }
+
+    /** 품종 사진이 2장 이상 있는 동물(짝 맞추기 고급용). */
+    fun breedGroups(context: Context): List<BlockKind> =
+        photoGroups(context).filter { it.photos.size >= 3 && (it.creature.id in habitatOf.keys || it.creature.id in MEMORY_EXTRA || it.creature.id in BLOCK_SPECIES) }
 
     fun habitatAnimals(context: Context): List<Pair<Creature, Habitat>> {
         val a = all(context)

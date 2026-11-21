@@ -96,7 +96,7 @@ fun PlaygroundScreen(onClose: () -> Unit) {
                 null -> PlaygroundMenu(
                     balance = balance,
                     // 동물 블록은 난이도를 고를 때 낸다. 나머지는 들어갈 때 낸다.
-                    onPick = { g -> if (g == Game.BLOCKS) game = g else pay(g.name) { game = g } },
+                    onPick = { g -> if (g == Game.CHAIN) pay(g.name) { game = g } else game = g },
                     onClose = onClose,
                 )
                 Game.BLOCKS -> AnimalBlocksGame(onExit = { game = null }, pay = { ok -> pay("BLOCKS", ok) })
@@ -208,20 +208,72 @@ private fun ResultPanel(title: String, line: String, onAgain: () -> Unit, onExit
     }
 }
 
-// ───────────── 1. 서식지 찾기 ─────────────
-// 동물 카드가 위에서 천천히 내려온다. 바닥에 닿기 전에 아래 서식지 칸 중 맞는 곳을 누른다.
-// 한 판 12마리, 하트 3개. 맞힐수록 조금씩 빨라진다.
+// ───────────── 공통: 난이도 고르기 ─────────────
 
-private const val HABITAT_ROUND = 12
+private data class LevelOption(val label: String, val desc: String, val color: Color)
+
+private val LEVEL_COLORS = listOf(Color(0xFF43A047), Color(0xFF1E88E5), Color(0xFFE53935))
+
+@Composable
+private fun LevelPickerScreen(title: String, intro: String, options: List<LevelOption>, onPick: (Int) -> Unit, onExit: () -> Unit) {
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            OutlinedButton(onClick = onExit) { Text(L.t("← 놀이터")) }
+            Spacer(Modifier.width(10.dp))
+            Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+        }
+        Text(intro, style = MaterialTheme.typography.bodyLarge)
+        options.forEachIndexed { i, o ->
+            Button(
+                onClick = { onPick(i) },
+                modifier = Modifier.fillMaxWidth().height(84.dp),
+                shape = RoundedCornerShape(18.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = o.color, contentColor = Color.White),
+            ) {
+                Column(Modifier.fillMaxWidth()) {
+                    Text(L.t(o.label) + "  ·  🍪 $GAME_COST", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                    Text(L.t(o.desc), style = MaterialTheme.typography.bodyMedium)
+                }
+            }
+        }
+    }
+}
+
+// ───────────── 1. 서식지 찾기 ─────────────
+// 도감 사진 카드가 위에서 천천히 내려온다. 바닥에 닿기 전에 아래 서식지 칸 중 맞는 곳을 누른다.
+// 초급: 서식지 3곳·8마리·느림 / 중급: 4곳·12마리 / 고급: 4곳·16마리·빠름·하트 2개, 이름 없이 사진만 보고 맞힌다.
+
+private enum class HabitatLevel(val label: String, val desc: String, val habitats: List<Habitat>, val count: Int, val hearts: Int, val slowSec: Float, val fastSec: Float, val showName: Boolean) {
+    EASY("초급", "서식지 3곳, 천천히 내려와요", listOf(Habitat.SEA, Habitat.FOREST, Habitat.SAVANNA), 8, 3, 11f, 8f, true),
+    NORMAL("중급", "서식지 4곳, 동물이 더 많아요", Habitat.entries, 12, 3, 9f, 5f, true),
+    HARD("고급", "이름 없이 사진만 보고 맞혀요. 더 빨라요", Habitat.entries, 16, 2, 7f, 3.5f, false),
+}
 
 @Composable
 private fun HabitatGame(onExit: () -> Unit, pay: (onPaid: () -> Unit) -> Unit) {
     val context = LocalContext.current
+    var level by remember { mutableStateOf<HabitatLevel?>(null) }
     var seed by remember { mutableIntStateOf(0) }
-    val deck = remember(seed) { GameDex.habitatAnimals(context).shuffled().take(HABITAT_ROUND) }
+    val lv = level
+    if (lv == null) {
+        LevelPickerScreen(
+            L.t("서식지 찾기"), L.t("떨어지는 동물을 사는 곳에 넣어 줘요"),
+            HabitatLevel.entries.mapIndexed { i, l -> LevelOption(l.label, l.desc, LEVEL_COLORS[i]) },
+            onPick = { i -> pay { level = HabitatLevel.entries[i]; seed++ } }, onExit = onExit,
+        )
+        return
+    }
+    val deck = remember(seed) {
+        val pool = GameDex.habitatAnimals(context).filter { it.second in lv.habitats }.shuffled()
+        // 동물 수보다 많이 필요하면 한 번 더 섞어 이어 붙인다.
+        (pool + pool.shuffled()).take(lv.count)
+    }
     var index by remember(seed) { mutableIntStateOf(0) }
     var score by remember(seed) { mutableIntStateOf(0) }
-    var hearts by remember(seed) { mutableIntStateOf(3) }
+    var hearts by remember(seed) { mutableIntStateOf(lv.hearts) }
     var fall by remember(seed) { mutableFloatStateOf(0f) } // 0(위) ~ 1(바닥)
     var feedback by remember(seed) { mutableStateOf<String?>(null) }
     val over = index >= deck.size || hearts <= 0
@@ -233,14 +285,15 @@ private fun HabitatGame(onExit: () -> Unit, pay: (onPaid: () -> Unit) -> Unit) {
         fall = 0f
     }
 
-    // 떨어지는 움직임. 정답 수에 따라 빨라진다(바닥까지 약 9초 → 5초).
+    // 떨어지는 움직임. 맞힐수록 slowSec에서 fastSec까지 빨라진다.
     LaunchedEffect(seed, index, over) {
         if (over || deck.isEmpty()) return@LaunchedEffect
         var last = 0L
         while (fall < 1f) {
             withFrameNanos { t ->
                 if (last != 0L) {
-                    val sec = 9f - (score * 0.35f).coerceAtMost(4f)
+                    val progress = (score.toFloat() / lv.count).coerceIn(0f, 1f)
+                    val sec = lv.slowSec - (lv.slowSec - lv.fastSec) * progress
                     fall += ((t - last) / 1e9f) / sec
                 }
                 last = t
@@ -252,7 +305,7 @@ private fun HabitatGame(onExit: () -> Unit, pay: (onPaid: () -> Unit) -> Unit) {
     LaunchedEffect(feedback) { if (feedback != null) { delay(1600); feedback = null } }
 
     Column(Modifier.fillMaxSize()) {
-        GameHeader(L.t("서식지 찾기"), "♥".repeat(hearts.coerceAtLeast(0)) + "  " + score, onExit)
+        GameHeader(L.t("서식지 찾기") + " · " + L.t(lv.label), "♥".repeat(hearts.coerceAtLeast(0)) + "  " + score, onExit)
         if (over) {
             ResultPanel(
                 L.t(if (hearts > 0) "다 찾았어요!" else "다음엔 더 잘할 수 있어요!"),
@@ -263,11 +316,12 @@ private fun HabitatGame(onExit: () -> Unit, pay: (onPaid: () -> Unit) -> Unit) {
         }
         val (creature, habitat) = deck[index]
         BoxWithConstraints(Modifier.fillMaxWidth().weight(1f).padding(horizontal = 16.dp)) {
-            val cardW = 150.dp
+            val cardW = if (lv.showName) 150.dp else 170.dp
             val travel = maxHeight - cardW - 30.dp
             PhotoCard(
                 creature,
                 Modifier.width(cardW).align(Alignment.TopCenter).offset(y = travel * fall),
+                showName = lv.showName,
             )
             feedback?.let {
                 Text(
@@ -282,7 +336,7 @@ private fun HabitatGame(onExit: () -> Unit, pay: (onPaid: () -> Unit) -> Unit) {
             style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(horizontal = 16.dp),
         )
         Row(Modifier.fillMaxWidth().padding(12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Habitat.entries.forEach { h ->
+            lv.habitats.forEach { h ->
                 Button(
                     onClick = {
                         if (h == habitat) next(true, L.t("딩동댕!") + " " + L.t(creature.name) + " → " + h.emoji + " " + L.t(h.label))
@@ -387,22 +441,48 @@ private fun FoodChainGame(onExit: () -> Unit, pay: (onPaid: () -> Unit) -> Unit)
 }
 
 // ───────────── 3. 도감 짝 맞추기 ─────────────
-// 카드 12장(사진 6 + 이름 6)을 뒤집어 같은 생물의 사진과 이름을 짝 짓는다.
+// 카드를 뒤집어 같은 생물끼리 짝 짓는다.
+// 초급: 4쌍(사진 ↔ 이름) / 중급: 6쌍(사진 ↔ 이름) / 고급: 6쌍(같은 동물의 서로 다른 품종 사진 ↔ 사진, 예: 진돗개 ↔ 시바견).
 
-private data class MemCard(val key: Int, val creature: Creature, val isPhoto: Boolean)
+private enum class MemoryLevel(val label: String, val desc: String, val pairs: Int, val cols: Int, val breeds: Boolean) {
+    EASY("초급", "사진과 이름 4쌍을 찾아요", 4, 2, false),
+    NORMAL("중급", "사진과 이름 6쌍을 찾아요", 6, 3, false),
+    HARD("고급", "같은 동물의 다른 품종 사진끼리 6쌍을 찾아요", 6, 3, true),
+}
+
+/** isPhoto=false면 이름 카드. photo는 이 카드에 보일 사진 파일. */
+private data class MemCard(val key: Int, val creature: Creature, val isPhoto: Boolean, val photo: String)
 
 @Composable
 private fun MemoryGame(onExit: () -> Unit, pay: (onPaid: () -> Unit) -> Unit) {
     val context = LocalContext.current
+    var level by remember { mutableStateOf<MemoryLevel?>(null) }
     var seed by remember { mutableIntStateOf(0) }
+    val lv = level
+    if (lv == null) {
+        LevelPickerScreen(
+            L.t("도감 짝 맞추기"), L.t("사진과 이름 카드의 짝을 찾아요"),
+            MemoryLevel.entries.mapIndexed { i, l -> LevelOption(l.label, l.desc, LEVEL_COLORS[i]) },
+            onPick = { i -> pay { level = MemoryLevel.entries[i]; seed++ } }, onExit = onExit,
+        )
+        return
+    }
     val cards = remember(seed) {
-        GameDex.memoryPool(context).shuffled().take(6).flatMapIndexed { i, c ->
-            listOf(MemCard(i * 2, c, true), MemCard(i * 2 + 1, c, false))
-        }.shuffled()
+        if (lv.breeds) {
+            GameDex.breedGroups(context).shuffled().take(lv.pairs).flatMapIndexed { i, g ->
+                val (p1, p2) = g.photos.shuffled().take(2)
+                listOf(MemCard(i * 2, g.creature, true, p1), MemCard(i * 2 + 1, g.creature, true, p2))
+            }.shuffled()
+        } else {
+            GameDex.memoryPool(context).shuffled().take(lv.pairs).flatMapIndexed { i, c ->
+                listOf(MemCard(i * 2, c, true, c.file), MemCard(i * 2 + 1, c, false, c.file))
+            }.shuffled()
+        }
     }
     val matched = remember(seed) { mutableStateListOf<String>() }
     val open = remember(seed) { mutableStateListOf<Int>() }
     var tries by remember(seed) { mutableIntStateOf(0) }
+    var lastMatch by remember(seed) { mutableStateOf<String?>(null) }
     val over = cards.isNotEmpty() && matched.size * 2 == cards.size
 
     LaunchedEffect(open.toList()) {
@@ -410,34 +490,51 @@ private fun MemoryGame(onExit: () -> Unit, pay: (onPaid: () -> Unit) -> Unit) {
             val a = cards.first { it.key == open[0] }
             val b = cards.first { it.key == open[1] }
             tries++
-            if (a.creature.id == b.creature.id) { delay(350); matched.add(a.creature.id) } else delay(900)
+            if (a.creature.id == b.creature.id) {
+                delay(350); matched.add(a.creature.id)
+                lastMatch = L.t("짝!") + " " + L.t(a.creature.name) + if (lv.breeds) " · " + L.t("품종은 달라도 같은 동물이에요") else ""
+            } else delay(900)
             open.clear()
         }
     }
+    LaunchedEffect(lastMatch) { if (lastMatch != null) { delay(1500); lastMatch = null } }
 
     Column(Modifier.fillMaxSize()) {
-        GameHeader(L.t("도감 짝 맞추기"), L.t("시도") + " " + tries, onExit)
+        GameHeader(L.t("도감 짝 맞추기") + " · " + L.t(lv.label), L.t("시도") + " " + tries, onExit)
         if (over) {
             ResultPanel(L.t("짝을 모두 찾았어요!"), L.t("시도") + " " + tries, onAgain = { pay { seed++ } }, onExit = onExit)
             return@Column
         }
+        Text(
+            lastMatch ?: if (lv.breeds) L.t("같은 동물이면 품종이 달라도 짝이에요!") else L.t("사진과 이름을 짝 지어요."),
+            style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
+            color = if (lastMatch != null) Color(0xFF43A047) else MaterialTheme.colorScheme.onBackground,
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+        )
         Column(Modifier.fillMaxSize().padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            cards.chunked(3).forEach { row ->
+            cards.chunked(lv.cols).forEach { row ->
                 Row(Modifier.fillMaxWidth().weight(1f), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     row.forEach { card ->
-                        val faceUp = card.key in open || card.creature.id in matched
+                        val isMatched = card.creature.id in matched
+                        val faceUp = card.key in open || isMatched
                         Box(
                             Modifier.weight(1f).fillMaxSize().clip(RoundedCornerShape(14.dp))
                                 .background(if (faceUp) Color(0xFF1B2B45) else Color(0xFF5B8DEF))
-                                .alpha(if (card.creature.id in matched) 0.45f else 1f)
+                                .alpha(if (isMatched) 0.45f else 1f)
                                 .clickable(enabled = !faceUp && open.size < 2) { open.add(card.key) },
                             contentAlignment = Alignment.Center,
                         ) {
                             when {
                                 !faceUp -> Text("?", fontSize = 36.sp, color = Color.White, fontWeight = FontWeight.Bold)
                                 card.isPhoto -> {
-                                    val bmp = rememberPhoto(card.creature.file)
+                                    val bmp = rememberPhoto(card.photo)
                                     bmp?.let { Image(it, contentDescription = L.t(card.creature.name), contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize()) }
+                                    // 고급은 짝을 찾은 뒤에 이름을 보여 준다.
+                                    if (lv.breeds && isMatched) Text(
+                                        L.t(card.creature.name), color = Color.White, fontWeight = FontWeight.Bold,
+                                        modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().background(Color(0xAA000000)).padding(4.dp),
+                                        textAlign = TextAlign.Center,
+                                    )
                                 }
                                 else -> Text(
                                     L.t(card.creature.name), color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold,
