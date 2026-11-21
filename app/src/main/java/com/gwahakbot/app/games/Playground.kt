@@ -64,7 +64,7 @@ import kotlinx.coroutines.withContext
 // 놀이터: 머리를 쓰는 짧은 게임 3가지 (서식지 찾기, 먹이사슬 잇기, 도감 짝 맞추기).
 // 실험실 화면의 버튼으로 연다. 쿠키는 쓰지도 주지도 않는다(문제 풀기가 중심).
 
-private enum class Game { HABITAT, CHAIN, MEMORY }
+private enum class Game { BLOCKS, HABITAT, CHAIN, MEMORY }
 
 @Composable
 fun PlaygroundScreen(onClose: () -> Unit) {
@@ -78,6 +78,7 @@ fun PlaygroundScreen(onClose: () -> Unit) {
             BackHandler(enabled = game != null) { game = null }
             when (game) {
                 null -> PlaygroundMenu(onPick = { game = it }, onClose = onClose)
+                Game.BLOCKS -> AnimalBlocksGame(onExit = { game = null })
                 Game.HABITAT -> HabitatGame(onExit = { game = null })
                 Game.CHAIN -> FoodChainGame(onExit = { game = null })
                 Game.MEMORY -> MemoryGame(onExit = { game = null })
@@ -94,6 +95,7 @@ private fun PlaygroundMenu(onPick: (Game) -> Unit, onClose: () -> Unit) {
     ) {
         Text(L.t("놀이터"), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
         Text(L.t("머리를 쓰는 짧은 게임이에요. 도감 친구들과 함께 놀아요!"), style = MaterialTheme.typography.bodyLarge)
+        MenuCard("🐾", L.t("동물 블록"), L.t("같은 동물 3마리를 붙여서 없애요"), Color(0xFF7B4FD0)) { onPick(Game.BLOCKS) }
         MenuCard("🌍", L.t("서식지 찾기"), L.t("떨어지는 동물을 사는 곳에 넣어 줘요"), Color(0xFF1E88E5)) { onPick(Game.HABITAT) }
         MenuCard("🦊", L.t("먹이사슬 잇기"), L.t("먹히는 쪽부터 먹는 쪽까지 차례로 눌러요"), Color(0xFF43A047)) { onPick(Game.CHAIN) }
         MenuCard("🃏", L.t("도감 짝 맞추기"), L.t("사진과 이름 카드의 짝을 찾아요"), Color(0xFFF4511E)) { onPick(Game.MEMORY) }
