@@ -67,7 +67,7 @@ import kotlinx.coroutines.withContext
 // 놀이터: 머리를 쓰는 짧은 게임 3가지 (서식지 찾기, 먹이사슬 잇기, 도감 짝 맞추기).
 // 실험실 화면의 버튼으로 연다. 쿠키는 쓰지도 주지도 않는다(문제 풀기가 중심).
 
-private enum class Game { BLOCKS, HABITAT, MEMORY }
+private enum class Game { BLOCKS, WHACK, MERGE, SNAKE, HABITAT, MEMORY, SUDOKU, FOSSIL, CAMO, LIGHT }
 
 /** 게임 한 판에 드는 쿠키. */
 const val GAME_COST = 10
@@ -101,6 +101,13 @@ fun PlaygroundScreen(onClose: () -> Unit) {
                 )
                 Game.BLOCKS -> AnimalBlocksGame(onExit = { game = null }, pay = { ok -> pay("BLOCKS", ok) })
                 Game.HABITAT -> HabitatGame(onExit = { game = null }, pay = { ok -> pay("HABITAT", ok) })
+                Game.WHACK -> WhackGame(onExit = { game = null }, pay = { ok -> pay("WHACK", ok) })
+                Game.MERGE -> MergeGame(onExit = { game = null }, pay = { ok -> pay("MERGE", ok) })
+                Game.SNAKE -> SnakeGame(onExit = { game = null }, pay = { ok -> pay("SNAKE", ok) })
+                Game.SUDOKU -> SudokuGame(onExit = { game = null }, pay = { ok -> pay("SUDOKU", ok) })
+                Game.FOSSIL -> FossilGame(onExit = { game = null }, pay = { ok -> pay("FOSSIL", ok) })
+                Game.CAMO -> CamoGame(onExit = { game = null }, pay = { ok -> pay("CAMO", ok) })
+                Game.LIGHT -> LightGame(onExit = { game = null }, pay = { ok -> pay("LIGHT", ok) })
                 Game.MEMORY -> MemoryGame(onExit = { game = null }, pay = { ok -> pay("MEMORY", ok) })
             }
             if (noCookie) {
@@ -128,8 +135,15 @@ private fun PlaygroundMenu(balance: Int, onPick: (Game) -> Unit, onClose: () -> 
             style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
         )
         MenuCard("🐾", L.t("동물 블록"), L.t("같은 동물 3마리를 붙여서 없애요"), Color(0xFF7B4FD0)) { onPick(Game.BLOCKS) }
+        MenuCard("\uD83D\uDC1B", L.t("곤충만 잡아라"), L.t("구멍에서 나오는 동물 중 정답만 톡! 눌러요"), Color(0xFF6D4C41)) { onPick(Game.WHACK) }
+        MenuCard("\uD83D\uDCA7", L.t("합치기"), L.t("같은 카드를 합쳐 다음 단계를 만들어요"), Color(0xFF0288D1)) { onPick(Game.MERGE) }
+        MenuCard("\uD83D\uDC30", L.t("먹이 찾기"), L.t("동물을 움직여 알맞은 먹이만 먹어요"), Color(0xFF2E7D32)) { onPick(Game.SNAKE) }
         MenuCard("🌍", L.t("서식지 찾기"), L.t("떨어지는 동물을 사는 곳에 넣어 줘요"), Color(0xFF1E88E5)) { onPick(Game.HABITAT) }
         MenuCard("🃏", L.t("도감 짝 맞추기"), L.t("사진과 이름 카드의 짝을 찾아요"), Color(0xFFF4511E)) { onPick(Game.MEMORY) }
+        MenuCard("\uD83E\uDDE9", L.t("동물 스도쿠"), L.t("가로·세로·상자마다 같은 동물이 한 번씩만!"), Color(0xFF5E35B1)) { onPick(Game.SUDOKU) }
+        MenuCard("\uD83E\uDDB4", L.t("화석 발굴"), L.t("숫자를 보고 화석이 묻힌 곳을 찾아요"), Color(0xFF8D6E63)) { onPick(Game.FOSSIL) }
+        MenuCard("\uD83E\uDD8E", L.t("위장의 달인"), L.t("풀숲에 숨은 동물을 찾아요"), Color(0xFF558B2F)) { onPick(Game.CAMO) }
+        MenuCard("\uD83D\uDD26", L.t("빛 반사"), L.t("거울로 빛을 튕겨 구름을 걷어 내요"), Color(0xFF283593)) { onPick(Game.LIGHT) }
         Spacer(Modifier.height(4.dp))
         OutlinedButton(onClick = onClose, modifier = Modifier.fillMaxWidth()) { Text(L.t("닫기")) }
     }
@@ -156,7 +170,7 @@ private fun MenuCard(emoji: String, title: String, sub: String, color: Color, on
 
 /** 도감 사진을 작게 불러온다. */
 @Composable
-private fun rememberPhoto(file: String, maxPx: Int = 320): ImageBitmap? {
+internal fun rememberPhoto(file: String, maxPx: Int = 320): ImageBitmap? {
     val context = LocalContext.current
     val bmp by produceState<ImageBitmap?>(null, file) {
         value = withContext(Dispatchers.IO) { RealPhotos.load(context, file, maxPx)?.asImageBitmap() }
@@ -165,7 +179,7 @@ private fun rememberPhoto(file: String, maxPx: Int = 320): ImageBitmap? {
 }
 
 @Composable
-private fun PhotoCard(c: Creature, modifier: Modifier = Modifier, showName: Boolean = true) {
+internal fun PhotoCard(c: Creature, modifier: Modifier = Modifier, showName: Boolean = true) {
     val bmp = rememberPhoto(c.file)
     Column(
         modifier.clip(RoundedCornerShape(14.dp)).background(Color(0xFF1B2B45)).padding(6.dp),
@@ -182,7 +196,7 @@ private fun PhotoCard(c: Creature, modifier: Modifier = Modifier, showName: Bool
 }
 
 @Composable
-private fun GameHeader(title: String, status: String, onExit: () -> Unit) {
+internal fun GameHeader(title: String, status: String, onExit: () -> Unit) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         OutlinedButton(onClick = onExit) { Text(L.t("← 놀이터")) }
         Spacer(Modifier.width(10.dp))
@@ -192,7 +206,7 @@ private fun GameHeader(title: String, status: String, onExit: () -> Unit) {
 }
 
 @Composable
-private fun ResultPanel(title: String, line: String, onAgain: () -> Unit, onExit: () -> Unit) {
+internal fun ResultPanel(title: String, line: String, onAgain: () -> Unit, onExit: () -> Unit) {
     Column(
         Modifier.fillMaxSize().padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
@@ -208,12 +222,12 @@ private fun ResultPanel(title: String, line: String, onAgain: () -> Unit, onExit
 
 // ───────────── 공통: 난이도 고르기 ─────────────
 
-private data class LevelOption(val label: String, val desc: String, val color: Color)
+internal data class LevelOption(val label: String, val desc: String, val color: Color)
 
-private val LEVEL_COLORS = listOf(Color(0xFF43A047), Color(0xFF1E88E5), Color(0xFFE53935))
+internal val LEVEL_COLORS = listOf(Color(0xFF43A047), Color(0xFF1E88E5), Color(0xFFE53935))
 
 @Composable
-private fun LevelPickerScreen(title: String, intro: String, options: List<LevelOption>, onPick: (Int) -> Unit, onExit: () -> Unit) {
+internal fun LevelPickerScreen(title: String, intro: String, options: List<LevelOption>, onPick: (Int) -> Unit, onExit: () -> Unit) {
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
