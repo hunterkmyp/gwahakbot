@@ -57,6 +57,28 @@ class AnimalBlocksEngineTest {
     }
 
     @Test
+    fun different_photos_of_same_animal_still_match() {
+        // 중급 이상: 같은 '개'라도 진돗개·시바견처럼 사진(look)이 달라도 붙으면 사라진다.
+        val e = AnimalBlocksEngine(6, 12, Random(7), looksOf = { 5 })
+        e[11, 0] = 0; e[11, 1] = 0; e[11, 2] = 0
+        e.look[11 * 6 + 0] = 0; e.look[11 * 6 + 1] = 3; e.look[11 * 6 + 2] = 4
+        assertEquals(3, e.findMatches().size)
+    }
+
+    @Test
+    fun looks_stay_within_range_and_follow_gravity() {
+        val e = AnimalBlocksEngine(6, 12, Random(9), looksOf = { k -> k + 1 })
+        repeat(30) {
+            if (!e.spawn()) return
+            val p = e.piece!!
+            assertTrue(p.aLook < p.a + 1 && p.bLook < p.b + 1)
+            e.hardDrop(); e.lock()
+            while (true) { val m = e.findMatches(); if (m.isEmpty()) break; e.clear(m, 1); e.applyGravity() }
+        }
+        for (i in e.grid.indices) if (e.grid[i] >= 0) assertTrue(e.look[i] < e.grid[i] + 1)
+    }
+
+    @Test
     fun full_column_ends_game() {
         val e = AnimalBlocksEngine(6, 12, Random(5))
         val c = 6 / 2 - 1

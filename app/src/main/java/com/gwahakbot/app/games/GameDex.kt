@@ -41,23 +41,46 @@ object GameDex {
         "sp_rabbit", "sp_cat", "sp_dog", "sp_penguin", "sp_camel", "sp_chicken",
     )
 
-    @Serializable private data class Entry(val id: String, val name: String, val file: String)
+    @Serializable private data class Entry(val id: String, val name: String, val file: String, val g1: String = "")
     @Serializable private data class Book(val entries: List<Entry>)
 
     @Volatile private var cache: Map<String, Creature>? = null
+    @Volatile private var entries: List<Entry>? = null
     private val json = Json { ignoreUnknownKeys = true }
 
-    fun all(context: Context): Map<String, Creature> = cache ?: synchronized(this) {
-        cache ?: buildMap {
+    private fun loadEntries(context: Context): List<Entry> = entries ?: synchronized(this) {
+        entries ?: buildList {
             for (cat in listOf("animal", "insect", "plant")) {
                 val text = try {
                     context.assets.open("data/dex/$cat.json").use { it.readBytes().decodeToString().removePrefix("﻿") }
                 } catch (e: Exception) { null } ?: continue
-                json.decodeFromString<Book>(text).entries
-                    .filter { it.id.startsWith("sp_") }
-                    .forEach { put(it.id, Creature(it.id, it.name, it.file)) }
+                addAll(json.decodeFromString<Book>(text).entries)
             }
-        }.also { cache = it }
+        }.also { entries = it }
+    }
+
+    fun all(context: Context): Map<String, Creature> = cache ?: synchronized(this) {
+        cache ?: loadEntries(context)
+            .filter { it.id.startsWith("sp_") }
+            .associate { it.id to Creature(it.id, it.name, it.file) }
+            .also { cache = it }
+    }
+
+    /** 동물 블록의 한 종류: 대표 사진(첫 번째) + 같은 무리(개·고양이…)의 다른 품종 사진들. */
+    data class BlockKind(val creature: Creature, val photos: List<String>)
+
+    private val BLOCK_SPECIES = listOf("sp_dog", "sp_cat", "sp_rabbit", "sp_horse", "sp_squirrel")
+
+    fun blockKinds(context: Context): List<BlockKind> {
+        val list = loadEntries(context)
+        // 사진 파일이 실제로 있는 품종만 쓴다.
+        val have = try { context.assets.list("real_photos/species/variants")?.toSet() } catch (e: Exception) { null } ?: emptySet()
+        return BLOCK_SPECIES.mapNotNull { id ->
+            val main = list.firstOrNull { it.id == id } ?: return@mapNotNull null
+            val variants = list.filter { it.id != id && it.g1 == main.g1 && it.id.startsWith("v_") }
+                .map { it.file }.filter { it.substringAfterLast('/') in have }
+            BlockKind(Creature(main.id, main.name, main.file), listOf(main.file) + variants)
+        }
     }
 
     fun habitatAnimals(context: Context): List<Pair<Creature, Habitat>> {

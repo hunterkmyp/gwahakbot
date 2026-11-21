@@ -40,6 +40,9 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -66,9 +69,22 @@ import kotlinx.coroutines.withContext
 
 private enum class Game { BLOCKS, HABITAT, CHAIN, MEMORY }
 
+/** 게임 한 판에 드는 쿠키. */
+const val GAME_COST = 10
+
 @Composable
 fun PlaygroundScreen(onClose: () -> Unit) {
+    val context = LocalContext.current
+    val repo = remember { com.gwahakbot.app.data.ProgressRepository(com.gwahakbot.app.data.db.GwahakDatabase.get(context)) }
+    val balance by repo.totalCookies().collectAsState(initial = 0)
+    val scope = rememberCoroutineScope()
+    var noCookie by remember { mutableStateOf(false) }
     var game by remember { mutableStateOf<Game?>(null) }
+    // 한 판 할 때마다 쿠키를 낸다. 모자라면 안내만 띄운다.
+    fun pay(ref: String, onPaid: () -> Unit) {
+        if (balance >= GAME_COST) scope.launch { repo.spendCookies(GAME_COST, reason = "game", ref = ref); onPaid() }
+        else noCookie = true
+    }
     // 게임 속 동물 이름은 도감 사전으로 번역한다.
     L.scopes = listOf("dex_animal", "dex_insect", "dex_plant", "dex_extra")
     DisposableEffect(Unit) { onDispose { L.scopes = emptyList() } }
@@ -77,24 +93,41 @@ fun PlaygroundScreen(onClose: () -> Unit) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             BackHandler(enabled = game != null) { game = null }
             when (game) {
-                null -> PlaygroundMenu(onPick = { game = it }, onClose = onClose)
-                Game.BLOCKS -> AnimalBlocksGame(onExit = { game = null })
-                Game.HABITAT -> HabitatGame(onExit = { game = null })
-                Game.CHAIN -> FoodChainGame(onExit = { game = null })
-                Game.MEMORY -> MemoryGame(onExit = { game = null })
+                null -> PlaygroundMenu(
+                    balance = balance,
+                    // 동물 블록은 난이도를 고를 때 낸다. 나머지는 들어갈 때 낸다.
+                    onPick = { g -> if (g == Game.BLOCKS) game = g else pay(g.name) { game = g } },
+                    onClose = onClose,
+                )
+                Game.BLOCKS -> AnimalBlocksGame(onExit = { game = null }, pay = { ok -> pay("BLOCKS", ok) })
+                Game.HABITAT -> HabitatGame(onExit = { game = null }, pay = { ok -> pay("HABITAT", ok) })
+                Game.CHAIN -> FoodChainGame(onExit = { game = null }, pay = { ok -> pay("CHAIN", ok) })
+                Game.MEMORY -> MemoryGame(onExit = { game = null }, pay = { ok -> pay("MEMORY", ok) })
+            }
+            if (noCookie) {
+                androidx.compose.material3.AlertDialog(
+                    onDismissRequest = { noCookie = false },
+                    confirmButton = { androidx.compose.material3.TextButton(onClick = { noCookie = false }) { Text(L.t("확인")) } },
+                    title = { Text(L.t("쿠키가 모자라요")) },
+                    text = { Text(L.t("게임 한 판에 쿠키가 필요해요. 문제를 풀어서 쿠키를 모아 와요!") + "\n\uD83C\uDF6A " + balance + " / " + GAME_COST) },
+                )
             }
         }
     }
 }
 
 @Composable
-private fun PlaygroundMenu(onPick: (Game) -> Unit, onClose: () -> Unit) {
+private fun PlaygroundMenu(balance: Int, onPick: (Game) -> Unit, onClose: () -> Unit) {
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         Text(L.t("놀이터"), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
         Text(L.t("머리를 쓰는 짧은 게임이에요. 도감 친구들과 함께 놀아요!"), style = MaterialTheme.typography.bodyLarge)
+        Text(
+            "\uD83C\uDF6A " + L.t("내 쿠키") + " " + balance + "  ·  " + L.t("한 판에") + " " + GAME_COST,
+            style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
+        )
         MenuCard("🐾", L.t("동물 블록"), L.t("같은 동물 3마리를 붙여서 없애요"), Color(0xFF7B4FD0)) { onPick(Game.BLOCKS) }
         MenuCard("🌍", L.t("서식지 찾기"), L.t("떨어지는 동물을 사는 곳에 넣어 줘요"), Color(0xFF1E88E5)) { onPick(Game.HABITAT) }
         MenuCard("🦊", L.t("먹이사슬 잇기"), L.t("먹히는 쪽부터 먹는 쪽까지 차례로 눌러요"), Color(0xFF43A047)) { onPick(Game.CHAIN) }
@@ -170,7 +203,7 @@ private fun ResultPanel(title: String, line: String, onAgain: () -> Unit, onExit
         Text("🎉", fontSize = 64.sp)
         Text(title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
         Text(line, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
-        Button(onClick = onAgain, modifier = Modifier.fillMaxWidth().height(56.dp)) { Text(L.t("한 번 더"), fontSize = 18.sp) }
+        Button(onClick = onAgain, modifier = Modifier.fillMaxWidth().height(56.dp)) { Text(L.t("한 번 더") + "  \uD83C\uDF6A " + GAME_COST, fontSize = 18.sp) }
         OutlinedButton(onClick = onExit, modifier = Modifier.fillMaxWidth()) { Text(L.t("놀이터로 돌아가기")) }
     }
 }
@@ -182,7 +215,7 @@ private fun ResultPanel(title: String, line: String, onAgain: () -> Unit, onExit
 private const val HABITAT_ROUND = 12
 
 @Composable
-private fun HabitatGame(onExit: () -> Unit) {
+private fun HabitatGame(onExit: () -> Unit, pay: (onPaid: () -> Unit) -> Unit) {
     val context = LocalContext.current
     var seed by remember { mutableIntStateOf(0) }
     val deck = remember(seed) { GameDex.habitatAnimals(context).shuffled().take(HABITAT_ROUND) }
@@ -224,7 +257,7 @@ private fun HabitatGame(onExit: () -> Unit) {
             ResultPanel(
                 L.t(if (hearts > 0) "다 찾았어요!" else "다음엔 더 잘할 수 있어요!"),
                 L.t("맞힌 동물") + " " + score + " / " + deck.size,
-                onAgain = { seed++ }, onExit = onExit,
+                onAgain = { pay { seed++ } }, onExit = onExit,
             )
             return@Column
         }
@@ -283,7 +316,7 @@ private fun Habitat.color(): Color = when (this) {
 private const val CHAIN_ROUND = 5
 
 @Composable
-private fun FoodChainGame(onExit: () -> Unit) {
+private fun FoodChainGame(onExit: () -> Unit, pay: (onPaid: () -> Unit) -> Unit) {
     val context = LocalContext.current
     var seed by remember { mutableIntStateOf(0) }
     val chains = remember(seed) { GameDex.foodChains(context).shuffled().take(CHAIN_ROUND) }
@@ -297,7 +330,7 @@ private fun FoodChainGame(onExit: () -> Unit) {
             ResultPanel(
                 L.t("먹이사슬을 모두 이었어요!"),
                 L.t("틀린 횟수") + " " + mistakes,
-                onAgain = { seed++ }, onExit = onExit,
+                onAgain = { pay { seed++ } }, onExit = onExit,
             )
             return@Column
         }
@@ -359,7 +392,7 @@ private fun FoodChainGame(onExit: () -> Unit) {
 private data class MemCard(val key: Int, val creature: Creature, val isPhoto: Boolean)
 
 @Composable
-private fun MemoryGame(onExit: () -> Unit) {
+private fun MemoryGame(onExit: () -> Unit, pay: (onPaid: () -> Unit) -> Unit) {
     val context = LocalContext.current
     var seed by remember { mutableIntStateOf(0) }
     val cards = remember(seed) {
@@ -385,7 +418,7 @@ private fun MemoryGame(onExit: () -> Unit) {
     Column(Modifier.fillMaxSize()) {
         GameHeader(L.t("도감 짝 맞추기"), L.t("시도") + " " + tries, onExit)
         if (over) {
-            ResultPanel(L.t("짝을 모두 찾았어요!"), L.t("시도") + " " + tries, onAgain = { seed++ }, onExit = onExit)
+            ResultPanel(L.t("짝을 모두 찾았어요!"), L.t("시도") + " " + tries, onAgain = { pay { seed++ } }, onExit = onExit)
             return@Column
         }
         Column(Modifier.fillMaxSize().padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
