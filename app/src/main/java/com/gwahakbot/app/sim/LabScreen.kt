@@ -181,6 +181,7 @@ fun LabScreen() {
     var open by remember { mutableStateOf<SimSpec?>(null) }
     var done by remember { mutableStateOf(LabProgress.done(context)) }
     var showRoom by remember { mutableStateOf(false) }
+    var showPlay by remember { mutableStateOf(false) }
     var visit by remember { mutableStateOf<Visit?>(null) }
     // null이면 과목 고르기 화면, 과목을 고르면 그 과목의 실험 목록을 보여 준다.
     var subject by remember { mutableStateOf<LabSubject?>(null) }
@@ -224,6 +225,13 @@ fun LabScreen() {
                 shape = RoundedCornerShape(16.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF7B4FD0), contentColor = Color.White),
             ) { Text(androidx.compose.ui.res.stringResource(com.gwahakbot.app.R.string.lab_decorate_my_lab), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold) }
+            // 놀이터: 머리를 쓰는 짧은 게임(서식지 찾기·먹이사슬 잇기·짝 맞추기)
+            Button(
+                onClick = { showPlay = true },
+                modifier = Modifier.fillMaxWidth().height(56.dp),
+                shape = RoundedCornerShape(16.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFF4511E), contentColor = Color.White),
+            ) { Text("🎮 " + com.gwahakbot.app.ui.L.t("놀이터"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold) }
         } else {
             // 2단계: 고른 과목의 실험 목록
             val items = LAB_GROUPS.firstOrNull { it.first == current }?.second.orEmpty()
@@ -252,6 +260,7 @@ fun LabScreen() {
         })
     }
     if (showRoom) RoomScreen(onClose = { showRoom = false })
+    if (showPlay) com.gwahakbot.app.games.PlaygroundScreen(onClose = { showPlay = false })
 }
 
 // 실험 목록 한 줄: 왼쪽 동그라미 안 그림(이모지), 가운데 실험 이름, 오른쪽 완료 체크 또는 시작 표시.
