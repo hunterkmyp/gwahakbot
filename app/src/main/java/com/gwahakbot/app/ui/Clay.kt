@@ -104,6 +104,17 @@ fun ClayIcon(emoji: String, pastel: Pastel, size: Dp = 56.dp, drawableName: Stri
     }
 }
 
+/** 점토 아이콘 그림만(타일 없이). 그림이 없으면 이모지. */
+@Composable
+fun ClayGlyph(drawableName: String?, emoji: String, size: Dp) {
+    val context = LocalContext.current
+    val res = remember(drawableName) {
+        drawableName?.let { context.resources.getIdentifier(it, "drawable", context.packageName) } ?: 0
+    }
+    if (res != 0) Image(painterResource(res), contentDescription = null, modifier = Modifier.size(size))
+    else Text(emoji, fontSize = (size.value * 0.75f).sp)
+}
+
 /** 말랑한 카드: 흰(어두우면 짙은) 바탕, 얇은 테두리, 낮은 그림자. 누르면 살짝 내려간다. */
 @Composable
 fun ClayCard(

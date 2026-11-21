@@ -35,46 +35,46 @@ import kotlin.math.abs
 // 초급: 물의 여행(바다까지) / 중급: 식물의 한살이(열매까지) / 고급: 우주(은하단까지)
 // 새 단계를 처음 만들 때마다 짧은 과학 설명이 나온다.
 
-internal data class Stage(val emoji: String, val name: String, val fact: String)
+internal data class Stage(val emoji: String, val name: String, val fact: String, val icon: String? = null)
 
 private enum class MergeLevel(val label: String, val desc: String, val title: String, val goal: Int, val stages: List<Stage>) {
     EASY(
         "초급", "물방울을 합쳐 바다까지 가 봐요", "물의 여행", 7,
         listOf(
-            Stage("💧", "물방울", "작은 물방울에서 시작해요."),
-            Stage("♨️", "수증기", "물이 데워지면 눈에 안 보이는 수증기가 돼요."),
-            Stage("☁️", "구름", "수증기가 하늘 높이 올라가 식으면 구름이 돼요."),
-            Stage("🌧️", "비", "구름 속 물방울이 무거워지면 비가 되어 내려요."),
-            Stage("🏞️", "시냇물", "빗물이 모여 시냇물이 돼요."),
-            Stage("🌊", "강", "시냇물이 모여 큰 강이 돼요."),
-            Stage("🐳", "바다", "강물은 바다로 흘러가요. 그리고 다시 수증기가 되어 하늘로 가요!"),
+            Stage("💧", "물방울", "작은 물방울에서 시작해요.", "clay_water_1"),
+            Stage("♨️", "수증기", "물이 데워지면 눈에 안 보이는 수증기가 돼요.", "clay_water_2"),
+            Stage("☁️", "구름", "수증기가 하늘 높이 올라가 식으면 구름이 돼요.", "clay_water_3"),
+            Stage("🌧️", "비", "구름 속 물방울이 무거워지면 비가 되어 내려요.", "clay_water_4"),
+            Stage("🏞️", "시냇물", "빗물이 모여 시냇물이 돼요.", "clay_water_5"),
+            Stage("🌊", "강", "시냇물이 모여 큰 강이 돼요.", "clay_water_6"),
+            Stage("🐳", "바다", "강물은 바다로 흘러가요. 그리고 다시 수증기가 되어 하늘로 가요!", "clay_water_7"),
         ),
     ),
     NORMAL(
         "중급", "씨앗을 합쳐 열매까지 키워요", "식물의 한살이", 7,
         listOf(
-            Stage("🌰", "씨앗", "씨앗 속에는 어린 식물이 잠자고 있어요."),
-            Stage("🌱", "싹", "물과 알맞은 온도가 있으면 싹이 터요."),
-            Stage("🌿", "떡잎", "처음 나오는 잎을 떡잎이라고 해요."),
-            Stage("🪴", "본잎", "떡잎 다음에 본잎이 나와 햇빛으로 양분을 만들어요."),
-            Stage("🌷", "꽃봉오리", "줄기가 자라면 꽃봉오리가 맺혀요."),
-            Stage("🌸", "꽃", "꽃가루받이가 되면 열매가 생겨요."),
-            Stage("🍎", "열매", "열매 속에는 다시 씨앗이 들어 있어요. 한살이가 이어져요!"),
-            Stage("🌳", "나무", "열매를 맺는 나무로 자랐어요."),
+            Stage("🌰", "씨앗", "씨앗 속에는 어린 식물이 잠자고 있어요.", "clay_plant_1"),
+            Stage("🌱", "싹", "물과 알맞은 온도가 있으면 싹이 터요.", "clay_plant_2"),
+            Stage("🌿", "떡잎", "처음 나오는 잎을 떡잎이라고 해요.", "clay_plant_3"),
+            Stage("🪴", "본잎", "떡잎 다음에 본잎이 나와 햇빛으로 양분을 만들어요.", "clay_plant_4"),
+            Stage("🌷", "꽃봉오리", "줄기가 자라면 꽃봉오리가 맺혀요.", "clay_plant_5"),
+            Stage("🌸", "꽃", "꽃가루받이가 되면 열매가 생겨요.", "clay_plant_6"),
+            Stage("🍎", "열매", "열매 속에는 다시 씨앗이 들어 있어요. 한살이가 이어져요!", "clay_plant_7"),
+            Stage("🌳", "나무", "열매를 맺는 나무로 자랐어요.", "clay_plant_8"),
         ),
     ),
     HARD(
         "고급", "우주 먼지를 합쳐 은하단까지 만들어요", "우주", 9,
         listOf(
-            Stage("✨", "우주 먼지", "우주에는 아주 작은 먼지와 가스가 떠다녀요."),
-            Stage("🪨", "돌멩이", "먼지가 뭉치면 돌멩이가 돼요."),
-            Stage("☄️", "소행성", "돌덩이가 더 커지면 소행성이 돼요."),
-            Stage("🌙", "위성", "행성 둘레를 도는 천체를 위성이라고 해요. 달도 위성이에요."),
-            Stage("🪐", "행성", "별 둘레를 도는 큰 천체가 행성이에요."),
-            Stage("⭐", "별", "스스로 빛을 내는 천체가 별이에요. 태양도 별이에요."),
-            Stage("💫", "성단", "별이 무리 지어 모인 것을 성단이라고 해요."),
-            Stage("🌌", "은하", "수천억 개의 별이 모인 것이 은하예요. 우리는 우리은하에 살아요."),
-            Stage("🔭", "은하단", "은하가 수백, 수천 개 모이면 은하단이 돼요!"),
+            Stage("✨", "우주 먼지", "우주에는 아주 작은 먼지와 가스가 떠다녀요.", "clay_space_1"),
+            Stage("🪨", "돌멩이", "먼지가 뭉치면 돌멩이가 돼요.", "clay_space_2"),
+            Stage("☄️", "소행성", "돌덩이가 더 커지면 소행성이 돼요.", "clay_space_3"),
+            Stage("🌙", "위성", "행성 둘레를 도는 천체를 위성이라고 해요. 달도 위성이에요.", "clay_space_4"),
+            Stage("🪐", "행성", "별 둘레를 도는 큰 천체가 행성이에요.", "clay_space_5"),
+            Stage("⭐", "별", "스스로 빛을 내는 천체가 별이에요. 태양도 별이에요.", "clay_space_6"),
+            Stage("💫", "성단", "별이 무리 지어 모인 것을 성단이라고 해요.", "clay_space_7"),
+            Stage("🌌", "은하", "수천억 개의 별이 모인 것이 은하예요. 우리는 우리은하에 살아요.", "clay_space_8"),
+            Stage("🔭", "은하단", "은하가 수백, 수천 개 모이면 은하단이 돼요!", "clay_space_9"),
         ),
     ),
 }
@@ -169,7 +169,7 @@ fun MergeGame(onExit: () -> Unit, pay: (onPaid: () -> Unit) -> Unit) {
                                 if (v > 0) {
                                     val s = lv.stages[(v - 1).coerceAtMost(lv.stages.size - 1)]
                                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                        Text(s.emoji, fontSize = 30.sp)
+                                        com.gwahakbot.app.ui.ClayGlyph(s.icon, s.emoji, 44.dp)
                                         Text(L.t(s.name), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color(0xFF1B2B45), maxLines = 1, textAlign = TextAlign.Center)
                                     }
                                 }

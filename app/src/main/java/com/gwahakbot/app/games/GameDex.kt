@@ -10,6 +10,7 @@ import kotlinx.serialization.json.Json
 data class Creature(val id: String, val name: String, val file: String)
 
 enum class Habitat(val label: String, val emoji: String) {
+    // 점토 아이콘 이름: clay_hab_sea 등
     SEA("바다", "🌊"),
     WATER("강·연못", "💧"),
     FOREST("숲", "🌲"),

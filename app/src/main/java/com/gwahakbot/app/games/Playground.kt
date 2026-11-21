@@ -380,7 +380,7 @@ private fun HabitatGame(onExit: () -> Unit, pay: (onPaid: () -> Unit) -> Unit) {
                     colors = ButtonDefaults.buttonColors(containerColor = h.color(), contentColor = Color.White),
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text(h.emoji, fontSize = 28.sp)
+                        com.gwahakbot.app.ui.ClayGlyph("clay_hab_" + h.name.lowercase(), h.emoji, 40.dp)
                         Text(L.t(h.label), fontSize = 14.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, maxLines = 2)
                     }
                 }
