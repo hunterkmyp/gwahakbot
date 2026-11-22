@@ -65,6 +65,7 @@ import com.gwahakbot.app.ui.ClayIcon
 import com.gwahakbot.app.ui.ClayListCard
 import com.gwahakbot.app.ui.ClayPalette
 import com.gwahakbot.app.ui.ClayTopBar
+import com.gwahakbot.app.ui.ClayText
 import com.gwahakbot.app.ui.Pastel
 import com.gwahakbot.app.ui.clayColors
 import com.gwahakbot.app.ui.RealPhotos
@@ -165,7 +166,7 @@ private fun PlaygroundMenu(balance: Int, onPick: (Game) -> Unit, onClose: () -> 
                 Modifier.clip(RoundedCornerShape(18.dp)).background(c.tile(ClayPalette.Butter)).padding(horizontal = 12.dp, vertical = 8.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Text("🍪 $balance", color = c.accent(ClayPalette.Butter), fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                ClayText("🍪 $balance", color = c.accent(ClayPalette.Butter), fontSize = 18.sp, fontWeight = FontWeight.Bold)
                 Text(L.t("한 판에") + " $GAME_COST", color = c.accent(ClayPalette.Butter), fontSize = 11.sp)
             }
         }
@@ -236,7 +237,7 @@ internal fun ResultPanel(title: String, line: String, onAgain: () -> Unit, onExi
     ) {
         ClayCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                ClayIcon("🎉", ClayPalette.Butter, 84.dp)
+                ClayIcon("🎉", ClayPalette.Butter, 84.dp, "clay_ui_party")
                 Text(title, color = c.ink, fontSize = 24.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
                 Text(line, color = c.inkSoft, fontSize = 17.sp, lineHeight = 24.sp, textAlign = TextAlign.Center)
             }
@@ -269,7 +270,7 @@ internal fun LevelPickerScreen(title: String, intro: String, options: List<Level
             Text(L.t("난이도를 골라요"), color = c.ink, fontSize = 18.sp, fontWeight = FontWeight.Bold)
             options.forEachIndexed { i, o ->
                 val p = LEVEL_PASTELS[i % LEVEL_PASTELS.size]
-                ClayListCard(LEVEL_EMOJI[i % 3], L.t(o.label), L.t(o.desc), p, badge = "🍪 $GAME_COST") { onPick(i) }
+                ClayListCard(LEVEL_EMOJI[i % 3], L.t(o.label), L.t(o.desc), p, drawableName = "clay_lv_" + (i % 3 + 1), badge = "🍪 $GAME_COST") { onPick(i) }
             }
         }
     }

@@ -44,6 +44,7 @@ private enum class FossilLevel(val label: String, val desc: String, val size: In
 }
 
 private val FOSSIL_KINDS = listOf("🦴", "🐚", "🦕", "🦖", "🪸", "🦐") // 뼈 조개(암모나이트) 공룡 산호 새우(삼엽충 대신)
+private val FOSSIL_ICONS = listOf("clay_fossil_bone", "clay_fossil_ammonite", "clay_fossil_sauropod", "clay_fossil_trex", "clay_fossil_coral", "clay_fossil_trilobite")
 private val NUMBER_COLORS = listOf(Color.Transparent, Color(0xFF1565C0), Color(0xFF2E7D32), Color(0xFFC62828), Color(0xFF6A1B9A), Color(0xFF8D6E63), Color(0xFF00838F), Color.Black, Color.Gray)
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -121,8 +122,8 @@ fun FossilGame(onExit: () -> Unit, pay: (onPaid: () -> Unit) -> Unit) {
                             ) {
                                 val fs = (cell.value * 0.5f).sp
                                 when {
-                                    engine.broken[i] -> Text("💥", fontSize = fs)
-                                    engine.marked[i] -> Text("🖌", fontSize = fs)
+                                    engine.broken[i] -> com.gwahakbot.app.ui.ClayGlyph("clay_tool_crack", "💥", cell * 0.8f)
+                                    engine.marked[i] -> com.gwahakbot.app.ui.ClayGlyph("clay_tool_brush", "🖌", cell * 0.8f)
                                     isOpen -> {
                                         val n = engine.count(i)
                                         if (n > 0) Text("$n", fontSize = fs, fontWeight = FontWeight.ExtraBold, color = NUMBER_COLORS[n])
@@ -139,10 +140,10 @@ fun FossilGame(onExit: () -> Unit, pay: (onPaid: () -> Unit) -> Unit) {
             ModeButton("⛏ " + L.t("파기"), !brushMode, Modifier.weight(1f)) { brushMode = false }
             ModeButton("🖌 " + L.t("붓으로 표시"), brushMode, Modifier.weight(1f)) { brushMode = true }
         }
-        Text(
-            L.t("발굴할 화석") + ": " + FOSSIL_KINDS.take(4).joinToString(" "),
-            style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
-        )
+        Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+            Text(L.t("발굴할 화석") + ": ", style = MaterialTheme.typography.bodySmall)
+            FOSSIL_ICONS.take(4).forEach { com.gwahakbot.app.ui.ClayGlyph(it, "", 28.dp) }
+        }
     }
 }
 
@@ -153,5 +154,5 @@ private fun ModeButton(label: String, on: Boolean, modifier: Modifier, onClick: 
         colors = ButtonDefaults.buttonColors(
             containerColor = if (on) Color(0xFFF4511E) else Color(0xFF455A64), contentColor = Color.White,
         ),
-    ) { Text(label, fontSize = 17.sp, fontWeight = FontWeight.Bold) }
+    ) { com.gwahakbot.app.ui.ClayText(label, color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.Bold) }
 }

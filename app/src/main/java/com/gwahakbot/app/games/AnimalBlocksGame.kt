@@ -111,7 +111,7 @@ private fun LevelPicker(kinds: List<GameDex.BlockKind>, onPick: (BlockLevel) -> 
             val pastels = listOf(ClayPalette.Easy, ClayPalette.Normal, ClayPalette.Hard)
             val emoji = listOf("\uD83C\uDF31", "\uD83C\uDF3F", "\uD83C\uDF33")
             BlockLevel.entries.forEachIndexed { i, l ->
-                ClayListCard(emoji[i], L.t(l.label), L.t(l.desc), pastels[i], badge = "\uD83C\uDF6A $GAME_COST") { onPick(l) }
+                ClayListCard(emoji[i], L.t(l.label), L.t(l.desc), pastels[i], drawableName = "clay_lv_" + (i + 1), badge = "\uD83C\uDF6A $GAME_COST") { onPick(l) }
             }
         }
     }

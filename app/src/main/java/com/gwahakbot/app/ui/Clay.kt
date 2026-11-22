@@ -32,6 +32,13 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.foundation.text.InlineTextContent
+import androidx.compose.foundation.text.appendInlineContent
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.Placeholder
+import androidx.compose.ui.text.PlaceholderVerticalAlign
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -115,6 +122,45 @@ fun ClayGlyph(drawableName: String?, emoji: String, size: Dp) {
     else Text(emoji, fontSize = (size.value * 0.75f).sp)
 }
 
+/** 글자 속 이모지를 점토 아이콘 그림으로 바꿔 줄 표. */
+val CLAY_INLINE = linkedMapOf(
+    "❤️" to "clay_ui_heart", "❤" to "clay_ui_heart", "♥" to "clay_ui_heart",
+    "⏱️" to "clay_ui_timer", "⏱" to "clay_ui_timer",
+    "\uD83C\uDF6A" to "clay_menu_cookie", "✨" to "clay_ui_sparkle", "✅" to "clay_ui_check",
+    "\uD83D\uDC3E" to "clay_ui_paw", "\uD83C\uDF89" to "clay_ui_party",
+    "\uD83D\uDCC5" to "clay_ui_calendar", "\uD83D\uDCAC" to "clay_ui_speech",
+    "\uD83D\uDD8C\uFE0F" to "clay_tool_brush", "\uD83D\uDD8C" to "clay_tool_brush",
+    "⛏️" to "clay_tool_pick", "⛏" to "clay_tool_pick", "\uD83D\uDCA5" to "clay_tool_crack",
+)
+
+/** 글자 속 이모지(CLAY_INLINE)를 점토 그림으로 바꿔 그린다. 표에 없는 글자는 그대로. */
+@Composable
+fun ClayText(
+    text: String, color: Color, fontSize: TextUnit, fontWeight: FontWeight? = null,
+    modifier: Modifier = Modifier, textAlign: TextAlign? = null,
+) {
+    val context = LocalContext.current
+    val used = mutableMapOf<String, Int>()
+    val ann: AnnotatedString = buildAnnotatedString {
+        var i = 0
+        outer@ while (i < text.length) {
+            for ((e, name) in CLAY_INLINE) {
+                if (text.startsWith(e, i)) {
+                    val res = context.resources.getIdentifier(name, "drawable", context.packageName)
+                    if (res != 0) { used[name] = res; appendInlineContent(name, e); i += e.length; continue@outer }
+                }
+            }
+            append(text[i]); i++
+        }
+    }
+    val inline = used.mapValues { (_, res) ->
+        InlineTextContent(Placeholder(fontSize * 1.3f, fontSize * 1.3f, PlaceholderVerticalAlign.TextCenter)) {
+            Image(painterResource(res), contentDescription = null, modifier = Modifier.fillMaxSize())
+        }
+    }
+    Text(ann, color = color, fontSize = fontSize, fontWeight = fontWeight, modifier = modifier, textAlign = textAlign, inlineContent = inline)
+}
+
 /** 말랑한 카드: 흰(어두우면 짙은) 바탕, 얇은 테두리, 낮은 그림자. 누르면 살짝 내려간다. */
 @Composable
 fun ClayCard(
@@ -164,7 +210,7 @@ fun ClayListCard(
 @Composable
 fun ClayChip(text: String, pastel: Pastel) {
     val c = clayColors()
-    Text(
+    ClayText(
         text, color = c.accent(pastel), fontSize = 13.sp, fontWeight = FontWeight.Bold,
         modifier = Modifier.clip(RoundedCornerShape(50)).background(c.tile(pastel)).padding(horizontal = 10.dp, vertical = 4.dp),
     )
@@ -204,7 +250,7 @@ fun ClayButton(
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center,
         ) {
             if (content != null) content()
-            else Text(text, color = textColor, fontSize = 18.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+            else ClayText(text, color = textColor, fontSize = 18.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
         }
     }
 }
@@ -221,6 +267,6 @@ fun ClayTopBar(title: String, back: String, onBack: () -> Unit, trailing: String
         )
         Spacer(Modifier.width(12.dp))
         Text(title, color = c.ink, fontSize = 19.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
-        if (trailing != null) Text(trailing, color = c.ink, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+        if (trailing != null) ClayText(trailing, color = c.ink, fontSize = 17.sp, fontWeight = FontWeight.Bold)
     }
 }

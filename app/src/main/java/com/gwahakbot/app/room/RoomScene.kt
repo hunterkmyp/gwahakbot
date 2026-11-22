@@ -146,7 +146,7 @@ fun RoomScene(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            IconText("📅 오늘", style = MaterialTheme.typography.labelSmall, color = Color(0xFF5A3E1E))
+            com.gwahakbot.app.ui.ClayText("📅 " + com.gwahakbot.app.ui.L.t("오늘"), color = Color(0xFF5A3E1E), fontSize = 12.sp)
             Text("${today.monthValue}월 ${today.dayOfMonth}일", style = MaterialTheme.typography.labelLarge, color = Color(0xFF3A2A1A))
         }
 
