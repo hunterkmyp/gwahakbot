@@ -169,22 +169,24 @@ fun IconText(
     val base = if (fontSize != TextUnit.Unspecified) fontSize else if (style.fontSize != TextUnit.Unspecified) style.fontSize else 16.sp
     val box = base * 1.3f
     val used = LinkedHashMap<String, Int>()
+    val clayUsed = HashMap<String, Int>()
+    val ctx = androidx.compose.ui.platform.LocalContext.current
     val annotated = buildAnnotatedString {
         var last = 0
         for (m in ICON_TOKEN_REGEX.findAll(text)) {
-            append(text.substring(last, m.range.first))
+            appendClay(text.substring(last, m.range.first), ctx, clayUsed)
             val key = m.groupValues[1]
             used[key] = ICON_TOKENS.getValue(key)
             appendInlineContent(key, " ")
             last = m.range.last + 1
         }
-        append(text.substring(last))
+        appendClay(text.substring(last), ctx, clayUsed)
     }
     val inline = used.mapValues { (_, res) ->
         InlineTextContent(Placeholder(box, box, PlaceholderVerticalAlign.TextCenter)) {
             Image(painterResource(res), null, Modifier.fillMaxSize())
         }
-    }
+    } + clayInline(clayUsed, box)
     com.gwahakbot.app.ui.Text(
         annotated,
         modifier = modifier,

@@ -268,7 +268,7 @@ fun EmojiText(
         }
         return
     }
-    val resName = if (head.startsWith("res:")) head.removePrefix("res:") else EMOJI_ICON[head]
+    val resName = if (head.startsWith("res:")) head.removePrefix("res:") else (CLAY_EMOJI[head.replace("\uFE0F", "")] ?: EMOJI_ICON[head])
     val resId = remember(resName) {
         if (resName == null) 0 else context.resources.getIdentifier(resName, "drawable", context.packageName)
     }

@@ -37,8 +37,25 @@ fun Text(
     onTextLayout: ((TextLayoutResult) -> Unit)? = null,
     style: TextStyle = LocalTextStyle.current,
 ) {
+    val shown = L.t(text)
+    if (hasClayEmoji(shown)) {
+        val context = androidx.compose.ui.platform.LocalContext.current
+        val used = HashMap<String, Int>()
+        val ann = androidx.compose.ui.text.buildAnnotatedString { appendClay(shown, context, used) }
+        if (used.isNotEmpty()) {
+            val base = if (fontSize != TextUnit.Unspecified) fontSize else if (style.fontSize != TextUnit.Unspecified) style.fontSize else androidx.compose.ui.unit.TextUnit(16f, androidx.compose.ui.unit.TextUnitType.Sp)
+            androidx.compose.material3.Text(
+                text = ann, modifier = modifier, color = color, fontSize = fontSize, fontStyle = fontStyle,
+                fontWeight = fontWeight, fontFamily = fontFamily, letterSpacing = letterSpacing,
+                textDecoration = textDecoration, textAlign = textAlign, lineHeight = lineHeight, overflow = overflow,
+                softWrap = softWrap, maxLines = maxLines, minLines = minLines, inlineContent = clayInline(used, base * 1.25f),
+                onTextLayout = onTextLayout ?: {}, style = style,
+            )
+            return
+        }
+    }
     androidx.compose.material3.Text(
-        text = L.t(text), modifier = modifier, color = color, fontSize = fontSize, fontStyle = fontStyle,
+        text = shown, modifier = modifier, color = color, fontSize = fontSize, fontStyle = fontStyle,
         fontWeight = fontWeight, fontFamily = fontFamily, letterSpacing = letterSpacing,
         textDecoration = textDecoration, textAlign = textAlign, lineHeight = lineHeight, overflow = overflow,
         softWrap = softWrap, maxLines = maxLines, minLines = minLines, onTextLayout = onTextLayout, style = style,
