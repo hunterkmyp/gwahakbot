@@ -69,10 +69,10 @@ import com.gwahakbot.app.space.spaceCardKeyFor
 
 // 문제 화면: 진행 막대, (실험 카드면 먼저 카드), 문제, 보기(문제를 낼 때마다 섞음), 확인 버튼, 읽어 주기 버튼.
 // 확인을 누르면 아래에 정답/오답 시트(마스코트 표정 + 대사 + 해설)가 나온다. 스테이지 끝 처리는 작업 8에서 붙인다.
-private val correctFill = Color(0xFFD7F5DD)
-private val correctLine = Color(0xFF2E9E4F)
-private val wrongFill = Color(0xFFFADBD8)
-private val wrongLine = Color(0xFFD64545)
+private val correctFill = Color(0xFFD5F2E4)
+private val correctLine = Color(0xFF2E8B62)
+private val wrongFill = Color(0xFFFFD9D6)
+private val wrongLine = Color(0xFFC8473F)
 private val adultFill = Color(0xFFFFE9A8)
 private val safetyFill = Color(0xFFFFF4D6)
 
@@ -173,7 +173,7 @@ fun QuizScreen(
             LinearProgressIndicator(
                 progress = { progress },
                 modifier = Modifier.weight(1f).height(14.dp).clip(RoundedCornerShape(50)),
-                color = Color(0xFF2FBF71),
+                color = Color(0xFF2E8B62),
                 trackColor = MaterialTheme.colorScheme.surfaceVariant,
                 strokeCap = androidx.compose.ui.graphics.StrokeCap.Round
             )
@@ -228,8 +228,8 @@ fun QuizScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(18.dp))
-                        .background(if (darkTheme) Color(0xFF1B2B45) else Color(0xFFEAF2FF))
-                        .border(3.dp, if (darkTheme) Color(0xFF5B8DEF) else Color(0xFF1E63C6), RoundedCornerShape(18.dp))
+                        .background(if (darkTheme) Color(0xFF2E2823) else Color(0xFFFFF0E0))
+                        .border(3.dp, if (darkTheme) Color(0xFFC9703F) else Color(0xFFE8A070), RoundedCornerShape(18.dp))
                         .padding(16.dp)
                 ) {
                     Text(
@@ -244,7 +244,7 @@ fun QuizScreen(
                         fontSize = 26.sp,
                         lineHeight = 36.sp,
                         fontWeight = FontWeight.ExtraBold,
-                        color = if (darkTheme) Color(0xFFFFE57F) else Color(0xFF0B2A6B)
+                        color = if (darkTheme) Color(0xFFFFE0B8) else Color(0xFF5A2E14)
                     )
                 }
                 if (canRead) {
@@ -304,8 +304,8 @@ fun QuizScreen(
             if (!onCardPage && checked && (simSpec != null || realPhotos.isNotEmpty() || spaceKey != null)) {
                 Spacer(Modifier.height(8.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                    if (simSpec != null) ActionButton(stringResource(R.string.quiz_do_experiment), Color(0xFF00897B), R.drawable.ic_btn_experiment) { showSim = true }
-                    if (checked && realPhotos.isNotEmpty()) ActionButton(stringResource(R.string.quiz_view_real_photo), Color(0xFF1E63C6), R.drawable.ic_btn_photo) { showReal = true }
+                    if (simSpec != null) ActionButton(stringResource(R.string.quiz_do_experiment), Color(0xFF2E8B62), R.drawable.ic_btn_experiment) { showSim = true }
+                    if (checked && realPhotos.isNotEmpty()) ActionButton(stringResource(R.string.quiz_view_real_photo), Color(0xFF2F6FC8), R.drawable.ic_btn_photo) { showReal = true }
                     if (checked && spaceKey != null) ActionButton(stringResource(R.string.quiz_view_actual_photo), Color(0xFFD9541E), R.drawable.ic_subject_space) { showPhoto = true }
                 }
                 if (showSim && simSpec != null) ExperimentDialog(spec = simSpec, onDismiss = { showSim = false })
@@ -569,7 +569,7 @@ private fun ExperimentCardPage(q: Question, showRead: Boolean, onReadQuestion: (
         fontSize = 24.sp,
         lineHeight = 34.sp,
         fontWeight = FontWeight.ExtraBold,
-        color = if (darkCard) Color(0xFFFFE57F) else Color(0xFF0B2A6B)
+        color = if (darkCard) Color(0xFFFFE0B8) else Color(0xFF5A2E14)
     )
     if (showRead) {
         Spacer(Modifier.height(8.dp))
@@ -624,26 +624,26 @@ private fun ChoiceRow(
     // (이전에는 선택 전 칸의 배경과 테두리가 같은 색이고, 다크 모드에서 연한 정답·오답 배경 위에
     //  밝은 글자가 올라가 읽기 어려웠다.)
     val dark = isSystemInDarkTheme()
-    val textMain = if (dark) Color(0xFFF3F4F6) else Color(0xFF1F2937)
+    val textMain = if (dark) Color(0xFFF6EFE7) else Color(0xFF3B2F2A)
     val primary = MaterialTheme.colorScheme.primary
     data class Look(val fill: Color, val line: Color, val width: Int, val text: Color, val badge: Color, val mark: String)
     val look = when {
         checked && isCorrectChoice -> Look(
-            if (dark) Color(0xFF12432A) else correctFill, correctLine, 3,
-            if (dark) Color.White else Color(0xFF0F3D1E), correctLine, "✓"
+            if (dark) Color(0xFF1F3A2C) else correctFill, correctLine, 3,
+            if (dark) Color.White else Color(0xFF1E4D36), correctLine, "✓"
         )
         checked && isSelected -> Look(
-            if (dark) Color(0xFF4A1D1F) else wrongFill, wrongLine, 3,
-            if (dark) Color.White else Color(0xFF5A1414), wrongLine, "✗"
+            if (dark) Color(0xFF47241F) else wrongFill, wrongLine, 3,
+            if (dark) Color.White else Color(0xFF6B231D), wrongLine, "✗"
         )
         isSelected -> Look(
-            if (dark) Color(0xFF173A6B) else Color(0xFFE6F0FE), primary, 3,
-            if (dark) Color.White else Color(0xFF0A3F94), primary, (index + 1).toString()
+            if (dark) Color(0xFF3D2A1E) else Color(0xFFFFE6D5), primary, 3,
+            if (dark) Color.White else Color(0xFF7A3410), primary, (index + 1).toString()
         )
         else -> Look(
-            if (dark) Color(0xFF1F2B3D) else Color.White,
-            if (dark) Color(0xFF4A5B75) else Color(0xFFB8C2D1), 2,
-            textMain, if (dark) Color(0xFF3A4A60) else Color(0xFF8A96A8), (index + 1).toString()
+            if (dark) Color(0xFF27221E) else Color.White,
+            if (dark) Color(0xFF4A3F36) else Color(0xFFE2CFBA), 2,
+            textMain, if (dark) Color(0xFF5A4D42) else Color(0xFFB4A08C), (index + 1).toString()
         )
     }
     val dim = checked && !isCorrectChoice && !isSelected

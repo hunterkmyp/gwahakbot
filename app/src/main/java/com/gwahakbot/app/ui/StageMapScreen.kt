@@ -166,13 +166,13 @@ private fun StageCircle(
 ) {
     val colors = MaterialTheme.colorScheme
     val face = when (status) {
-        StageStatus.DONE -> androidx.compose.ui.graphics.Color(0xFF2FBF71)
+        StageStatus.DONE -> androidx.compose.ui.graphics.Color(0xFF3FA877)
         StageStatus.OPEN -> colors.primary
         StageStatus.LOCKED -> colors.surfaceVariant
     }
     val rim = when (status) {
-        StageStatus.DONE -> androidx.compose.ui.graphics.Color(0xFF1E8A50)
-        StageStatus.OPEN -> androidx.compose.ui.graphics.Color(0xFF0A4FB3)
+        StageStatus.DONE -> androidx.compose.ui.graphics.Color(0xFF2E8B62)
+        StageStatus.OPEN -> androidx.compose.ui.graphics.Color(0xFFC2622D)
         StageStatus.LOCKED -> colors.outline
     }
     val label = when (status) {

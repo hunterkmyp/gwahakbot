@@ -98,7 +98,7 @@ fun AttendanceCalendar(
                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                 Box(
                                     Modifier.size(30.dp).clip(CircleShape)
-                                        .then(if (isToday) Modifier.border(2.dp, Color(0xFF2FBF71), CircleShape) else Modifier),
+                                        .then(if (isToday) Modifier.border(2.dp, Color(0xFF3FA877), CircleShape) else Modifier),
                                     contentAlignment = Alignment.Center,
                                 ) {
                                     if (stamped) {

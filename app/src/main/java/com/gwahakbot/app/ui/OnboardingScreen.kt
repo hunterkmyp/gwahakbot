@@ -101,7 +101,7 @@ fun OnboardingScreen(
             enabled = selectedGrade != null,
             modifier = Modifier.fillMaxWidth().height(56.dp),
             shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp),
-            colors = com.gwahakbot.app.ui.clayButtonColors(androidx.compose.ui.graphics.Color(0xFF2FBF71))
+            colors = com.gwahakbot.app.ui.clayButtonColors(androidx.compose.ui.graphics.Color(0xFF3FA877))
         ) {
             Text("시작하기", style = MaterialTheme.typography.labelLarge)
         }

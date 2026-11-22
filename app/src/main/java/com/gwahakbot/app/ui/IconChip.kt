@@ -36,7 +36,7 @@ fun IconChip(@DrawableRes res: Int, size: Dp = 56.dp, modifier: Modifier = Modif
         modifier = modifier
             .size(size)
             .clip(RoundedCornerShape(size / 3.5f))
-            .background(Color(0xFFF3F6FB)),
+            .background(Color(0xFFFFF4E6)),
         contentAlignment = Alignment.Center
     ) {
         Image(painter = painterResource(res), contentDescription = null, modifier = Modifier.size(size * 0.82f))
@@ -89,7 +89,7 @@ fun ChoiceCard(
 ) {
     val cs = androidx.compose.material3.MaterialTheme.colorScheme
     val line = when {
-        checked -> androidx.compose.ui.graphics.Color(0xFF2FBF71)
+        checked -> androidx.compose.ui.graphics.Color(0xFF3FA877)
         warn -> cs.error
         else -> cs.outlineVariant
     }
