@@ -1,6 +1,7 @@
 package com.gwahakbot.app.games
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -142,7 +143,7 @@ fun MergeGame(onExit: () -> Unit, pay: (onPaid: () -> Unit) -> Unit) {
             fontSize = 20.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(6.dp),
         )
         Box(
-            Modifier.fillMaxWidth().padding(12.dp).aspectRatio(1f).clip(RoundedCornerShape(16.dp)).background(Color(0xFF1B2B45)).padding(8.dp)
+            Modifier.fillMaxWidth().padding(12.dp).aspectRatio(1f).clip(RoundedCornerShape(16.dp)).background(com.gwahakbot.app.ui.clayColors().board).border(2.dp, com.gwahakbot.app.ui.clayColors().boardEdge, RoundedCornerShape(16.dp)).padding(8.dp)
                 .pointerInput(seed) {
                     var dx = 0f; var dy = 0f
                     detectDragGestures(
@@ -163,14 +164,14 @@ fun MergeGame(onExit: () -> Unit, pay: (onPaid: () -> Unit) -> Unit) {
                             val v = engine[r, c]
                             Box(
                                 Modifier.weight(1f).fillMaxSize().clip(RoundedCornerShape(12.dp))
-                                    .background(if (v == 0) Color(0xFF2A3B57) else STAGE_COLORS[(v - 1) % STAGE_COLORS.size]),
+                                    .background(if (v == 0) com.gwahakbot.app.ui.clayColors().boardCell else STAGE_COLORS[(v - 1) % STAGE_COLORS.size]),
                                 contentAlignment = Alignment.Center,
                             ) {
                                 if (v > 0) {
                                     val s = lv.stages[(v - 1).coerceAtMost(lv.stages.size - 1)]
                                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                         com.gwahakbot.app.ui.ClayGlyph(s.icon, s.emoji, 44.dp)
-                                        Text(L.t(s.name), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color(0xFF1B2B45), maxLines = 1, textAlign = TextAlign.Center)
+                                        Text(L.t(s.name), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color(0xFF3B2F2A), maxLines = 1, textAlign = TextAlign.Center)
                                     }
                                 }
                             }

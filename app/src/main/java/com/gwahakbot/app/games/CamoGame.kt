@@ -110,7 +110,7 @@ fun CamoGame(onExit: () -> Unit, pay: (onPaid: () -> Unit) -> Unit) {
             val side = minOf(maxWidth, maxHeight)
             val bg = background?.let { rememberPhoto(it.file, 900) }
             Box(
-                Modifier.size(side).clip(RoundedCornerShape(14.dp)).background(Color(0xFF2E4D2E))
+                Modifier.size(side).clip(RoundedCornerShape(14.dp)).background(Color(0xFF2E4D2E)).border(3.dp, com.gwahakbot.app.ui.clayColors().boardEdge, RoundedCornerShape(14.dp))
                     .pointerInput(seed, hiders) {
                         detectTapGestures { pos ->
                             val w = size.width.toFloat()

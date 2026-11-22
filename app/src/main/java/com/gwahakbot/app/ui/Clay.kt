@@ -75,6 +75,11 @@ class ClayColors(
     val bg: Color, val card: Color, val cardBorder: Color, val ink: Color, val inkSoft: Color,
     val primary: Color, val primaryEdge: Color, val onPrimary: Color, val dark: Boolean,
 ) {
+    /** 게임판: 따뜻한 모래색 판 + 크림 칸 + 테두리 */
+    val board: Color get() = if (dark) Color(0xFF2B241F) else Color(0xFFF3E6D6)
+    val boardCell: Color get() = if (dark) Color(0xFF3A312A) else Color(0xFFFFFDF8)
+    val boardEdge: Color get() = if (dark) Color(0xFF4A3F36) else Color(0xFFE2CFBA)
+
     /** 어두운 모드에서는 파스텔 타일을 살짝 눌러 눈부시지 않게. */
     fun tile(p: Pastel): Color = if (dark) p.ink.copy(alpha = 0.28f) else p.tile
     fun accent(p: Pastel): Color = if (dark) p.tile else p.ink
@@ -266,7 +271,7 @@ fun ClayTopBar(title: String, back: String, onBack: () -> Unit, trailing: String
                 .clickable(onClick = onBack).padding(horizontal = 14.dp, vertical = 8.dp),
         )
         Spacer(Modifier.width(12.dp))
-        Text(title, color = c.ink, fontSize = 19.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
-        if (trailing != null) ClayText(trailing, color = c.ink, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+        Text(title, color = c.ink, fontSize = 17.sp, lineHeight = 20.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f), maxLines = 2, overflow = TextOverflow.Ellipsis)
+        if (trailing != null) ClayText(trailing, color = c.ink, fontSize = 15.sp, fontWeight = FontWeight.Bold)
     }
 }

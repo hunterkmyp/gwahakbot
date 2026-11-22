@@ -371,18 +371,19 @@ private fun HabitatGame(onExit: () -> Unit, pay: (onPaid: () -> Unit) -> Unit) {
         )
         Row(Modifier.fillMaxWidth().padding(12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             lv.habitats.forEach { h ->
-                Button(
+                com.gwahakbot.app.ui.ClayButton(
+                    "",
                     onClick = {
                         if (h == habitat) next(true, L.t("딩동댕!") + " " + L.t(creature.name) + " → " + h.emoji + " " + L.t(h.label))
                         else next(false, L.t("아쉬워요.") + " " + L.t(creature.name) + " → " + habitat.emoji + " " + L.t(habitat.label))
                     },
-                    modifier = Modifier.weight(1f).height(96.dp),
-                    shape = RoundedCornerShape(16.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = h.color(), contentColor = Color.White),
+                    modifier = Modifier.weight(1f),
+                    pastel = h.pastel(),
+                    height = 96.dp,
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        com.gwahakbot.app.ui.ClayGlyph("clay_hab_" + h.name.lowercase(), h.emoji, 40.dp)
-                        Text(L.t(h.label), fontSize = 14.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, maxLines = 2)
+                        com.gwahakbot.app.ui.ClayGlyph("clay_hab_" + h.name.lowercase(), h.emoji, 44.dp)
+                        Text(L.t(h.label), color = clayColors().accent(h.pastel()), fontSize = 14.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, maxLines = 2)
                     }
                 }
             }
@@ -390,11 +391,11 @@ private fun HabitatGame(onExit: () -> Unit, pay: (onPaid: () -> Unit) -> Unit) {
     }
 }
 
-private fun Habitat.color(): Color = when (this) {
-    Habitat.SEA -> Color(0xFF1565C0)
-    Habitat.WATER -> Color(0xFF00897B)
-    Habitat.FOREST -> Color(0xFF2E7D32)
-    Habitat.SAVANNA -> Color(0xFFC58A00)
+private fun Habitat.pastel(): Pastel = when (this) {
+    Habitat.SEA -> ClayPalette.Sky
+    Habitat.WATER -> ClayPalette.Mint
+    Habitat.FOREST -> ClayPalette.Sage
+    Habitat.SAVANNA -> ClayPalette.Butter
 }
 
 // ───────────── 3. 도감 짝 맞추기 ─────────────
@@ -476,13 +477,14 @@ private fun MemoryGame(onExit: () -> Unit, pay: (onPaid: () -> Unit) -> Unit) {
                         val faceUp = card.key in open || isMatched
                         Box(
                             Modifier.weight(1f).fillMaxSize().clip(RoundedCornerShape(14.dp))
-                                .background(if (faceUp) Color(0xFF1B2B45) else Color(0xFF5B8DEF))
+                                .background(if (faceUp) clayColors().boardCell else clayColors().tile(ClayPalette.Lavender))
+                                .border(2.dp, if (faceUp) clayColors().boardEdge else clayColors().accent(ClayPalette.Lavender).copy(alpha = 0.4f), RoundedCornerShape(14.dp))
                                 .alpha(if (isMatched) 0.45f else 1f)
                                 .clickable(enabled = !faceUp && open.size < 2) { open.add(card.key) },
                             contentAlignment = Alignment.Center,
                         ) {
                             when {
-                                !faceUp -> Text("?", fontSize = 36.sp, color = Color.White, fontWeight = FontWeight.Bold)
+                                !faceUp -> Text("?", fontSize = 36.sp, color = clayColors().accent(ClayPalette.Lavender), fontWeight = FontWeight.Bold)
                                 card.isPhoto -> {
                                     val bmp = rememberPhoto(card.photo)
                                     bmp?.let { Image(it, contentDescription = L.t(card.creature.name), contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize()) }
@@ -494,7 +496,7 @@ private fun MemoryGame(onExit: () -> Unit, pay: (onPaid: () -> Unit) -> Unit) {
                                     )
                                 }
                                 else -> Text(
-                                    L.t(card.creature.name), color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold,
+                                    L.t(card.creature.name), color = clayColors().ink, fontSize = 20.sp, fontWeight = FontWeight.Bold,
                                     textAlign = TextAlign.Center, modifier = Modifier.padding(6.dp),
                                 )
                             }

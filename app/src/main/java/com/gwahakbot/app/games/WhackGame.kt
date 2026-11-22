@@ -126,7 +126,7 @@ fun WhackGame(onExit: () -> Unit, pay: (onPaid: () -> Unit) -> Unit) {
                         val p = pops.firstOrNull { it.hole == hole }
                         Box(
                             Modifier.weight(1f).aspectRatio(1f).clip(CircleShape)
-                                .background(if (hitFlash == hole) Color(0xFF43A047) else Color(0xFF4E342E))
+                                .background(if (hitFlash == hole) Color(0xFF43A047) else Color(0xFFB98B63))
                                 .clickable(enabled = p != null) {
                                     val q = p ?: return@clickable
                                     pops.remove(q)
@@ -146,7 +146,7 @@ fun WhackGame(onExit: () -> Unit, pay: (onPaid: () -> Unit) -> Unit) {
                                     )
                                 }
                             } else {
-                                Box(Modifier.fillMaxWidth(0.7f).aspectRatio(2.2f).clip(RoundedCornerShape(50)).background(Color(0xFF2E1B16)))
+                                Box(Modifier.fillMaxWidth(0.7f).aspectRatio(2.2f).clip(RoundedCornerShape(50)).background(Color(0xFF7A5238)))
                             }
                         }
                     }

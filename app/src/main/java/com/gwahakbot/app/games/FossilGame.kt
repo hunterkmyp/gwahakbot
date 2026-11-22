@@ -101,7 +101,7 @@ fun FossilGame(onExit: () -> Unit, pay: (onPaid: () -> Unit) -> Unit) {
         BoxWithConstraints(Modifier.fillMaxWidth().weight(1f).padding(12.dp), contentAlignment = Alignment.Center) {
             if (tick < 0) return@BoxWithConstraints
             val cell = minOf(maxWidth / engine.cols, maxHeight / engine.rows)
-            Column(Modifier.clip(RoundedCornerShape(10.dp)).background(Color(0xFF5D4037))) {
+            Column(Modifier.clip(RoundedCornerShape(16.dp)).background(com.gwahakbot.app.ui.clayColors().boardEdge).padding(3.dp)) {
                 for (r in 0 until engine.rows) {
                     Row {
                         for (c in 0 until engine.cols) {
@@ -111,9 +111,9 @@ fun FossilGame(onExit: () -> Unit, pay: (onPaid: () -> Unit) -> Unit) {
                                 Modifier.size(cell).padding(1.5.dp).clip(RoundedCornerShape(6.dp))
                                     .background(
                                         when {
-                                            engine.broken[i] -> Color(0xFFE57373)
-                                            isOpen -> Color(0xFFF3E5C8)
-                                            else -> Color(0xFF8D6E63)
+                                            engine.broken[i] -> com.gwahakbot.app.ui.clayColors().tile(com.gwahakbot.app.ui.ClayPalette.Coral)
+                                            isOpen -> com.gwahakbot.app.ui.clayColors().boardCell
+                                            else -> Color(0xFFCFA882)
                                         },
                                     )
                                     // 길게 누르면 붓 표시(버튼 대신 써도 된다)
@@ -149,10 +149,5 @@ fun FossilGame(onExit: () -> Unit, pay: (onPaid: () -> Unit) -> Unit) {
 
 @Composable
 private fun ModeButton(label: String, on: Boolean, modifier: Modifier, onClick: () -> Unit) {
-    Button(
-        onClick = onClick, modifier = modifier.height(56.dp), shape = RoundedCornerShape(16.dp),
-        colors = ButtonDefaults.buttonColors(
-            containerColor = if (on) Color(0xFFF4511E) else Color(0xFF455A64), contentColor = Color.White,
-        ),
-    ) { com.gwahakbot.app.ui.ClayText(label, color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.Bold) }
+    com.gwahakbot.app.ui.ClayButton(label, onClick, modifier, pastel = if (on) null else com.gwahakbot.app.ui.ClayPalette.Clay)
 }

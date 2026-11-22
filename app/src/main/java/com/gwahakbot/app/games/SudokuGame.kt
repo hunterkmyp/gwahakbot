@@ -85,7 +85,7 @@ fun SudokuGame(onExit: () -> Unit, pay: (onPaid: () -> Unit) -> Unit) {
         BoxWithConstraints(Modifier.fillMaxWidth().weight(1f).padding(12.dp), contentAlignment = Alignment.Center) {
             if (tick < 0) return@BoxWithConstraints
             val cell = minOf(maxWidth, maxHeight) / engine.n
-            Column(Modifier.border(3.dp, Color(0xFF5B8DEF), RoundedCornerShape(8.dp)).clip(RoundedCornerShape(8.dp))) {
+            Column(Modifier.border(3.dp, com.gwahakbot.app.ui.clayColors().boardEdge, RoundedCornerShape(8.dp)).clip(RoundedCornerShape(8.dp))) {
                 for (r in 0 until engine.n) {
                     Row {
                         for (c in 0 until engine.n) {
@@ -97,13 +97,13 @@ fun SudokuGame(onExit: () -> Unit, pay: (onPaid: () -> Unit) -> Unit) {
                                 Modifier.size(cell)
                                     .background(
                                         when {
-                                            selected == i -> Color(0xFFFFE082)
-                                            i in bad -> Color(0xFFEF9A9A)
-                                            boxShade -> Color(0xFF1B2B45)
-                                            else -> Color(0xFF243A5E)
+                                            selected == i -> com.gwahakbot.app.ui.clayColors().tile(com.gwahakbot.app.ui.ClayPalette.Butter)
+                                            i in bad -> com.gwahakbot.app.ui.clayColors().tile(com.gwahakbot.app.ui.ClayPalette.Coral)
+                                            boxShade -> com.gwahakbot.app.ui.clayColors().board
+                                            else -> com.gwahakbot.app.ui.clayColors().boardCell
                                         },
                                     )
-                                    .border(0.5.dp, Color(0x55FFFFFF))
+                                    .border(0.5.dp, com.gwahakbot.app.ui.clayColors().boardEdge)
                                     .clickable(enabled = !engine.given[i]) { selected = i; tick++ },
                                 contentAlignment = Alignment.Center,
                             ) {
@@ -119,7 +119,7 @@ fun SudokuGame(onExit: () -> Unit, pay: (onPaid: () -> Unit) -> Unit) {
         Row(Modifier.fillMaxWidth().padding(12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             animals.forEachIndexed { k, a ->
                 Column(
-                    Modifier.weight(1f).clip(RoundedCornerShape(12.dp)).background(Color(0xFF2B4C8C))
+                    Modifier.weight(1f).clip(RoundedCornerShape(12.dp)).background(com.gwahakbot.app.ui.clayColors().tile(com.gwahakbot.app.ui.ClayPalette.Sky))
                         .clickable {
                             val s = selected ?: return@clickable
                             engine.board[s] = k + 1; moves++; tick++
@@ -127,14 +127,14 @@ fun SudokuGame(onExit: () -> Unit, pay: (onPaid: () -> Unit) -> Unit) {
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     AnimalChip(a, 48.dp)
-                    Text(L.t(a.name), color = Color.White, fontSize = 11.sp, maxLines = 1, textAlign = TextAlign.Center)
+                    Text(L.t(a.name), color = com.gwahakbot.app.ui.clayColors().ink, fontSize = 11.sp, maxLines = 1, textAlign = TextAlign.Center)
                 }
             }
             Column(
-                Modifier.weight(1f).aspectRatio(0.8f).clip(RoundedCornerShape(12.dp)).background(Color(0xFF455A64))
+                Modifier.weight(1f).aspectRatio(0.8f).clip(RoundedCornerShape(12.dp)).background(com.gwahakbot.app.ui.clayColors().tile(com.gwahakbot.app.ui.ClayPalette.Clay))
                     .clickable { val s = selected ?: return@clickable; engine.board[s] = 0; tick++ },
                 horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
-            ) { Text("⌫", fontSize = 26.sp, color = Color.White, fontWeight = FontWeight.Bold) }
+            ) { Text("⌫", fontSize = 26.sp, color = com.gwahakbot.app.ui.clayColors().accent(com.gwahakbot.app.ui.ClayPalette.Clay), fontWeight = FontWeight.Bold) }
         }
     }
 }
@@ -142,7 +142,7 @@ fun SudokuGame(onExit: () -> Unit, pay: (onPaid: () -> Unit) -> Unit) {
 @Composable
 private fun AnimalChip(c: Creature, size: Dp, faded: Boolean = false) {
     val bmp = rememberPhoto(c.file, 160)
-    Box(Modifier.size(size).clip(RoundedCornerShape(10.dp)).background(Color(0xFF2A3B57)).alpha(if (faded) 0.6f else 1f)) {
+    Box(Modifier.size(size).clip(RoundedCornerShape(10.dp)).background(com.gwahakbot.app.ui.clayColors().boardCell).alpha(if (faded) 0.6f else 1f)) {
         bmp?.let { Image(it, contentDescription = L.t(c.name), contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize()) }
     }
 }

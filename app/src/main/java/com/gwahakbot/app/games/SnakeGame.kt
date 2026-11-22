@@ -192,7 +192,7 @@ fun SnakeGame(onExit: () -> Unit, pay: (onPaid: () -> Unit) -> Unit) {
             val cell: Dp = minOf(maxWidth / engine.cols, maxHeight / engine.rows)
             Box(
                 Modifier.width(cell * engine.cols).height(cell * engine.rows).clip(RoundedCornerShape(10.dp))
-                    .background(Color(0xFF1D3B2A)).border(2.dp, Color(0xFF66BB6A), RoundedCornerShape(10.dp)),
+                    .background(com.gwahakbot.app.ui.clayColors().tile(com.gwahakbot.app.ui.ClayPalette.Sage)).border(3.dp, com.gwahakbot.app.ui.clayColors().accent(com.gwahakbot.app.ui.ClayPalette.Sage).copy(alpha = 0.5f), RoundedCornerShape(10.dp)),
             ) {
                 engine.foods.forEach { (c, f) ->
                     val creature = if (f.first) goods.getOrNull(f.second) else bads.getOrNull(f.second)
@@ -231,8 +231,5 @@ private fun SnakeTile(c: Creature, modifier: Modifier, size: Dp, ring: Color = C
 
 @Composable
 private fun DirButton(label: String, onClick: () -> Unit) {
-    Button(
-        onClick = onClick, modifier = Modifier.size(width = 76.dp, height = 52.dp), shape = RoundedCornerShape(14.dp),
-        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2B4C8C), contentColor = Color.White),
-    ) { Text(label, fontSize = 22.sp, fontWeight = FontWeight.Bold) }
+    com.gwahakbot.app.ui.ClayButton(label, onClick, Modifier.size(width = 76.dp, height = 52.dp), pastel = com.gwahakbot.app.ui.ClayPalette.Sky)
 }

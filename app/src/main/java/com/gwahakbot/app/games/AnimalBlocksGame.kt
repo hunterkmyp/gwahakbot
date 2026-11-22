@@ -130,7 +130,7 @@ private fun PhotoBlock(file: String, kind: Int, size: Dp) {
     }
     Box(
         Modifier.size(size).clip(RoundedCornerShape(8.dp)).background(KIND_BORDER[kind % KIND_BORDER.size]).padding(2.dp)
-            .clip(RoundedCornerShape(6.dp)).background(Color(0xFF2A3B57)),
+            .clip(RoundedCornerShape(6.dp)).background(com.gwahakbot.app.ui.clayColors().boardCell),
     ) {
         bmp?.let { Image(it, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize()) }
     }
@@ -218,7 +218,7 @@ private fun BlocksBoard(
                 Text("🎉", fontSize = 64.sp)
                 Text(L.t("판이 꽉 찼어요!"), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
                 Text(L.t("점수") + " ${engine.score}  ·  " + L.t("지운 블록") + " ${engine.cleared}", style = MaterialTheme.typography.titleMedium)
-                Button(onClick = onAgain, modifier = Modifier.fillMaxWidth().height(56.dp)) { Text(L.t("한 번 더") + "  🍪 $GAME_COST", fontSize = 18.sp) }
+                com.gwahakbot.app.ui.ClayButton(L.t("한 번 더") + "  🍪 $GAME_COST", onAgain, Modifier.fillMaxWidth())
                 ClayButton(L.t("난이도 다시 고르기"), onLevels, Modifier.fillMaxWidth(), pastel = ClayPalette.Sky)
                 ClayButton(L.t("놀이터로 돌아가기"), onExit, Modifier.fillMaxWidth(), pastel = ClayPalette.Clay)
             }
@@ -262,7 +262,7 @@ private fun BlocksBoard(
             comboText?.let {
                 Text(
                     it, color = Color.White, fontSize = 28.sp, fontWeight = FontWeight.ExtraBold,
-                    modifier = Modifier.clip(RoundedCornerShape(12.dp)).background(Color(0xCCF4511E)).padding(horizontal = 18.dp, vertical = 8.dp),
+                    modifier = Modifier.clip(RoundedCornerShape(12.dp)).background(com.gwahakbot.app.ui.clayColors().primary.copy(alpha = 0.9f)).padding(horizontal = 18.dp, vertical = 8.dp),
                 )
             }
         }

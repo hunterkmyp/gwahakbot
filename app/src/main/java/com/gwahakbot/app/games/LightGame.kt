@@ -150,7 +150,7 @@ fun LightGame(onExit: () -> Unit, pay: (onPaid: () -> Unit) -> Unit) {
         )
         Box(
             Modifier.fillMaxWidth().weight(1f).padding(12.dp).clip(RoundedCornerShape(14.dp))
-                .background(Brush.verticalGradient(listOf(Color(0xFF0D1B3D), Color(0xFF26457A))))
+                .background(Brush.verticalGradient(listOf(Color(0xFF4A6FA8), Color(0xFF8DB4E2))))
                 .pointerInput(seed) {
                     detectDragGestures { change, _ -> st.px = (change.position.x / size.width).coerceIn(st.paddleW / 2, 1 - st.paddleW / 2) }
                 }
