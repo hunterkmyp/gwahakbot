@@ -122,7 +122,7 @@ fun SnakeGame(onExit: () -> Unit, pay: (onPaid: () -> Unit) -> Unit) {
         }
     }
     val engine = remember(seed) {
-        SnakeEngine(8, 11, lv.wrap).also { e ->
+        SnakeEngine(6, 8, lv.wrap).also { e ->
             e.placeFoods(1, lv.bad, { Random.nextInt(goods.size) }, { Random.nextInt(bads.size) })
         }
     }
@@ -196,7 +196,7 @@ fun SnakeGame(onExit: () -> Unit, pay: (onPaid: () -> Unit) -> Unit) {
             ) {
                 engine.foods.forEach { (c, f) ->
                     val creature = if (f.first) goods.getOrNull(f.second) else bads.getOrNull(f.second)
-                    if (creature != null) SnakeTile(creature, Modifier.offset(cell * c.x, cell * c.y), cell)
+                    if (creature != null) SnakeTile(creature, Modifier.offset(cell * c.x, cell * c.y), cell, label = true)
                 }
                 engine.body.forEachIndexed { i, c ->
                     if (i == 0 && player != null) SnakeTile(player, Modifier.offset(cell * c.x, cell * c.y), cell, ring = Color(0xFFFFD54F))
@@ -218,10 +218,14 @@ fun SnakeGame(onExit: () -> Unit, pay: (onPaid: () -> Unit) -> Unit) {
 }
 
 @Composable
-private fun SnakeTile(c: Creature, modifier: Modifier, size: Dp, ring: Color = Color.White) {
-    val bmp = rememberPhoto(c.file, 120)
-    Box(modifier.size(size).padding(1.dp).clip(CircleShape).background(ring).padding(2.dp).clip(CircleShape)) {
+private fun SnakeTile(c: Creature, modifier: Modifier, size: Dp, ring: Color = Color.White, label: Boolean = false) {
+    val bmp = rememberPhoto(c.file, 240)
+    Box(modifier.size(size).padding(2.dp).clip(RoundedCornerShape(14.dp)).background(ring).padding(3.dp).clip(RoundedCornerShape(11.dp))) {
         bmp?.let { Image(it, contentDescription = L.t(c.name), contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize()) }
+        if (label) Text(
+            L.t(c.name), color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold, maxLines = 1, textAlign = TextAlign.Center,
+            modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().background(Color(0x99000000)),
+        )
     }
 }
 

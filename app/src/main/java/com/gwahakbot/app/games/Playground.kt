@@ -78,7 +78,7 @@ import kotlinx.coroutines.withContext
 private enum class Game { BLOCKS, WHACK, MERGE, SNAKE, HABITAT, MEMORY, SUDOKU, FOSSIL, CAMO, LIGHT }
 
 /** 게임 한 판에 드는 쿠키. */
-const val GAME_COST = 10
+const val GAME_COST = 5
 
 @Composable
 fun PlaygroundScreen(onClose: () -> Unit) {
