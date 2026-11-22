@@ -248,3 +248,18 @@ fun ClayTopBar(title: String, back: String, onBack: () -> Unit, trailing: String
         if (trailing != null) ClayText(trailing, color = c.ink, fontSize = 15.sp, fontWeight = FontWeight.Bold)
     }
 }
+
+
+/** 진한 원색 하나 → 점토 파스텔 버튼(연한 바탕 + 같은 계열 진한 글씨). 밝은/어두운 모드 둘 다. */
+@Composable
+fun clayTone(base: Color): Pair<Color, Color> {
+    val dark = isSystemInDarkTheme()
+    return if (dark) androidx.compose.ui.graphics.lerp(base, Color(0xFF27221E), 0.62f) to androidx.compose.ui.graphics.lerp(base, Color.White, 0.72f)
+    else androidx.compose.ui.graphics.lerp(base, Color(0xFFFFF8EE), 0.80f) to androidx.compose.ui.graphics.lerp(base, Color(0xFF2A1E18), 0.35f)
+}
+
+@Composable
+fun clayButtonColors(base: Color): androidx.compose.material3.ButtonColors {
+    val (tile, ink) = clayTone(base)
+    return androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = tile, contentColor = ink)
+}

@@ -91,7 +91,7 @@ fun CollectionScreen(
                     onClick = { tab = c.index },
                     modifier = Modifier.fillMaxWidth().height(84.dp),
                     shape = RoundedCornerShape(20.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = c.color, contentColor = Color.White),
+                    colors = com.gwahakbot.app.ui.clayButtonColors(c.color),
                 ) {
                     androidx.compose.foundation.layout.Row(
                         verticalAlignment = Alignment.CenterVertically,

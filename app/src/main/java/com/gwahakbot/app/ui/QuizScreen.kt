@@ -366,7 +366,7 @@ private fun RowScope.ActionButton(text: String, color: Color, icon: Int, onClick
         onClick = onClick,
         modifier = Modifier.weight(1f).height(60.dp),
         shape = RoundedCornerShape(14.dp),
-        colors = ButtonDefaults.buttonColors(containerColor = color, contentColor = Color.White),
+        colors = com.gwahakbot.app.ui.clayButtonColors(color),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 8.dp, vertical = 4.dp),
     ) {
         IconChip(icon, 38.dp)

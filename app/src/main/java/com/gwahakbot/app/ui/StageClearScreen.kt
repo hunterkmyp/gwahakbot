@@ -97,7 +97,7 @@ fun StageClearScreen(
             onClick = onDone,
             modifier = Modifier.fillMaxWidth().height(56.dp),
             shape = RoundedCornerShape(16.dp),
-            colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = Color(0xFF2FBF71), contentColor = Color.White)
+            colors = com.gwahakbot.app.ui.clayButtonColors(Color(0xFF2FBF71))
         ) { Text("지도로 가기", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold) }
     }
 }

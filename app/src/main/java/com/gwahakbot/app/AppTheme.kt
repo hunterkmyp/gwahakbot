@@ -21,24 +21,24 @@ import androidx.compose.ui.unit.sp
 // 과학봇 색표. 값은 docs/07_디자인규칙.md 와 같아야 합니다. 색을 바꿀 때는 두 곳을 함께 고칩니다.
 // 화면에서 색을 직접 쓰지 말고 MaterialTheme.colorScheme 또는 아래 공용 색을 씁니다.
 
-val GwahakPrimary = Color(0xFF0B6CF2)
-val GwahakPrimaryLight = Color(0xFFE6F0FE)
-val GwahakPrimaryDark = Color(0xFF0A4FB3)
+val GwahakPrimary = Color(0xFFE8743B)
+val GwahakPrimaryLight = Color(0xFFFFE6D5)
+val GwahakPrimaryDark = Color(0xFFA9481C)
 val GwahakAccentPoint = Color(0xFFFFB020)   // 쿠키·보상 전용
 val GwahakSuccess = Color(0xFF22A06B)       // 정답·완료
 val GwahakError = Color(0xFFE5484D)         // 오답·경고 전용
-val GwahakTextPrimary = Color(0xFF1F2937)
-val GwahakTextSecondary = Color(0xFF6B7280)
-val GwahakBackground = Color(0xFFF4F7FC)   // 바탕: 아주 연한 하늘색(카드가 떠 보이게)
-val GwahakSurface = Color(0xFFF5F7FA)
-val GwahakBorder = Color(0xFFE3E7ED)
+val GwahakTextPrimary = Color(0xFF3B2F2A)
+val GwahakTextSecondary = Color(0xFF8A7B70)
+val GwahakBackground = Color(0xFFFFF8EE)   // 바탕: 아주 연한 하늘색(카드가 떠 보이게)
+val GwahakSurface = Color(0xFFFBF1E4)
+val GwahakBorder = Color(0xFFF0E4D6)
 
-val GwahakDarkBackground = Color(0xFF0F1620)
-val GwahakDarkSurface = Color(0xFF1A2330)
-val GwahakDarkTextPrimary = Color(0xFFF3F4F6)
-val GwahakDarkTextSecondary = Color(0xFF9CA3AF)
-val GwahakDarkBorder = Color(0xFF2E3B4E)    // 다크: 카드 테두리(카드 색과 구분되도록 한 단계 밝게)
-val GwahakDarkPrimary = Color(0xFF5B9DFF)   // 다크: 어두운 바탕에서 글씨·버튼이 또렷하도록 밝은 파랑
+val GwahakDarkBackground = Color(0xFF1C1916)
+val GwahakDarkSurface = Color(0xFF27221E)
+val GwahakDarkTextPrimary = Color(0xFFF6EFE7)
+val GwahakDarkTextSecondary = Color(0xFFBFB3A6)
+val GwahakDarkBorder = Color(0xFF3A332D)    // 다크: 카드 테두리(카드 색과 구분되도록 한 단계 밝게)
+val GwahakDarkPrimary = Color(0xFFFF9F68)   // 다크: 어두운 바탕에서 글씨·버튼이 또렷하도록 밝은 파랑
 
 private val LightScheme = lightColorScheme(
     primary = GwahakPrimary,
@@ -58,17 +58,17 @@ private val LightScheme = lightColorScheme(
     surfaceVariant = GwahakSurface,
     onSurfaceVariant = GwahakTextSecondary,
     outline = GwahakBorder,
-    outlineVariant = Color(0xFFDCE3EC),
+    outlineVariant = Color(0xFFEADCCB),
     // 카드 바탕: 기본 보라빛 대신 민트·크림 계열로 밝고 깨끗하게
-    secondaryContainer = Color(0xFFE4F6EF),
+    secondaryContainer = Color(0xFFD5F2E4),
     onSecondaryContainer = Color(0xFF17483A),
     tertiaryContainer = Color(0xFFFFF1D6),
     onTertiaryContainer = Color(0xFF6B4300),
     surfaceContainerLowest = Color.White,
-    surfaceContainerLow = Color(0xFFF9FBFE),
+    surfaceContainerLow = Color(0xFFFFFBF5),
     surfaceContainer = Color.White,
-    surfaceContainerHigh = Color(0xFFF1F5FA),
-    surfaceContainerHighest = Color(0xFFE9EEF5)
+    surfaceContainerHigh = Color(0xFFFBF1E4),
+    surfaceContainerHighest = Color(0xFFF3E6D6)
 )
 
 private val DarkScheme = darkColorScheme(
@@ -84,22 +84,22 @@ private val DarkScheme = darkColorScheme(
     onError = Color.White,
     background = GwahakDarkBackground,
     onBackground = GwahakDarkTextPrimary,
-    surface = Color(0xFF151E2A),
+    surface = Color(0xFF221E1A),
     onSurface = GwahakDarkTextPrimary,
     surfaceVariant = GwahakDarkSurface,
     onSurfaceVariant = GwahakDarkTextSecondary,
     outline = GwahakDarkBorder,
-    outlineVariant = Color(0xFF263244),
+    outlineVariant = Color(0xFF332C26),
     // 다크 카드: 칙칙한 회보라 대신 깊은 청록·남색 계열
-    secondaryContainer = Color(0xFF173341),
+    secondaryContainer = Color(0xFF26372E),
     onSecondaryContainer = Color(0xFFD5F1EA),
-    tertiaryContainer = Color(0xFF272C5C),
+    tertiaryContainer = Color(0xFF3A3020),
     onTertiaryContainer = Color(0xFFE6E4FF),
-    surfaceContainerLowest = Color(0xFF0B111A),
-    surfaceContainerLow = Color(0xFF131B26),
-    surfaceContainer = Color(0xFF17202C),
-    surfaceContainerHigh = Color(0xFF1C2735),
-    surfaceContainerHighest = Color(0xFF223042)
+    surfaceContainerLowest = Color(0xFF151210),
+    surfaceContainerLow = Color(0xFF1F1B18),
+    surfaceContainer = Color(0xFF27221E),
+    surfaceContainerHigh = Color(0xFF2E2823),
+    surfaceContainerHighest = Color(0xFF362F29)
 )
 
 // 글꼴: 프리텐다드 (SIL 오픈 폰트 라이선스, 라이선스 전문은 docs/08_프리텐다드_라이선스.txt)

@@ -205,7 +205,7 @@ fun LabScreen() {
                     onClick = { subject = s },
                     modifier = Modifier.fillMaxWidth().height(96.dp),
                     shape = RoundedCornerShape(20.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = s.color(), contentColor = Color.White),
+                    colors = com.gwahakbot.app.ui.clayButtonColors(s.color()),
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                         IconChip(s.iconRes(), 68.dp)
@@ -223,14 +223,14 @@ fun LabScreen() {
                 onClick = { showRoom = true },
                 modifier = Modifier.fillMaxWidth().height(56.dp),
                 shape = RoundedCornerShape(16.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF7B4FD0), contentColor = Color.White),
+                colors = com.gwahakbot.app.ui.clayButtonColors(Color(0xFF7B4FD0)),
             ) { Text(androidx.compose.ui.res.stringResource(com.gwahakbot.app.R.string.lab_decorate_my_lab), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold) }
             // 놀이터: 머리를 쓰는 짧은 게임(서식지 찾기·먹이사슬 잇기·짝 맞추기)
             Button(
                 onClick = { showPlay = true },
                 modifier = Modifier.fillMaxWidth().height(56.dp),
                 shape = RoundedCornerShape(16.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFF4511E), contentColor = Color.White),
+                colors = com.gwahakbot.app.ui.clayButtonColors(Color(0xFFF4511E)),
             ) { Text("🎮 " + com.gwahakbot.app.ui.L.t("놀이터"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold) }
         } else {
             // 2단계: 고른 과목의 실험 목록

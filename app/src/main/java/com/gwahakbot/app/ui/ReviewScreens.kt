@@ -81,7 +81,7 @@ fun ReviewIntroScreen(
             onClick = onStart,
             modifier = Modifier.fillMaxWidth().height(56.dp),
             shape = RoundedCornerShape(16.dp),
-            colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = Color(0xFF2FBF71), contentColor = Color.White)
+            colors = com.gwahakbot.app.ui.clayButtonColors(Color(0xFF2FBF71))
         ) { Text("복습 시작", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold) }
         Spacer(Modifier.height(8.dp))
         OutlinedButton(onClick = onSkip, modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(16.dp)) { Text("쉬어 가기") }
@@ -173,7 +173,7 @@ fun ReviewDoneScreen(
             onClick = onDone,
             modifier = Modifier.fillMaxWidth().height(56.dp),
             shape = RoundedCornerShape(16.dp),
-            colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = Color(0xFF2FBF71), contentColor = Color.White)
+            colors = com.gwahakbot.app.ui.clayButtonColors(Color(0xFF2FBF71))
         ) { Text("지도로 가기", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold) }
     }
 }
