@@ -325,6 +325,7 @@ fun QuizScreen(
                 expression = if (right) "happy" else "cheer",
                 line = line,
                 answerText = current.choices[current.correctIndex],
+                pickedText = selected?.let { current.choices.getOrNull(it) },
                 explanation = current.question.explanation,
                 isLast = flow.next().isDone,
                 onReport = { reason ->
@@ -404,6 +405,7 @@ private fun ResultPanel(
     expression: String,
     line: String?,
     answerText: String,
+    pickedText: String? = null,
     explanation: String,
     isLast: Boolean,
     onReport: (reason: String) -> Unit,
@@ -413,87 +415,92 @@ private fun ResultPanel(
     var reported by remember { mutableStateOf(false) }
     val fill = if (right) correctFill else wrongFill
     val accent = if (right) correctLine else wrongLine
-    val dark = Color(0xFF202020)
+    val darkMode = androidx.compose.foundation.isSystemInDarkTheme()
+    val dark = if (darkMode) Color(0xFFF6EFE7) else Color(0xFF3B2F2A)
+    val soft = if (darkMode) Color(0xFFBFB3A6) else Color(0xFF8A7B70)
+    val card = if (darkMode) Color(0xFF27221E) else Color.White
+    val sheet = if (darkMode) Color(0xFF1F1B18) else Color(0xFFFFF8EE)
+    val bandFill = if (darkMode) (if (right) Color(0xFF1F3A2C) else Color(0xFF47241F)) else fill
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(20.dp))
-            .background(fill)
-            .padding(16.dp)
+            .clip(RoundedCornerShape(24.dp))
+            .background(sheet)
+            .border(2.dp, accent.copy(alpha = 0.35f), RoundedCornerShape(24.dp))
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        // 1) 결과 띠: 색은 이 한 줄에만
+        Row(
+            Modifier.fillMaxWidth().background(bandFill).padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
             androidx.compose.foundation.Image(
                 painter = androidx.compose.ui.res.painterResource(
                     if (right) com.gwahakbot.app.R.drawable.ic_mark_correct else com.gwahakbot.app.R.drawable.ic_mark_wrong
                 ),
                 contentDescription = null,
-                modifier = Modifier.size(34.dp)
+                modifier = Modifier.size(32.dp)
             )
-            Spacer(Modifier.width(8.dp))
+            Spacer(Modifier.width(10.dp))
             Text(
                 if (right) stringResource(R.string.quiz_correct) else stringResource(R.string.quiz_incorrect),
                 style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold,
-                color = accent
+                fontWeight = FontWeight.ExtraBold,
+                color = if (darkMode) Color.White else accent,
+                modifier = Modifier.weight(1f),
             )
+            MascotAvatar(mascotId = mascotId, nameKo = mascotName, size = 44.dp, expression = expression)
         }
-        Spacer(Modifier.height(8.dp))
-        Row(verticalAlignment = Alignment.Top) {
-            MascotAvatar(
-                mascotId = mascotId,
-                nameKo = mascotName,
-                size = 56.dp,
-                expression = expression
-            )
-            Spacer(Modifier.width(10.dp))
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    mascotName,
-                    style = MaterialTheme.typography.labelLarge,
-                    fontWeight = FontWeight.Bold,
-                    color = dark
-                )
-                if (line != null) {
-                    Spacer(Modifier.height(4.dp))
-                    Box(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(Color.White)
-                            .padding(horizontal = 12.dp, vertical = 8.dp)
-                    ) {
-                        Text(line, fontSize = 18.sp, lineHeight = 26.sp, color = dark)
-                    }
-                }
-            }
-        }
-        Spacer(Modifier.height(10.dp))
         Column(
             modifier = Modifier
-                .heightIn(max = 260.dp)
-                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 14.dp, vertical = 12.dp)
+                .heightIn(max = 300.dp)
+                .verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            if (!right) {
-                Text(
-                    stringResource(R.string.quiz_answer_label, answerText),
-                    fontSize = 22.sp,
-                    lineHeight = 30.sp,
-                    fontWeight = FontWeight.ExtraBold,
-                    color = dark
-                )
+            // 2) 정답 카드
+            Column(
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(card)
+                    .border(2.dp, correctLine.copy(alpha = 0.45f), RoundedCornerShape(18.dp)).padding(14.dp)
+            ) {
+                ResultTag(com.gwahakbot.app.ui.L.t("정답"), correctLine)
                 Spacer(Modifier.height(6.dp))
+                Text(answerText, fontSize = 22.sp, lineHeight = 30.sp, fontWeight = FontWeight.ExtraBold, color = dark)
+                if (!right && pickedText != null) {
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        com.gwahakbot.app.ui.L.t("내가 고른 답") + ": " + pickedText,
+                        fontSize = 15.sp, lineHeight = 21.sp, color = soft,
+                        textDecoration = androidx.compose.ui.text.style.TextDecoration.LineThrough,
+                    )
+                }
             }
-            Text(explanation, fontSize = 20.sp, lineHeight = 30.sp, fontWeight = FontWeight.Medium, color = dark)
+            // 3) 설명 카드
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(card).padding(14.dp)) {
+                ResultTag(com.gwahakbot.app.ui.L.t("왜 그럴까?"), Color(0xFFC2622D))
+                Spacer(Modifier.height(6.dp))
+                Text(explanation, fontSize = 18.sp, lineHeight = 29.sp, color = dark)
+            }
+            // 4) 마스코트 응원은 작게
+            if (line != null) {
+                Text(
+                    "$mascotName: $line",
+                    fontSize = 14.sp, lineHeight = 20.sp, color = soft,
+                    modifier = Modifier.padding(horizontal = 4.dp),
+                )
+            }
         }
-        Spacer(Modifier.height(8.dp))
+        Column(Modifier.padding(start = 14.dp, end = 14.dp, bottom = 14.dp)) {
         TextButton(onClick = { reportOpen = true }, enabled = !reported) {
-            IconText(if (reported) stringResource(R.string.quiz_reported) else stringResource(R.string.quiz_report_problem), color = dark)
+            IconText(if (reported) stringResource(R.string.quiz_reported) else stringResource(R.string.quiz_report_problem), color = soft)
         }
         Button(
             onClick = onNext,
-            colors = ButtonDefaults.buttonColors(containerColor = accent),
-            modifier = Modifier.fillMaxWidth()
+            colors = ButtonDefaults.buttonColors(containerColor = accent, contentColor = Color.White),
+            shape = RoundedCornerShape(16.dp),
+            modifier = Modifier.fillMaxWidth().height(54.dp)
         ) {
             Text(if (isLast) stringResource(R.string.quiz_finish) else stringResource(R.string.quiz_next))
+        }
         }
         if (reportOpen) {
             val reasons = listOf(
@@ -699,4 +706,13 @@ private fun cardReadAloudText(q: Question, context: android.content.Context): St
     val safety = if (m.safety.isNotBlank()) context.getString(R.string.quiz_tts_safety_format, m.safety) else ""
     val materials = m.materials.joinToString(", ")
     return context.getString(R.string.quiz_tts_card_format, q.question, materials, steps, safety)
+}
+
+
+@Composable
+private fun ResultTag(text: String, color: Color) {
+    Text(
+        text, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold,
+        modifier = Modifier.clip(RoundedCornerShape(50)).background(color).padding(horizontal = 10.dp, vertical = 3.dp),
+    )
 }
