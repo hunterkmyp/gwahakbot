@@ -378,6 +378,8 @@ private fun HomeShell(repo: GameDataRepository, store: ProfileStore) {
         }
     }
     if (showPlay) com.gwahakbot.app.games.PlaygroundScreen(onClose = { showPlay = false })
+    // 새 버전이 있으면 한 번 물어본다(문제를 푸는 중에는 방해하지 않는다).
+    com.gwahakbot.app.update.UpdatePrompt(show = !hideBar)
 }
 
 @Composable

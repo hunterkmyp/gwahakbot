@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update_title">A new version is ready</string>
+    <string name="update_body">Current %1$s → New %2$s\nYour study records stay after updating.</string>
+    <string name="update_now">Update</string>
+    <string name="update_later">Later</string>
+    <string name="update_downloading">Downloading…</string>
+    <string name="update_failed">Download failed. Check your internet and tap again.</string>
+</resources>
