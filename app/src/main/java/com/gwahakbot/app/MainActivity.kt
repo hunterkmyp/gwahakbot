@@ -32,6 +32,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.material3.Surface
 import androidx.compose.material3.NavigationBar
+import androidx.compose.foundation.background
 import androidx.compose.material3.NavigationBarItem
 import com.gwahakbot.app.ui.Text
 import androidx.compose.runtime.Composable
@@ -334,16 +335,25 @@ private fun HomeShell(repo: GameDataRepository, store: ProfileStore) {
                         selected = sel,
                         onClick = { tab = index },
                         icon = {
-                            androidx.compose.foundation.Image(
-                                painter = androidx.compose.ui.res.painterResource(icon),
-                                contentDescription = null,
-                                modifier = Modifier.size(if (sel) 34.dp else 30.dp)
-                                    .then(if (sel) Modifier else Modifier.alpha(0.8f))
-                            )
+                            // 탭이 6칸이라 기본 둥근 표시(64dp)는 화면 양 끝에서 잘린다. 그래서 칸 안에 들어가는 표시를 직접 그린다.
+                            Box(
+                                Modifier.size(54.dp, 40.dp).background(
+                                    if (sel) MaterialTheme.colorScheme.primaryContainer else androidx.compose.ui.graphics.Color.Transparent,
+                                    androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
+                                ),
+                                contentAlignment = androidx.compose.ui.Alignment.Center,
+                            ) {
+                                androidx.compose.foundation.Image(
+                                    painter = androidx.compose.ui.res.painterResource(icon),
+                                    contentDescription = null,
+                                    modifier = Modifier.size(if (sel) 34.dp else 30.dp)
+                                        .then(if (sel) Modifier else Modifier.alpha(0.8f))
+                                )
+                            }
                         },
                         label = { Text(androidx.compose.ui.res.stringResource(label), fontWeight = if (sel) FontWeight.Bold else FontWeight.Medium) },
                         colors = androidx.compose.material3.NavigationBarItemDefaults.colors(
-                            indicatorColor = MaterialTheme.colorScheme.primaryContainer,
+                            indicatorColor = androidx.compose.ui.graphics.Color.Transparent,
                             selectedTextColor = MaterialTheme.colorScheme.primary
                         )
                     )
@@ -354,9 +364,10 @@ private fun HomeShell(repo: GameDataRepository, store: ProfileStore) {
                             onClick = { showPlay = true },
                             icon = {
                                 androidx.compose.foundation.Image(
-                                    painter = androidx.compose.ui.res.painterResource(R.drawable.clay_game_blocks),
+                                    painter = androidx.compose.ui.res.painterResource(R.drawable.ic_tab_play),
                                     contentDescription = null,
-                                    modifier = Modifier.size(30.dp)
+                                    // 다른 탭 아이콘과 같은 높이(표시 칸 40dp)에 맞춘다.
+                                    modifier = Modifier.padding(vertical = 3.dp).size(34.dp)
                                 )
                             },
                             label = { Text(androidx.compose.ui.res.stringResource(R.string.tab_play), fontWeight = FontWeight.Medium, maxLines = 1) },

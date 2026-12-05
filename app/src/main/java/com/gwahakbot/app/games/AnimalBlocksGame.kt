@@ -126,9 +126,12 @@ private val photoCache = HashMap<String, ImageBitmap>()
 @Composable
 private fun PhotoBlock(file: String, kind: Int, size: Dp) {
     val context = LocalContext.current
-    val bmp by produceState(photoCache[file], file) {
-        if (value == null) value = withContext(Dispatchers.IO) {
-            RealPhotos.load(context, file, 256)?.asImageBitmap()?.also { synchronized(photoCache) { photoCache[file] = it } }
+    // 같은 칸에서 사진 파일이 바뀌면(블록이 한 칸 내려올 때) 앞의 사진이 남지 않게, 파일마다 상태를 새로 만든다.
+    val bmp by androidx.compose.runtime.key(file) {
+        produceState(photoCache[file], file) {
+            if (value == null) value = withContext(Dispatchers.IO) {
+                RealPhotos.load(context, file, 256)?.asImageBitmap()?.also { synchronized(photoCache) { photoCache[file] = it } }
+            }
         }
     }
     Box(
