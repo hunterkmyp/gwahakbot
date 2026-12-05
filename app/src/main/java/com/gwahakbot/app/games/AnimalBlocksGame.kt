@@ -67,6 +67,9 @@ enum class BlockLevel(val label: String, val desc: String, val kinds: Int, val m
     HARD("고급", "품종이 더 많고 더 빨라요", 5, 5, 99, 650, 280),
 }
 
+private const val BOARD_W = 4
+private const val BOARD_H = 7
+
 private val KIND_BORDER = listOf(Color(0xFFF6B26B), Color(0xFF6FA8DC), Color(0xFFE06666), Color(0xFF93C47D), Color(0xFFB4A7D6))
 
 @Composable
@@ -125,7 +128,7 @@ private fun PhotoBlock(file: String, kind: Int, size: Dp) {
     val context = LocalContext.current
     val bmp by produceState(photoCache[file], file) {
         if (value == null) value = withContext(Dispatchers.IO) {
-            RealPhotos.load(context, file, 128)?.asImageBitmap()?.also { synchronized(photoCache) { photoCache[file] = it } }
+            RealPhotos.load(context, file, 256)?.asImageBitmap()?.also { synchronized(photoCache) { photoCache[file] = it } }
         }
     }
     Box(
@@ -149,7 +152,8 @@ private fun BlocksBoard(
         }
     }
     val engine = remember(round) {
-        AnimalBlocksEngine(startKinds = level.kinds, maxKinds = level.maxKinds, looksOf = { kinds[it].photos.size }).also { it.spawn() }
+        // 판은 4칸 x 7줄. (예전 6x12보다 블록이 약 2배 커서 어떤 동물인지 잘 보인다.)
+        AnimalBlocksEngine(width = BOARD_W, height = BOARD_H, startKinds = level.kinds, maxKinds = level.maxKinds, looksOf = { kinds[it].photos.size }).also { it.spawn() }
     }
     var tick by remember(round) { mutableIntStateOf(0) }
     var busy by remember(round) { mutableStateOf(false) }
@@ -182,7 +186,8 @@ private fun BlocksBoard(
 
     LaunchedEffect(round) {
         while (!engine.gameOver) {
-            val interval = (level.startMs - engine.cleared * 6).coerceAtLeast(level.minMs).toLong()
+            // 줄 수가 줄어든 만큼 한 칸 내려오는 시간을 늘려서, 생각할 시간은 예전과 비슷하게 둔다.
+            val interval = (level.startMs - engine.cleared * 6).coerceAtLeast(level.minMs).toLong() * 3 / 2
             delay(interval)
             if (busy || engine.gameOver) continue
             if (!engine.stepDown()) settleAnimated() else redraw()
@@ -203,8 +208,11 @@ private fun BlocksBoard(
             }
             Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(end = 12.dp)) {
                 Text(L.t("다음"), color = cc.inkSoft, fontSize = 12.sp)
-                PhotoBlock(photo(engine.next.first.kind, engine.next.first.look), engine.next.first.kind, 30.dp)
-                PhotoBlock(photo(engine.next.second.kind, engine.next.second.look), engine.next.second.kind, 30.dp)
+                // 위아래로 쌓으면 판이 작아지므로 옆으로 나란히 둔다.
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    PhotoBlock(photo(engine.next.first.kind, engine.next.first.look), engine.next.first.kind, 44.dp)
+                    PhotoBlock(photo(engine.next.second.kind, engine.next.second.look), engine.next.second.kind, 44.dp)
+                }
             }
         }
         Text(L.t("최고") + " $best", color = cc.inkSoft, fontSize = 13.sp, modifier = Modifier.padding(horizontal = 16.dp))

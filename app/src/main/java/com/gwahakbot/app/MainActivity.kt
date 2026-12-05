@@ -266,6 +266,7 @@ private val tabs = listOf(
 private fun HomeShell(repo: GameDataRepository, store: ProfileStore) {
     var tab by rememberSaveable { mutableStateOf(0) }
     var learnBusy by remember { mutableStateOf(false) }
+    var showPlay by remember { mutableStateOf(false) }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
@@ -346,10 +347,26 @@ private fun HomeShell(repo: GameDataRepository, store: ProfileStore) {
                             selectedTextColor = MaterialTheme.colorScheme.primary
                         )
                     )
+                    // 놀이터: 실험실 탭 바로 옆에 둔다. 탭을 바꾸지 않고 놀이터 화면을 위에 띄운다.
+                    if (index == 2) {
+                        NavigationBarItem(
+                            selected = false,
+                            onClick = { showPlay = true },
+                            icon = {
+                                androidx.compose.foundation.Image(
+                                    painter = androidx.compose.ui.res.painterResource(R.drawable.clay_game_blocks),
+                                    contentDescription = null,
+                                    modifier = Modifier.size(30.dp)
+                                )
+                            },
+                            label = { Text(androidx.compose.ui.res.stringResource(R.string.tab_play), fontWeight = FontWeight.Medium, maxLines = 1) },
+                        )
+                    }
                 }
             }
         }
     }
+    if (showPlay) com.gwahakbot.app.games.PlaygroundScreen(onClose = { showPlay = false })
 }
 
 @Composable
