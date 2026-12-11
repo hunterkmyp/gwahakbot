@@ -1,0 +1,13 @@
+{
+  "name": "labbean-ask-relay",
+  "version": "1.0.0",
+  "description": "실험콩 앱 질문 → 서버 PC Ollama(Gemma) 중계 서버. Node.js 내장 모듈만 쓴다(npm install 필요 없음).",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test",
+    "bench": "node tools/bench.mjs"
+  }
+}

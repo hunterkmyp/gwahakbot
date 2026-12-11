@@ -26,6 +26,16 @@ val keyPropsFile = File("D:/Data/Bot/Gwahak2/keys/keystore.properties")
 val keyProps = Properties()
 if (keyPropsFile.exists()) keyPropsFile.inputStream().use { keyProps.load(it) }
 
+// 질문하기(궁금해요) 서버 주소와 접속 키: 저장소 밖(D:/Data/Bot/Gwahak2/keys/ask.properties)에 둔다.
+// 파일 내용 예)  url=https://서버이름.tailnet이름.ts.net
+//               key=서버 PC 중계 서버가 처음 켜질 때 보여 준 키
+// 파일이 없으면 빈 값이 들어가고, 앱에 '궁금해요' 버튼이 나오지 않는다(나머지 기능은 그대로).
+val askPropsFile = File("D:/Data/Bot/Gwahak2/keys/ask.properties")
+val askProps = Properties()
+if (askPropsFile.exists()) askPropsFile.inputStream().use { askProps.load(it) }
+fun askValue(name: String): String =
+    (askProps.getProperty(name) ?: "").trim().replace("\\", "\\\\").replace("\"", "\\\"")
+
 android {
     namespace = "com.gwahakbot.app"
     compileSdk = 36
@@ -36,6 +46,8 @@ android {
         targetSdk = 36
         versionCode = 4
         versionName = "0.1.3"
+        buildConfigField("String", "ASK_URL", "\"${askValue("url")}\"")
+        buildConfigField("String", "ASK_KEY", "\"${askValue("key")}\"")
     }
 
     signingConfigs {
@@ -61,6 +73,7 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 
     compileOptions {
