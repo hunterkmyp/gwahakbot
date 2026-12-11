@@ -1,0 +1,36 @@
+{
+  "_설명": "실험콩 질문 중계 서버 설정. 값을 바꾼 뒤에는 start-relay.bat 창을 닫고 다시 실행한다.",
+
+  "enabled": true,
+  "host": "127.0.0.1",
+  "port": 8787,
+
+  "ollama": {
+    "url": "http://127.0.0.1:11434",
+    "model": "gemma4:e4b",
+    "think": false,
+    "keepAlive": "24h",
+    "numCtx": 2048,
+    "temperature": 0.4,
+    "topP": 0.9,
+    "repeatPenalty": 1.1,
+    "firstTokenTimeoutSec": 60,
+    "totalTimeoutSec": 150
+  },
+
+  "limits": {
+    "maxActive": 1,
+    "queueMax": 4,
+    "queueWaitSec": 60,
+    "perInstallPerDay": 30,
+    "perInstallMinIntervalSec": 8,
+    "globalPerHour": 300,
+    "maxBodyBytes": 4096
+  },
+
+  "charactersFile": "data/characters.json",
+  "secretKeyFile": "secret.key",
+  "logDir": "logs",
+  "reportDir": "reports",
+  "logQuestionText": false
+}

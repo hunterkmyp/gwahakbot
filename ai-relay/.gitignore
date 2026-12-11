@@ -1,0 +1,4 @@
+secret.key
+logs/
+reports/
+node_modules/

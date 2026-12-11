@@ -268,6 +268,7 @@ private fun HomeShell(repo: GameDataRepository, store: ProfileStore) {
     var tab by rememberSaveable { mutableStateOf(0) }
     var learnBusy by remember { mutableStateOf(false) }
     var showPlay by remember { mutableStateOf(false) }
+    var showAsk by remember { mutableStateOf(false) }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
@@ -326,6 +327,13 @@ private fun HomeShell(repo: GameDataRepository, store: ProfileStore) {
                 3 -> com.gwahakbot.app.room.ShopScreen()
                 else -> ProfileTab(repo, store)
             }
+            // 궁금해요: 학습 탭(단원 지도)에서만 오른쪽 아래에 띄운다. 서버 주소가 없는 빌드에서는 보이지 않는다.
+            if (tab == 0 && !hideBar) {
+                com.gwahakbot.app.ask.AskButton(
+                    onClick = { showAsk = true },
+                    modifier = Modifier.align(androidx.compose.ui.Alignment.BottomEnd).padding(end = 16.dp, bottom = 16.dp),
+                )
+            }
         }
         if (!hideBar) {
             NavigationBar(containerColor = MaterialTheme.colorScheme.surface, tonalElevation = 0.dp) {
@@ -378,6 +386,7 @@ private fun HomeShell(repo: GameDataRepository, store: ProfileStore) {
         }
     }
     if (showPlay) com.gwahakbot.app.games.PlaygroundScreen(onClose = { showPlay = false })
+    if (showAsk) com.gwahakbot.app.ask.AskScreen(repo, store, onClose = { showAsk = false })
     // 새 버전이 있으면 한 번 물어본다(문제를 푸는 중에는 방해하지 않는다).
     com.gwahakbot.app.update.UpdatePrompt(show = !hideBar)
 }
